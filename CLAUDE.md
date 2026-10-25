@@ -55,6 +55,27 @@ after the user has explicitly confirmed the specific change:
 The user can always make these changes manually in the UI instead:
 - Settings → Devices & Services → Entities → Edit
 
+### Prefer Doing It From Here Over the UI
+
+Default to doing things from this session rather than sending the user to the HA UI.
+If something can be done via SSH, the REST/websocket API, the Supervisor API or HACS
+websocket commands, do it here (still confirming live-system changes as above). Only
+hand a step to the user when it is genuinely UI-only, or needs a secret the user
+must type themselves (e.g. a new third-party login). When a step needs a generated
+secret (e.g. a backup encryption key), write it to a private file outside the repo
+and never print it.
+
+Useful non-UI routes:
+- Config entries: `GET/DELETE /api/config/config_entries/entry[/<id>]`
+- Entity registry: websocket `config/entity_registry/{get,update,remove}`
+- People: websocket `person/list`, `person/update`
+- Backups: websocket `backup/config/{info,update}`, action `backup.create_automatic`
+- Add-on options: `POST http://supervisor/addons/<slug>/options` from the SSH add-on
+  (resend the full options object)
+- HACS: websocket `hacs/repository/{info,download,remove}`
+- The venv's aiohttp uses aiodns, which cannot resolve `.local` names; pass
+  `aiohttp.TCPConnector(resolver=aiohttp.ThreadedResolver())`
+
 ### Reloading After YAML Changes
 - Automations: `POST /api/services/automation/reload`
 - Scenes: `POST /api/services/scene/reload`
