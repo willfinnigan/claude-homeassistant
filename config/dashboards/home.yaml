@@ -75,6 +75,9 @@ views:
               navigation_path: /home-main/family-room
             badges:
               - type: entity
+                entity: sensor.family_room_lighting
+                icon: mdi:palette
+              - type: entity
                 entity: sensor.family_room_multi_sensor_temperature
           - type: tile
             entity: script.lighting_button
@@ -170,6 +173,10 @@ views:
             tap_action:
               action: navigate
               navigation_path: /home-main/dining-room
+            badges:
+              - type: entity
+                entity: sensor.dining_room_lighting
+                icon: mdi:palette
           - type: tile
             entity: script.lighting_button
             name: "On"
@@ -278,6 +285,10 @@ views:
             tap_action:
               action: navigate
               navigation_path: /home-main/study
+            badges:
+              - type: entity
+                entity: sensor.study_lighting
+                icon: mdi:palette
           - type: tile
             entity: script.lighting_button
             name: "On"
@@ -372,6 +383,10 @@ views:
             tap_action:
               action: navigate
               navigation_path: /home-main/study-hallway
+            badges:
+              - type: entity
+                entity: sensor.study_hallway_lighting
+                icon: mdi:palette
           - type: tile
             entity: script.lighting_button
             name: "On"
@@ -474,6 +489,9 @@ views:
               action: navigate
               navigation_path: /home-main/bedroom
             badges:
+              - type: entity
+                entity: sensor.bedroom_lighting
+                icon: mdi:palette
               - type: entity
                 entity: sensor.bedroom_multi_sensor_temperature
           - type: tile
