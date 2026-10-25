@@ -98,6 +98,7 @@ class ReferenceValidator:
     _VARIABLE_ENTITY_RE = re.compile(
         r"(light|scene|switch|script|input_[a-z]+)\.[a-z0-9_]+"
     )
+    _ENTITY_ID_RE = re.compile(r"[a-z_]+\.[a-z0-9_]+")
 
     # Built-in entities that always exist but aren't in the entity registry
     # zone.home is a special, pre-defined, non-deletable zone
@@ -635,6 +636,13 @@ class ReferenceValidator:
                             ) and not self.should_skip_entity_validation(entity):
                                 entities.add(entity)
 
+                # Dashboard cards and badges name one entity with "entity"
+                elif key == "entity" and isinstance(value, str):
+                    if self._ENTITY_ID_RE.fullmatch(
+                        value
+                    ) and not self.should_skip_entity_validation(value):
+                        entities.add(value)
+
                 # Automation/script variables often hold literal entity_id tables
                 elif key == "variables":
                     entities.update(self._extract_variable_entity_ids(value))
@@ -893,6 +901,10 @@ class ReferenceValidator:
 
         # Packages are real config; blueprints (templates with !input) are skipped
         yaml_files.extend(self.get_package_files())
+        # YAML-mode dashboards reference entities from their cards
+        dashboards_dir = self.config_dir / "dashboards"
+        if dashboards_dir.is_dir():
+            yaml_files.extend(sorted(dashboards_dir.rglob("*.yaml")))
         return yaml_files
 
     def validate_all(self) -> bool:

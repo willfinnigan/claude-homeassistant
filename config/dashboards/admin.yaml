@@ -1,0 +1,133 @@
+# Admin dashboard (YAML mode, admins only): things that need attention.
+# Battery and update lists are explicit; add new devices here.
+title: Admin
+views:
+  - title: Admin
+    path: admin
+    icon: mdi:tools
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Needs attention
+            icon: mdi:alert-circle-outline
+          - type: entity-filter
+            card:
+              type: entities
+              title: Low or missing batteries
+            show_empty: false
+            conditions:
+              - condition: or
+                conditions:
+                  - condition: numeric_state
+                    below: 25
+                  - condition: state
+                    state: unavailable
+            entities:
+              - sensor.thermostat_battery_level
+              - sensor.cat_flap_battery_level
+              - sensor.living_room_multi_sensor_battery
+              - sensor.bedroom_multi_sensor_battery
+              - sensor.kitchen_multi_sensor_battery
+              - sensor.under_stairs_cupboard_multi_sensor_battery
+              - sensor.utility_room_multi_sensor_battery
+              - sensor.hallway_hue_motion_battery
+              - sensor.hallway_hue_motion_2_battery
+              - sensor.bedroom_switch_battery
+              - sensor.bedroom_switch_2_battery
+              - sensor.family_room_multi_sensor_battery
+              - sensor.eucalyptus_1_battery
+              - sensor.eucalyptus_2_battery
+              - sensor.front_garden_1_battery
+              - sensor.study_lamp_switch_battery
+              - sensor.family_room_switch_1_battery
+              - sensor.study_hallway_tap_dial_battery
+              - sensor.robovac_battery
+              - sensor.robovac_2_battery
+              - sensor.iphone_216_battery_level
+          - type: entity-filter
+            card:
+              type: entities
+              title: Updates available
+            show_empty: false
+            conditions:
+              - condition: state
+                state: "on"
+            entities:
+              - update.home_assistant_core_update
+              - update.home_assistant_supervisor_update
+              - update.home_assistant_operating_system_update
+              - update.zigbee2mqtt_update
+              - update.mosquitto_broker_update
+              - update.file_editor_update
+              - update.terminal_ssh_update
+              - update.hacs_update
+              - update.comfortable_environment_card_update
+              - update.eufy_robovac_mqtt_update
+              - update.surepetcare_update
+              - update.bedroom_lamp
+              - update.bedroom_switch
+              - update.bedroom_switch_2
+              - update.dining_room_lamp
+              - update.family_room_lamp
+              - update.family_room_switch_1
+              - update.hallway_hue_motion
+              - update.hallway_hue_motion_2
+              - update.study_lamp
+              - update.study_lamp_switch
+              - update.study_hallway_tap_dial
+              - update.study_hallway_wall_light_1
+              - update.study_hallway_wall_light_2
+              - update.eucalyptus_1
+              - update.eucalyptus_2
+              - update.front_garden_1
+      - type: grid
+        cards:
+          - type: heading
+            heading: System
+            icon: mdi:server
+          - type: tile
+            entity: sensor.backup_last_successful_automatic_backup
+            name: Last backup
+          - type: tile
+            entity: binary_sensor.zigbee2mqtt_bridge_connection_state
+            name: Zigbee2MQTT
+          - type: tile
+            entity: switch.zigbee2mqtt_bridge_permit_join
+            name: Zigbee pairing
+          - type: tile
+            entity: switch.plex_server
+            name: Plex server
+          - type: tile
+            entity: sensor.router_download_speed
+            name: Download
+          - type: tile
+            entity: sensor.router_upload_speed
+            name: Upload
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lighting system
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: input_select.house_mode
+            name: House mode
+            features_position: bottom
+            features:
+              - type: select-options
+            grid_options:
+              columns: full
+          - type: tile
+            entity: automation.house_mode_time_bands
+            name: Time bands
+          - type: tile
+            entity: automation.lighting_remotes
+            name: Remotes
+          - type: tile
+            entity: automation.lighting_power_restored
+            name: Wall-switch power on
+          - type: tile
+            entity: automation.monthly_backup
+            name: Monthly backup

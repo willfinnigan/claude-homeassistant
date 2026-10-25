@@ -660,3 +660,37 @@ class TestBuiltinEntities:
         validator = ReferenceValidator(str(temp_config_dir))
 
         assert len(validator.BUILTIN_DOMAINS) == 0
+
+
+class TestDashboards:
+    """Tests for YAML-mode dashboards in dashboards/."""
+
+    def _write_dashboard(self, config_dir, cards):
+        path = config_dir / "dashboards" / "home.yaml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        view = {"type": "sections", "sections": [{"type": "grid", "cards": cards}]}
+        path.write_text(yaml.dump({"views": [view]}))
+        return path
+
+    def test_unknown_card_entity_is_reported(self, temp_config_dir):
+        """A card's single "entity" key is checked."""
+        self._write_dashboard(
+            temp_config_dir,
+            [
+                {"type": "tile", "entity": "light.den_lamp"},
+                {"type": "heading", "heading": "Den", "icon": "mdi:sofa"},
+            ],
+        )
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is False
+        assert "light.den_lamp" in " ".join(validator.errors)
+
+    def test_non_entity_strings_are_ignored(self, temp_config_dir):
+        """Only entity-shaped "entity" values are checked."""
+        self._write_dashboard(
+            temp_config_dir, [{"type": "tile", "entity": "{{ states('x') }}"}]
+        )
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is True

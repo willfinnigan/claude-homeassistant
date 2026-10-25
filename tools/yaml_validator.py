@@ -242,6 +242,10 @@ class YAMLValidator:
         packages_dir = self.config_dir / "packages"
         if packages_dir.is_dir():
             yaml_files.extend(sorted(packages_dir.rglob("*.yaml")))
+        # YAML-mode dashboards (lovelace: dashboards: ... filename:)
+        dashboards_dir = self.config_dir / "dashboards"
+        if dashboards_dir.is_dir():
+            yaml_files.extend(sorted(dashboards_dir.rglob("*.yaml")))
         return yaml_files
 
     def validate_all(self) -> bool:
