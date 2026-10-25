@@ -4,8 +4,9 @@
 # Each room has the same On / Bright / Mood / Off buttons as the wall remotes
 # (they call script.lighting_button, so pressing again cycles), a Scenes tile
 # showing the room's current scene (sensor.<room>_lighting) that opens the
-# room's scene page, and its lights (tile defaults: tap the icon to toggle, the tile
-# for the brightness/colour dialog). Room scene pages are subviews at /home-main/<room-with-hyphens>.
+# room's scene page, and its lights (tile defaults: tap the icon to toggle,
+# the rest of the tile for the brightness/colour dialog). Room scene pages are
+# subviews at /home-main/<room-with-hyphens>.
 title: Home
 views:
   - title: Home
