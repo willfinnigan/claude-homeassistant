@@ -93,6 +93,12 @@ class ReferenceValidator:
 
     _OBJECT_ID_RE = re.compile(r"^[a-z0-9_]+$")
 
+    # Literal entity_ids inside automation/script `variables` blocks. Limited to
+    # domains commonly used in lookup tables so plain strings aren't mistaken.
+    _VARIABLE_ENTITY_RE = re.compile(
+        r"(light|scene|switch|script|input_[a-z]+)\.[a-z0-9_]+"
+    )
+
     # Built-in entities that always exist but aren't in the entity registry
     # zone.home is a special, pre-defined, non-deletable zone
     # See: https://www.home-assistant.io/integrations/zone/
@@ -118,6 +124,7 @@ class ReferenceValidator:
         self._devices: Optional[Dict[str, Any]] = None
         self._areas: Optional[Dict[str, Any]] = None
         self._restore_entities: Optional[Set[str]] = None
+        self._config_entities: Optional[Set[str]] = None
 
     def load_entity_registry(self) -> Dict[str, Any]:
         """Load and cache entity registry."""
@@ -250,6 +257,9 @@ class ReferenceValidator:
 
     def get_config_defined_entities(self) -> Set[str]:
         """Extract entities defined in config files (not in entity registry)."""
+        if self._config_entities is not None:
+            return self._config_entities
+
         entities: Set[str] = set()
 
         # Add built-in entities
@@ -266,8 +276,64 @@ class ReferenceValidator:
         entities.update(self._extract_script_entities())
         entities.update(self._extract_scene_entities())
 
+        # Extract everything defined in packages (helpers, scripts, scenes, ...)
+        entities.update(self._extract_from_packages())
+
         # Extract zone entities from configuration and storage
         entities.update(self._extract_zone_entities())
+
+        self._config_entities = entities
+        return entities
+
+    @staticmethod
+    def _load_yaml(file_path: Path) -> Any:
+        """Load a YAML file, returning None if missing or unreadable."""
+        if not file_path.exists():
+            return None
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                return yaml.load(f, Loader=HAYamlLoader)
+        except Exception:
+            return None  # Errors are reported by the YAML validator
+
+    def get_package_files(self) -> List[Path]:
+        """Get package files, matching HA's recursive !include_dir_named."""
+        packages_dir = self.config_dir / "packages"
+        if not packages_dir.is_dir():
+            return []
+        return sorted(
+            path
+            for path in packages_dir.rglob("*.yaml")
+            if not any(part.startswith(".") for part in path.parts)
+            and path.name != "secrets.yaml"
+        )
+
+    def _extract_from_packages(self) -> Set[str]:
+        """Extract entities defined in packages/ (package name = file stem).
+
+        Each package file has the same shape as configuration.yaml, so helpers,
+        templates, automations, scripts and scenes are read the same way.
+        """
+        entities: Set[str] = set()
+        seen_stems: Dict[str, Path] = {}
+
+        for package_file in self.get_package_files():
+            stem = package_file.stem
+            if stem in seen_stems:
+                self.warnings.append(
+                    f"{package_file}: Package name '{stem}' duplicates "
+                    f"{seen_stems[stem]} (HA keeps only one)"
+                )
+            seen_stems[stem] = package_file
+
+            data = self._load_yaml(package_file)
+            if not isinstance(data, dict):
+                continue
+
+            entities.update(self._entities_from_config_dict(data))
+            entities.update(self._automation_entities(data.get("automation")))
+            entities.update(self._script_entities(data.get("script")))
+            entities.update(self._scene_entities(data.get("scene")))
 
         return entities
 
@@ -293,19 +359,17 @@ class ReferenceValidator:
 
     def _extract_from_configuration(self) -> Set[str]:
         """Extract entities defined in configuration.yaml."""
-        entities: Set[str] = set()
-        config_file = self.config_dir / "configuration.yaml"
+        data = self._load_yaml(self.config_dir / "configuration.yaml")
+        return self._entities_from_config_dict(data)
 
-        if not config_file.exists():
+    def _entities_from_config_dict(self, data: Any) -> Set[str]:
+        """Extract entities from a configuration.yaml-shaped dict."""
+        entities: Set[str] = set()
+
+        if not isinstance(data, dict):
             return entities
 
         try:
-            with open(config_file, "r", encoding="utf-8") as f:
-                data = yaml.load(f, Loader=HAYamlLoader)
-
-            if not isinstance(data, dict):
-                return entities
-
             # Extract groups
             if "group" in data and isinstance(data["group"], dict):
                 for group_name in data["group"].keys():
@@ -405,7 +469,13 @@ class ReferenceValidator:
         return entities
 
     def _extract_automation_entities(self) -> Set[str]:
-        """Extract automation entities from automations.yaml.
+        """Extract automation entities from automations.yaml."""
+        return self._automation_entities(
+            self._load_yaml(self.config_dir / "automations.yaml")
+        )
+
+    def _automation_entities(self, data: Any) -> Set[str]:
+        """Derive automation entities from a list of automation configs.
 
         Per HA docs: The 'id' field is a unique identifier that allows changing
         the name and entity_id in the UI - it is NOT the entity_id itself.
@@ -414,72 +484,53 @@ class ReferenceValidator:
         See: https://www.home-assistant.io/docs/automation/yaml/
         """
         entities: Set[str] = set()
-        automations_file = self.config_dir / "automations.yaml"
-
-        if automations_file.exists():
-            try:
-                with open(automations_file, "r", encoding="utf-8") as f:
-                    data = yaml.load(f, Loader=HAYamlLoader)
-                    if isinstance(data, list):
-                        for automation in data:
-                            if isinstance(automation, dict):
-                                # Derive entity_id from alias (friendly name)
-                                # Do NOT use 'id' field - it's for UI customization only
-                                alias = automation.get("alias", "")
-                                if alias:
-                                    object_id = self._slugify_object_id(str(alias))
-                                    if object_id:
-                                        entities.add(f"automation.{object_id}")
-            except Exception:
-                pass
-
+        if isinstance(data, list):
+            for automation in data:
+                if isinstance(automation, dict):
+                    # Derive entity_id from alias (friendly name)
+                    # Do NOT use 'id' field - it's for UI customization only
+                    alias = automation.get("alias", "")
+                    if alias:
+                        object_id = self._slugify_object_id(str(alias))
+                        if object_id:
+                            entities.add(f"automation.{object_id}")
         return entities
 
     def _extract_script_entities(self) -> Set[str]:
         """Extract script entities from scripts.yaml."""
+        return self._script_entities(self._load_yaml(self.config_dir / "scripts.yaml"))
+
+    def _script_entities(self, data: Any) -> Set[str]:
+        """Derive script entities from a dict of script configs."""
         entities: Set[str] = set()
-        scripts_file = self.config_dir / "scripts.yaml"
-
-        if scripts_file.exists():
-            try:
-                with open(scripts_file, "r", encoding="utf-8") as f:
-                    data = yaml.load(f, Loader=HAYamlLoader)
-                    if isinstance(data, dict):
-                        for script_name in data.keys():
-                            if isinstance(
-                                script_name, str
-                            ) and self._is_valid_object_id(script_name):
-                                entities.add(f"script.{script_name}")
-            except Exception:
-                pass
-
+        if isinstance(data, dict):
+            for script_name in data.keys():
+                if isinstance(script_name, str) and self._is_valid_object_id(
+                    script_name
+                ):
+                    entities.add(f"script.{script_name}")
         return entities
 
     def _extract_scene_entities(self) -> Set[str]:
-        """Extract scene entities from scenes.yaml.
+        """Extract scene entities from scenes.yaml."""
+        return self._scene_entities(self._load_yaml(self.config_dir / "scenes.yaml"))
+
+    def _scene_entities(self, data: Any) -> Set[str]:
+        """Derive scene entities from a list of scene configs.
 
         Similar to automations, the `id` field in UI-managed scenes is a unique
         identifier and not the entity_id. We derive the entity_id from the
         friendly name as a fallback heuristic.
         """
         entities: Set[str] = set()
-        scenes_file = self.config_dir / "scenes.yaml"
-
-        if scenes_file.exists():
-            try:
-                with open(scenes_file, "r", encoding="utf-8") as f:
-                    data = yaml.load(f, Loader=HAYamlLoader)
-                    if isinstance(data, list):
-                        for scene in data:
-                            if isinstance(scene, dict):
-                                name = scene.get("name", "")
-                                if name:
-                                    object_id = self._slugify_object_id(str(name))
-                                    if object_id:
-                                        entities.add(f"scene.{object_id}")
-            except Exception:
-                pass
-
+        if isinstance(data, list):
+            for scene in data:
+                if isinstance(scene, dict):
+                    name = scene.get("name", "")
+                    if name:
+                        object_id = self._slugify_object_id(str(name))
+                        if object_id:
+                            entities.add(f"scene.{object_id}")
         return entities
 
     def _extract_zone_entities(self) -> Set[str]:
@@ -576,6 +627,18 @@ class ReferenceValidator:
                                 entity, str
                             ) and not self.should_skip_entity_validation(entity):
                                 entities.add(entity)
+                    elif isinstance(value, dict):
+                        # Scene bodies: keys are entity_ids, values are attributes
+                        for entity in value:
+                            if isinstance(
+                                entity, str
+                            ) and not self.should_skip_entity_validation(entity):
+                                entities.add(entity)
+
+                # Automation/script variables often hold literal entity_id tables
+                elif key == "variables":
+                    entities.update(self._extract_variable_entity_ids(value))
+                    entities.update(self.extract_entity_references(value, current_path))
 
                 # Device-related keys
                 elif key in ["device_id", "device_ids"]:
@@ -606,6 +669,20 @@ class ReferenceValidator:
                 current_path = f"{path}[{i}]" if path else f"[{i}]"
                 entities.update(self.extract_entity_references(item, current_path))
 
+        return entities
+
+    def _extract_variable_entity_ids(self, data: Any) -> Set[str]:
+        """Collect literal entity_id strings from a variables block."""
+        entities: Set[str] = set()
+        if isinstance(data, str):
+            if self._VARIABLE_ENTITY_RE.fullmatch(data):
+                entities.add(data)
+        elif isinstance(data, dict):
+            for value in data.values():
+                entities.update(self._extract_variable_entity_ids(value))
+        elif isinstance(data, list):
+            for item in data:
+                entities.update(self._extract_variable_entity_ids(item))
         return entities
 
     def extract_entities_from_template(self, template: str) -> Set[str]:
@@ -814,7 +891,8 @@ class ReferenceValidator:
         for pattern in ["*.yaml", "*.yml"]:
             yaml_files.extend(self.config_dir.glob(pattern))
 
-        # Skip blueprints directory - these are templates with !input tags
+        # Packages are real config; blueprints (templates with !input) are skipped
+        yaml_files.extend(self.get_package_files())
         return yaml_files
 
     def validate_all(self) -> bool:

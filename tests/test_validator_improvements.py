@@ -282,6 +282,25 @@ class TestValidatorImprovements(unittest.TestCase):
         self.assertTrue(result)
         self.assertEqual(len(self.yaml_validator.errors), 0)
 
+    def test_package_files_are_found_recursively(self):
+        """Package files in nested folders are validated."""
+        nested = self.config_dir / "packages" / "rooms"
+        nested.mkdir(parents=True)
+        (nested / "den.yaml").write_text("scene: []\n")
+
+        self.assertIn(nested / "den.yaml", self.yaml_validator.get_yaml_files())
+
+    def test_package_named_like_top_level_file_skips_structure_checks(self):
+        """A package called automations.yaml has package shape, not a list."""
+        packages = self.config_dir / "packages"
+        packages.mkdir()
+        (packages / "automations.yaml").write_text(
+            "automation:\n  - alias: Test\n    triggers: []\n    actions: []\n"
+        )
+
+        self.assertTrue(self.yaml_validator.validate_all())
+        self.assertEqual(self.yaml_validator.errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()

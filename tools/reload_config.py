@@ -42,19 +42,28 @@ def reload_config():
     # Prepare API request
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
-    # reload_core_config does not reload automations, scripts or scenes
+    # reload_core_config does not reload helpers, automations, scripts or scenes.
+    # Automations go last so they never call a script or scene that isn't loaded.
     services = [
         "homeassistant/reload_core_config",
-        "automation/reload",
-        "script/reload",
+        "input_select/reload",
         "scene/reload",
+        "script/reload",
+        "automation/reload",
     ]
+    # Helper reloads can fail before the integration is loaded; a restart fixes it
+    optional_services = {"input_select/reload"}
 
     try:
         print("🔄 Reloading Home Assistant configuration...")
         for service in services:
             url = f"{ha_url}/api/services/{service}"
             response = requests.post(url, headers=headers, timeout=30)
+
+            if response.status_code in (400, 404) and service in optional_services:
+                print(f"   ⚠️  {service} unavailable ({response.status_code}),")
+                print("      restart Home Assistant to load new helpers")
+                continue
 
             if response.status_code != 200:
                 print(f"❌ Failed to call {service}: {response.status_code}")

@@ -341,6 +341,138 @@ class TestSceneEntityDerivation:
         assert "scene.movie_time" in entities
 
 
+class TestSceneEntityReferences:
+    """Tests that lights listed inside scene bodies are validated."""
+
+    def test_unknown_light_in_scene_body_produces_error(self, temp_config_dir):
+        """Scene `entities:` is a dict keyed by entity_id; the keys are checked."""
+        scenes = [
+            {
+                "id": "1",
+                "name": "Chill",
+                "entities": {
+                    "light.living_room": {"state": "on", "brightness": 100},
+                    "light.removed_lamp": {"state": "on"},
+                },
+            }
+        ]
+        (temp_config_dir / "scenes.yaml").write_text(yaml.dump(scenes))
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is False
+        errors = " ".join(validator.errors)
+        assert "light.removed_lamp" in errors
+        assert "light.living_room" not in errors
+
+    def test_scene_attribute_values_are_not_treated_as_entities(self, temp_config_dir):
+        """Attribute values inside a scene body are not entity references."""
+        scenes = [
+            {
+                "id": "1",
+                "name": "Chill",
+                "entities": {
+                    "light.living_room": {"state": "on", "effect_list": ["a.b"]}
+                },
+            }
+        ]
+        (temp_config_dir / "scenes.yaml").write_text(yaml.dump(scenes))
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is True
+
+
+class TestVariableEntityReferences:
+    """Tests that literal entity_ids in `variables` lookup tables are validated."""
+
+    def test_unknown_light_in_variables_produces_error(self, temp_config_dir):
+        """A typo in a variables table is caught, plain words are ignored."""
+        scripts = {
+            "lighting": {
+                "variables": {
+                    "rooms": {
+                        "lounge": {"lamp": "light.living_room"},
+                        "den": {"lamp": "light.den_lamp_typo"},
+                    },
+                    "categories": {"on": ["standard", "relax"]},
+                },
+                "sequence": [],
+            }
+        }
+        (temp_config_dir / "scripts.yaml").write_text(yaml.dump(scripts))
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is False
+        errors = " ".join(validator.errors)
+        assert "light.den_lamp_typo" in errors
+        assert "light.living_room" not in errors
+        assert "standard" not in errors
+
+
+class TestPackages:
+    """Tests for entities defined in and referenced from packages/."""
+
+    def _write_package(self, config_dir, relative, data):
+        path = config_dir / "packages" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(yaml.dump(data))
+        return path
+
+    def test_package_definitions_are_known_entities(self, temp_config_dir):
+        """Helpers, scripts, automations and scenes in nested packages count."""
+        self._write_package(
+            temp_config_dir,
+            "lighting.yaml",
+            {
+                "input_select": {"house_mode": {"options": ["day", "night"]}},
+                "script": {"lighting_button": {"sequence": []}},
+                "automation": [{"id": "x", "alias": "Lighting remotes"}],
+            },
+        )
+        self._write_package(
+            temp_config_dir,
+            "rooms/den.yaml",
+            {"scene": [{"id": "den_relax", "name": "Den relax", "entities": {}}]},
+        )
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        entities = validator.get_config_defined_entities()
+
+        assert "input_select.house_mode" in entities
+        assert "script.lighting_button" in entities
+        assert "automation.lighting_remotes" in entities
+        assert "scene.den_relax" in entities
+
+    def test_package_files_are_validated(self, temp_config_dir):
+        """References inside package files are checked like top-level files."""
+        self._write_package(
+            temp_config_dir,
+            "rooms/den.yaml",
+            {
+                "scene": [
+                    {
+                        "id": "den_relax",
+                        "name": "Den relax",
+                        "entities": {"light.den_lamp": {"state": "on"}},
+                    }
+                ]
+            },
+        )
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        assert validator.validate_all() is False
+        assert "light.den_lamp" in " ".join(validator.errors)
+
+    def test_duplicate_package_names_warn(self, temp_config_dir):
+        """HA names packages by file stem, so duplicate stems collide."""
+        self._write_package(temp_config_dir, "den.yaml", {})
+        self._write_package(temp_config_dir, "rooms/den.yaml", {})
+
+        validator = ReferenceValidator(str(temp_config_dir))
+        validator.get_config_defined_entities()
+
+        assert any("duplicates" in warning for warning in validator.warnings)
+
+
 class TestNoIntegrationDomainSkip:
     """Tests that integration domains are not blindly accepted."""
 

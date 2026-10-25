@@ -202,3 +202,16 @@ def test_pull_deletes_stale_local_files(temp_dir, remote_dir):
     assert not (
         local / "stale_file.yaml"
     ).exists(), "Stale files should be deleted by --delete"
+
+
+def test_push_and_pull_include_nested_packages(local_dir, remote_dir):
+    """Packages (incl. packages/rooms/) sync in both directions."""
+    (local_dir / "packages" / "rooms").mkdir(parents=True)
+    (local_dir / "packages" / "rooms" / "den.yaml").write_text("scene: []")
+    run_rsync(local_dir, remote_dir, PUSH_EXCLUDES)
+    assert (remote_dir / "packages" / "rooms" / "den.yaml").read_text() == "scene: []"
+
+    (remote_dir / "packages" / "lighting.yaml").write_text("script: {}")
+    run_rsync(remote_dir, local_dir, PULL_EXCLUDES)
+    assert (local_dir / "packages" / "lighting.yaml").read_text() == "script: {}"
+    assert (local_dir / "packages" / "rooms" / "den.yaml").exists()

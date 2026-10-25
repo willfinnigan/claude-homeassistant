@@ -237,7 +237,11 @@ class YAMLValidator:
         for pattern in ["*.yaml", "*.yml"]:
             yaml_files.extend(self.config_dir.glob(pattern))
 
-        # Skip blueprints directory - these are templates and don't need validation
+        # Packages are real config (HA loads them recursively, .yaml only).
+        # Blueprints are templates and don't need validation.
+        packages_dir = self.config_dir / "packages"
+        if packages_dir.is_dir():
+            yaml_files.extend(sorted(packages_dir.rglob("*.yaml")))
         return yaml_files
 
     def validate_all(self) -> bool:
@@ -266,10 +270,12 @@ class YAMLValidator:
                 all_valid = False
                 continue
 
-            # Structure validation for specific files
-            self.validate_configuration_structure(file_path)
-            self.validate_automations_structure(file_path)
-            self.validate_scripts_structure(file_path)
+            # Structure validation for specific top-level files only; a package
+            # named e.g. automations.yaml has package (dict) shape instead
+            if file_path.parent == self.config_dir:
+                self.validate_configuration_structure(file_path)
+                self.validate_automations_structure(file_path)
+                self.validate_scripts_structure(file_path)
 
         return all_valid
 
