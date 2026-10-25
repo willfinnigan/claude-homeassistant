@@ -40,7 +40,7 @@ robovac_clean_and_empty:
       hours: 1
       minutes: 0
       seconds: 0
-    continue_on_timeout: false
+    continue_on_timeout: true
   - action: vacuum.return_to_base
     metadata: {}
     data: {}

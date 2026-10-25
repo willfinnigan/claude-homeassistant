@@ -19,6 +19,9 @@
     data: {}
     target:
       entity_id: input_boolean.is_night_time
+  - action: timer.cancel
+    target:
+      entity_id: timer.night_light_timer
   mode: single
 - id: '1765833450742'
   alias: Family room off
@@ -38,93 +41,52 @@
       entity_id: light.family_room_lamp
   mode: single
 - id: '1765836898527'
-  alias: Night light on
-  description: ''
+  alias: Night light
+  description: At night, hallway motion turns on the family room night scene and
+    (re)starts the timer; the lamp turns off when the timer finishes.
   triggers:
   - trigger: state
-    entity_id:
-    - binary_sensor.hallway_motion
-    to:
-    - 'on'
-  - trigger: state
-    entity_id:
-    - timer.night_light_timer
-    from:
-    - active
-    to:
-    - idle
-  conditions:
-  - condition: state
-    entity_id: input_boolean.light_automations
-    state:
-    - 'on'
-  - condition: state
-    entity_id: input_boolean.is_night_time
-    state:
-    - 'on'
-  actions:
-  - if:
-    - condition: state
-      entity_id: binary_sensor.hallway_motion
-      state:
-      - 'on'
-    then:
-    - action: timer.start
-      metadata: {}
-      data: {}
-      target:
-        entity_id: timer.night_light_timer
-    - if:
-      - condition: device
-        type: is_off
-        device_id: 542e71b70d5043301fef3b4bacea4032
-        entity_id: 75ef7adc582cdab6060dc30f7f370f79
-        domain: light
-      then:
-      - action: scene.turn_on
-        metadata: {}
-        data: {}
-        target:
-          entity_id: scene.living_room_night
-      alias: Turn on lights (if they are off)
-    else:
-    - if:
-      - condition: state
-        entity_id: timer.night_light_timer
-        state:
-        - idle
-      then:
-      - action: light.turn_off
-        metadata: {}
-        data: {}
-        target:
-          entity_id: light.family_room_lamp
-      alias: If timer has finished, turn off lights
-    alias: If motion on, turn on, else, turn off after timer
-  mode: single
-- id: '1765837510319'
-  alias: Night light off
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - timer.night_light_timer
-    from:
-    - active
-    to:
-    - idle
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 2
+    entity_id: binary_sensor.hallway_motion
+    to: 'on'
+    id: motion
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.night_light_timer
+    id: timer_finished
   conditions: []
   actions:
-  - action: light.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: light.family_room_lamp
-  mode: single
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: motion
+      - condition: state
+        entity_id: input_boolean.light_automations
+        state: 'on'
+      - condition: state
+        entity_id: input_boolean.is_night_time
+        state: 'on'
+      sequence:
+      - action: timer.start
+        target:
+          entity_id: timer.night_light_timer
+      - if:
+        - condition: state
+          entity_id: light.family_room_lamp
+          state: 'off'
+        then:
+        - action: scene.turn_on
+          target:
+            entity_id: scene.living_room_night
+        alias: Turn on lights (if they are off)
+    - conditions:
+      - condition: trigger
+        id: timer_finished
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.family_room_lamp
+  mode: queued
 - id: '1766256960339'
   alias: Bedroom relax on
   description: ''
@@ -163,10 +125,9 @@
     trigger: device
   conditions: []
   actions:
-  - type: turn_off
-    device_id: 71d938a1b47a20e8ec7ca3552766144f
-    entity_id: 54e5274eb795b8333c90f248c79c8a36
-    domain: light
+  - action: light.turn_off
+    target:
+      entity_id: light.bedroom_lamp
   mode: single
 - id: '1766257145720'
   alias: Bedroom night
