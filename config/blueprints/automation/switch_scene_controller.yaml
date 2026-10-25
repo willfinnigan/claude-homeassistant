@@ -1,0 +1,383 @@
+blueprint:
+  name: Switch Scene Controller (Zigbee2MQTT)
+  description: |
+    Activate scenes based on Zigbee2MQTT switch button events.
+
+    Configure up to 10 different button events to trigger scenes.
+    Perfect for multi-button scene controllers with press, hold, and double-press actions.
+
+    **How to use:**
+    1. Select one or more Zigbee2MQTT switch devices using the dropdown
+    2. Check the Developer Tools > Events to see what events your switches send
+       - Look for 'zigbee2mqtt_event' or listen to MQTT topic 'zigbee2mqtt/YOUR_SWITCH'
+    3. For each button event you want to configure:
+       - Enter the action name (e.g., "single", "double", "hold", "on", "off", "brightness_up")
+       - Optionally specify the click type if your switch uses it
+       - Select the scene to activate
+    4. Leave unused event slots empty
+    5. All selected switches will trigger the same scene mappings
+
+  domain: automation
+  input:
+    switch_device:
+      name: Switch Device(s)
+      description: Select one or more Zigbee2MQTT switch devices
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: mqtt
+
+    # Event 1
+    event_1_action:
+      name: Event 1 - Action
+      description: 'Action name from Zigbee2MQTT (e.g., "single", "on", "brightness_up", "press_1")'
+      default: ''
+      selector:
+        text:
+    event_1_click:
+      name: Event 1 - Click Type (optional)
+      description: 'If your switch sends click info (e.g., "single", "double", "long"). Leave empty if not used.'
+      default: ''
+      selector:
+        text:
+    scene_1:
+      name: Event 1 - Scene
+      description: Scene to activate
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 2
+    event_2_action:
+      name: Event 2 - Action
+      default: ''
+      selector:
+        text:
+    event_2_click:
+      name: Event 2 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_2:
+      name: Event 2 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 3
+    event_3_action:
+      name: Event 3 - Action
+      default: ''
+      selector:
+        text:
+    event_3_click:
+      name: Event 3 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_3:
+      name: Event 3 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 4
+    event_4_action:
+      name: Event 4 - Action
+      default: ''
+      selector:
+        text:
+    event_4_click:
+      name: Event 4 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_4:
+      name: Event 4 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 5
+    event_5_action:
+      name: Event 5 - Action
+      default: ''
+      selector:
+        text:
+    event_5_click:
+      name: Event 5 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_5:
+      name: Event 5 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 6
+    event_6_action:
+      name: Event 6 - Action
+      default: ''
+      selector:
+        text:
+    event_6_click:
+      name: Event 6 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_6:
+      name: Event 6 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 7
+    event_7_action:
+      name: Event 7 - Action
+      default: ''
+      selector:
+        text:
+    event_7_click:
+      name: Event 7 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_7:
+      name: Event 7 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 8
+    event_8_action:
+      name: Event 8 - Action
+      default: ''
+      selector:
+        text:
+    event_8_click:
+      name: Event 8 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_8:
+      name: Event 8 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 9
+    event_9_action:
+      name: Event 9 - Action
+      default: ''
+      selector:
+        text:
+    event_9_click:
+      name: Event 9 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_9:
+      name: Event 9 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+    # Event 10
+    event_10_action:
+      name: Event 10 - Action
+      default: ''
+      selector:
+        text:
+    event_10_click:
+      name: Event 10 - Click Type (optional)
+      default: ''
+      selector:
+        text:
+    scene_10:
+      name: Event 10 - Scene
+      default:
+      selector:
+        entity:
+          filter:
+            - domain: scene
+
+mode: queued
+max_exceeded: silent
+
+variables:
+  switch_devices: !input switch_device
+  # Extract friendly names from all devices
+  switch_friendly_names: >
+    {% set ns = namespace(names=[]) %}
+    {% for device in switch_devices %}
+      {% set entities = device_entities(device) %}
+      {% if entities | length > 0 %}
+        {% set friendly_name = entities[0].split('.')[1] if '.' in entities[0] else entities[0] %}
+        {% set ns.names = ns.names + [friendly_name] %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.names }}
+
+trigger:
+  - platform: event
+    event_type: zigbee2mqtt_event
+
+condition:
+  - condition: template
+    value_template: >
+      {{ trigger.event.data.friendly_name in switch_friendly_names }}
+
+action:
+  - variables:
+      event_action: "{{ trigger.event.data.action | default('') }}"
+      event_click: "{{ trigger.event.data.click | default('') }}"
+  - choose:
+      # Event 1
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_1_action %}
+              {% set click_match = (!input event_1_click == '') or (event_click == !input event_1_click) %}
+              {% set scene_set = !input scene_1 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_1_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_1
+
+      # Event 2
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_2_action %}
+              {% set click_match = (!input event_2_click == '') or (event_click == !input event_2_click) %}
+              {% set scene_set = !input scene_2 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_2_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_2
+
+      # Event 3
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_3_action %}
+              {% set click_match = (!input event_3_click == '') or (event_click == !input event_3_click) %}
+              {% set scene_set = !input scene_3 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_3_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_3
+
+      # Event 4
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_4_action %}
+              {% set click_match = (!input event_4_click == '') or (event_click == !input event_4_click) %}
+              {% set scene_set = !input scene_4 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_4_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_4
+
+      # Event 5
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_5_action %}
+              {% set click_match = (!input event_5_click == '') or (event_click == !input event_5_click) %}
+              {% set scene_set = !input scene_5 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_5_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_5
+
+      # Event 6
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_6_action %}
+              {% set click_match = (!input event_6_click == '') or (event_click == !input event_6_click) %}
+              {% set scene_set = !input scene_6 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_6_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_6
+
+      # Event 7
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_7_action %}
+              {% set click_match = (!input event_7_click == '') or (event_click == !input event_7_click) %}
+              {% set scene_set = !input scene_7 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_7_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_7
+
+      # Event 8
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_8_action %}
+              {% set click_match = (!input event_8_click == '') or (event_click == !input event_8_click) %}
+              {% set scene_set = !input scene_8 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_8_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_8
+
+      # Event 9
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_9_action %}
+              {% set click_match = (!input event_9_click == '') or (event_click == !input event_9_click) %}
+              {% set scene_set = !input scene_9 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_9_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_9
+
+      # Event 10
+      - conditions:
+          - condition: template
+            value_template: >
+              {% set action_match = event_action == !input event_10_action %}
+              {% set click_match = (!input event_10_click == '') or (event_click == !input event_10_click) %}
+              {% set scene_set = !input scene_10 not in [none, '', null] %}
+              {{ action_match and click_match and scene_set and !input event_10_action != '' }}
+        sequence:
+          - service: scene.turn_on
+            target:
+              entity_id: !input scene_10

@@ -1,46 +1,288 @@
-# Example Home Assistant Scenes
-# These capture the state of multiple entities for quick activation
-
-- name: "Movie Night"
+- id: '1764517990701'
+  name: Dining room chill
   entities:
-    light.living_room_main:
-      state: on
-      brightness: 10
-      color_temp: 454
-    light.living_room_accent:
-      state: off
-    media_player.living_room_tv:
-      state: on
-      source: "Netflix"
-
-- name: "Dinner Time"
-  entities:
-    light.dining_room_chandelier:
-      state: on
-      brightness: 180
-      color_temp: 350
-    light.kitchen_under_cabinet:
-      state: on
+    light.dining_room_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: xy
       brightness: 255
-
-- name: "Work From Home"
-  entities:
-    light.office_desk:
-      state: on
+      color_temp_kelvin:
+      color_temp:
+      hs_color:
+      - 308.125
+      - 37.647
+      rgb_color:
+      - 255
+      - 159
+      - 242
+      xy_color:
+      - 0.371
+      - 0.239
+      friendly_name: Dining room lamp
+      supported_features: 44
+      state: 'on'
+    light.dining_room_main:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: xy
       brightness: 255
-      color_temp: 250
-    climate.office:
-      state: heat_cool
-      temperature: 72
-    switch.office_fan:
-      state: on
-
-- name: "Away Mode"
+      color_temp_kelvin:
+      color_temp:
+      hs_color:
+      - 3.495
+      - 40.392
+      rgb_color:
+      - 255
+      - 158
+      - 152
+      xy_color:
+      - 0.473
+      - 0.323
+      friendly_name: Dining room main
+      supported_features: 44
+      state: 'on'
+  metadata: {}
+- id: '1765834488238'
+  name: Family room relax
   entities:
-    light.front_porch:
-      state: on
-      brightness: 128
-    climate.main_thermostat:
-      state: away
-    alarm_control_panel.home_security:
-      state: armed_away
+    light.family_room_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 137
+      - 14
+      xy_color:
+      - 0.598
+      - 0.383
+      friendly_name: Family room lamp
+      supported_features: 44
+      state: 'on'
+  metadata: {}
+  icon: mdi:weather-sunset-down
+- id: '1765834581237'
+  name: Family room night
+  entities:
+    light.family_room_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: xy
+      brightness: 89
+      color_temp_kelvin:
+      color_temp:
+      hs_color:
+      - 30.952
+      - 98.824
+      rgb_color:
+      - 255
+      - 133
+      - 3
+      xy_color:
+      - 0.606
+      - 0.379
+      friendly_name: Family room lamp
+      supported_features: 44
+      state: 'on'
+  icon: mdi:weather-night
+  metadata: {}
+- id: '1765834697848'
+  name: Family room bright
+  entities:
+    light.family_room_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 3802
+      color_temp: 263
+      hs_color:
+      - 26.923
+      - 38.579
+      rgb_color:
+      - 255
+      - 201
+      - 157
+      xy_color:
+      - 0.432
+      - 0.368
+      friendly_name: Family room lamp
+      supported_features: 44
+      state: 'on'
+  icon: mdi:brightness-7
+  metadata: {}
+- id: '1766256810797'
+  name: Bedroom relax
+  entities:
+    light.bedroom_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 137
+      - 14
+      xy_color:
+      - 0.598
+      - 0.383
+      friendly_name: Bedroom lamp
+      supported_features: 44
+      state: 'on'
+  icon: mdi:sun-compass
+  metadata: {}
+- id: '1766256887177'
+  name: Bedroom night
+  entities:
+    light.bedroom_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - blink
+      - breathe
+      - okay
+      - channel_change
+      - candle
+      - fireplace
+      - colorloop
+      - finish_effect
+      - stop_effect
+      - stop_hue_effect
+      supported_color_modes:
+      - color_temp
+      - xy
+      effect:
+      color_mode: color_temp
+      brightness: 92
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 137
+      - 14
+      xy_color:
+      - 0.598
+      - 0.383
+      friendly_name: Bedroom lamp
+      supported_features: 44
+      state: 'on'
+  icon: mdi:weather-night
+  metadata: {}

@@ -1,51 +1,192 @@
-# Example Home Assistant Automations
-# These are example automations showcasing common patterns
-
-- id: 'example_motion_lights'
-  alias: 'Example: Motion Activated Lights'
-  description: 'Turn on lights when motion is detected'
-  trigger:
-    - platform: state
-      entity_id: binary_sensor.living_room_motion
-      to: 'on'
-  condition:
+- id: '1765833381747'
+  alias: Family room on
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 6062494a167c40777ec88fcef6c09253
+    type: action
+    subtype: on_press_release
+    trigger: device
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: scene.living_room_evening
+  - action: input_boolean.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: input_boolean.is_night_time
+  mode: single
+- id: '1765833450742'
+  alias: Family room off
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 6062494a167c40777ec88fcef6c09253
+    type: action
+    subtype: off_press_release
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.family_room_lamp
+  mode: single
+- id: '1765836898527'
+  alias: Night light on
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.hallway_motion
+    to:
+    - 'on'
+  - trigger: state
+    entity_id:
+    - timer.night_light_timer
+    from:
+    - active
+    to:
+    - idle
+  conditions:
+  - condition: state
+    entity_id: input_boolean.light_automations
+    state:
+    - 'on'
+  - condition: state
+    entity_id: input_boolean.is_night_time
+    state:
+    - 'on'
+  actions:
+  - if:
     - condition: state
-      entity_id: sun.sun
-      state: 'below_horizon'
-  action:
-    - service: light.turn_on
+      entity_id: binary_sensor.hallway_motion
+      state:
+      - 'on'
+    then:
+    - action: timer.start
+      metadata: {}
+      data: {}
       target:
-        entity_id: light.living_room_main
-      data:
-        brightness_pct: 75
-
-- id: 'example_schedule_lights'
-  alias: 'Example: Evening Light Schedule'
-  description: 'Turn on evening lights at sunset'
-  trigger:
-    - platform: sun
-      event: sunset
-      offset: "-00:30:00"
-  action:
-    - service: light.turn_on
-      target:
-        area_id: living_room
-      data:
-        brightness_pct: 50
-
-- id: 'example_device_notification'
-  alias: 'Example: Low Battery Notification'
-  description: 'Notify when device battery is low'
-  trigger:
-    - platform: numeric_state
-      entity_id: sensor.phone_battery_level
-      below: 20
-  condition:
-    - condition: time
-      after: '09:00:00'
-      before: '22:00:00'
-  action:
-    - service: notify.mobile_app
-      data:
-        title: "Low Battery Alert"
-        message: "Your phone battery is at {{ states('sensor.phone_battery_level') }}%"
+        entity_id: timer.night_light_timer
+    - if:
+      - condition: device
+        type: is_off
+        device_id: 542e71b70d5043301fef3b4bacea4032
+        entity_id: 75ef7adc582cdab6060dc30f7f370f79
+        domain: light
+      then:
+      - action: scene.turn_on
+        metadata: {}
+        data: {}
+        target:
+          entity_id: scene.living_room_night
+      alias: Turn on lights (if they are off)
+    else:
+    - if:
+      - condition: state
+        entity_id: timer.night_light_timer
+        state:
+        - idle
+      then:
+      - action: light.turn_off
+        metadata: {}
+        data: {}
+        target:
+          entity_id: light.family_room_lamp
+      alias: If timer has finished, turn off lights
+    alias: If motion on, turn on, else, turn off after timer
+  mode: single
+- id: '1765837510319'
+  alias: Night light off
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - timer.night_light_timer
+    from:
+    - active
+    to:
+    - idle
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 2
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.family_room_lamp
+  mode: single
+- id: '1766256960339'
+  alias: Bedroom relax on
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: edf73b65039f75ab06e40e2cdad88cab
+    type: action
+    subtype: on_press_release
+    trigger: device
+  - domain: mqtt
+    device_id: 5930fc6e466c1a11aabb15f323560731
+    type: action
+    subtype: on_press_release
+    trigger: device
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: scene.bedroom_relax
+  mode: single
+- id: '1766257017833'
+  alias: Bedroom lamp off
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: edf73b65039f75ab06e40e2cdad88cab
+    type: action
+    subtype: off_press_release
+    trigger: device
+  - domain: mqtt
+    device_id: 5930fc6e466c1a11aabb15f323560731
+    type: action
+    subtype: off_press_release
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: 71d938a1b47a20e8ec7ca3552766144f
+    entity_id: 54e5274eb795b8333c90f248c79c8a36
+    domain: light
+  mode: single
+- id: '1766257145720'
+  alias: Bedroom night
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: edf73b65039f75ab06e40e2cdad88cab
+    type: action
+    subtype: up_press_release
+    trigger: device
+  - domain: mqtt
+    device_id: 5930fc6e466c1a11aabb15f323560731
+    type: action
+    subtype: up_press_release
+    trigger: device
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: scene.bedroom_night
+  mode: single
