@@ -126,8 +126,8 @@ scene:
       light.dining_room_lamp:
         state: "on"
         brightness: 38
-        color_mode: color_temp
-        color_temp_kelvin: 2000
+        color_mode: xy
+        xy_color: [0.606, 0.379]
       light.dining_room_main_lights:
         state: "off"
       light.dining_room_wall_lights:
