@@ -1,8 +1,8 @@
 # Switch -> scene lighting, identical in every room.
 #
 # Each dimmer button is a scene category and pressing it again cycles within
-# the category. Off turns the lamp off; holding up/down dims. If the lamp went
-# off less than recent_hours ago, a button brings back the last scene of its
+# the category. Off turns the room's lights off; holding up/down (or turning a
+# dial) dims. If the lights went off less than recent_hours ago, a button brings back the last scene of its
 # category (if used within session_hours); otherwise it starts from the house
 # mode default. House mode is set from the clock for now; later it can be set
 # from sensors (dinner, film, ...) without changing the switch logic.
@@ -75,6 +75,9 @@ automation:
       - trigger: mqtt
         topic: zigbee2mqtt/Study lamp switch/action
         id: study
+      - trigger: mqtt
+        topic: zigbee2mqtt/Study hallway tap dial/action
+        id: study_hallway
     actions:
       - action: script.lighting_button
         data:
@@ -114,9 +117,11 @@ script:
         selector:
           text:
     variables:
-      # Zigbee2MQTT action -> [button, kind]. On/off react on press (they have
-      # no hold use); up/down react on release so a hold never changes scene.
-      # The gen2 dimmer's power button sends on_*, its Hue button off_*.
+      # Zigbee2MQTT action -> [button, kind]. Hue dimmers: on/off react on
+      # press (they have no hold use); up/down react on release so a hold never
+      # changes scene. The gen2 dimmer's power button sends on_*, its Hue
+      # button off_*. Tap dial: buttons 1-4 = on/up/down/off, the dial dims
+      # (its duplicate brightness_step_* actions are ignored).
       actions:
         on_press: ["on", press]
         off_press: ["off", press]
@@ -124,10 +129,21 @@ script:
         down_press_release: [down, press]
         up_hold: [up, hold]
         down_hold: [down, hold]
-      # Each room's lamp and its scenes per button, in cycle order
+        button_1_press: ["on", press]
+        button_2_press: [up, press]
+        button_3_press: [down, press]
+        button_4_press: ["off", press]
+        dial_rotate_right_step: [up, hold]
+        dial_rotate_right_slow: [up, hold]
+        dial_rotate_right_fast: [up, hold]
+        dial_rotate_left_step: [down, hold]
+        dial_rotate_left_slow: [down, hold]
+        dial_rotate_left_fast: [down, hold]
+      # Each room's lights and its scenes per button, in cycle order
       rooms:
         bedroom:
-          lamp: light.bedroom_lamp
+          lights:
+            - light.bedroom_lamp
           scenes:
             "on":
               - scene.bedroom_standard
@@ -144,7 +160,8 @@ script:
               - scene.bedroom_colourful
               - scene.bedroom_christmas
         family_room:
-          lamp: light.family_room_lamp
+          lights:
+            - light.family_room_lamp
           scenes:
             "on":
               - scene.family_room_standard
@@ -161,7 +178,8 @@ script:
               - scene.family_room_colourful
               - scene.family_room_christmas
         study:
-          lamp: light.study_lamp
+          lights:
+            - light.study_lamp
           scenes:
             "on":
               - scene.study_standard
@@ -177,6 +195,25 @@ script:
               - scene.study_night
               - scene.study_colourful
               - scene.study_christmas
+        study_hallway:
+          lights:
+            - light.study_hallway_wall_light_1
+            - light.study_hallway_wall_light_2
+          scenes:
+            "on":
+              - scene.study_hallway_standard
+              - scene.study_hallway_relax
+              - scene.study_hallway_read
+            up:
+              - scene.study_hallway_bright
+              - scene.study_hallway_concentrate
+              - scene.study_hallway_energise
+            down:
+              - scene.study_hallway_film
+              - scene.study_hallway_evening
+              - scene.study_hallway_night
+              - scene.study_hallway_colourful
+              - scene.study_hallway_christmas
       # Scene (by name suffix) each button starts on, per house mode
       mode_defaults:
         morning: {"on": standard, up: energise, down: evening}
@@ -190,7 +227,7 @@ script:
       recent_hours: 2
       session_hours: 12
       transition: 0.4
-      # Brightness is 0-255; never step to 0, which would turn the lamp off
+      # Brightness is 0-255; never step to 0, which would turn the lights off
       dim_step: 25
       dim_floor: 8
       dim_from_off: 26
@@ -200,21 +237,23 @@ script:
           {{ {'branch': 'ignore'} }}
         {% else %}
           {% set button, kind = act[0], act[1] %}
-          {% set lamp = rooms[room].lamp %}
-          {% set lamp_state = expand(lamp) | first | default(none) %}
-          {% set lamp_on = is_state(lamp, 'on') %}
-          {% set lamp_changed = lamp_state.last_changed if lamp_state else now() %}
+          {% set lights = rooms[room].lights %}
+          {% set lit = lights | select('is_state', 'on') | list %}
+          {% set lamp_on = lit | count > 0 %}
+          {# when the room last switched on or off (latest change of its lights) #}
+          {% set lamp_changed = expand(lights) | map(attribute='last_changed')
+                                | max | default(now(), true) %}
           {% set mode = assume_mode | default('', true) or states('input_select.house_mode') %}
           {% set mode = mode if mode in mode_defaults else fallback_mode %}
           {% if button == 'off' %}
             {{ {'branch': 'off', 'mode': mode} }}
           {% elif kind == 'hold' %}
-            {% set b = state_attr(lamp, 'brightness') | int(0) %}
+            {% set b = state_attr(lit | first | default(lights | first), 'brightness') | int(0) %}
             {% if lamp_on %}
               {% set step = dim_step if button == 'up' else -dim_step %}
-              {{ {'branch': 'dim', 'brightness': [[b + step, dim_floor] | max, 255] | min, 'mode': mode} }}
+              {{ {'branch': 'dim', 'targets': lit, 'brightness': [[b + step, dim_floor] | max, 255] | min, 'mode': mode} }}
             {% elif button == 'up' %}
-              {{ {'branch': 'dim', 'brightness': dim_from_off, 'mode': mode} }}
+              {{ {'branch': 'dim', 'targets': lights, 'brightness': dim_from_off, 'mode': mode} }}
             {% else %}
               {{ {'branch': 'ignore', 'mode': mode} }}
             {% endif %}
@@ -228,7 +267,7 @@ script:
                   {% if category == button %}{% set ns.cat = ns.cat + [s] %}{% endif %}
                   {% set t = as_datetime(states(s), none) %}
                   {% if t is not none %}
-                    {# current = used since the lamp last came on, or just now (Z2M echo lag) #}
+                    {# current = used since the lights last came on, or just now (Z2M echo lag) #}
                     {% if (lamp_on and t >= lamp_changed - timedelta(seconds=5))
                           or t > now() - timedelta(seconds=3) %}
                       {% if ns.cur_ts is none or t > ns.cur_ts %}
@@ -272,14 +311,14 @@ script:
             sequence:
               - action: light.turn_off
                 target:
-                  entity_id: "{{ rooms[room].lamp }}"
+                  entity_id: "{{ rooms[room].lights }}"
                 data:
                   transition: "{{ transition }}"
           - conditions: "{{ decision.branch == 'dim' }}"
             sequence:
               - action: light.turn_on
                 target:
-                  entity_id: "{{ rooms[room].lamp }}"
+                  entity_id: "{{ decision.targets }}"
                 data:
                   brightness: "{{ decision.brightness }}"
                   transition: "{{ transition }}"
@@ -287,7 +326,7 @@ script:
             sequence:
               - action: light.turn_on
                 target:
-                  entity_id: "{{ rooms[room].lamp }}"
+                  entity_id: "{{ rooms[room].lights }}"
           - conditions: "{{ decision.scene | default(none) is not none }}"
             sequence:
               - action: scene.turn_on
