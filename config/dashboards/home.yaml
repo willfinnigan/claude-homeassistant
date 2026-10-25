@@ -989,18 +989,6 @@ views:
               - condition: state
                 entity: binary_sensor.christmas_season
                 state: "on"
-          - type: tile
-            entity: scene.dining_room_chill
-            name: Chill
-            icon: mdi:glass-cocktail
-            hide_state: true
-            tap_action:
-              action: perform-action
-              perform_action: scene.turn_on
-              target:
-                entity_id: scene.dining_room_chill
-            grid_options:
-              columns: 6
       - type: grid
         cards:
           - type: heading

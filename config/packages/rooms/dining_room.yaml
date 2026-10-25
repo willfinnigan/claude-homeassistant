@@ -1,8 +1,7 @@
 # Dining room scenes (package). Every switched room has the same set, used by
 # script.lighting_button in packages/lighting.yaml. Keep names as
 # "Dining room <scene>" so entity_ids stay scene.dining_room_<scene>.
-# Mood scenes use the lamp alone (main and wall lights off). Dining room chill
-# is an extra scene, outside the button cycle.
+# Mood scenes use the lamp alone (main and wall lights off).
 scene:
   - id: "dining_room_standard"
     name: Dining room standard
@@ -158,14 +157,3 @@ scene:
         state: "off"
       light.dining_room_wall_lights:
         state: "off"
-  - id: "1764517990701"
-    name: Dining room chill
-    entities:
-      light.dining_room_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: xy
-        xy_color: [0.371, 0.239]
-      light.dining_room_main_lights:
-        state: "on"
-        brightness: 255
