@@ -102,6 +102,7 @@ Useful non-UI routes:
 - Scenes: `POST /api/services/scene/reload`
 - Scripts: `POST /api/services/script/reload`
 - YAML helpers: `POST /api/services/input_select/reload` (etc.)
+- Template sensors: `POST /api/services/template/reload`
 - `make push` runs all of these (automations last); a brand-new integration
   section or the first `packages:` include needs a restart
 

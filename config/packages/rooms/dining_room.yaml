@@ -1,6 +1,166 @@
-# Dining room scenes (package). No switch in this room yet, so these are not
-# wired into script.lighting_button.
+# Dining room scenes (package). Every switched room has the same set, used by
+# script.lighting_button in packages/lighting.yaml. Keep names as
+# "Dining room <scene>" so entity_ids stay scene.dining_room_<scene>.
+# Mood scenes use the lamp alone, with the wall lights at most very dim (the
+# wall dimmer's own minimum is 20 %). Dining room chill is an extra scene,
+# outside the button cycle.
 scene:
+  - id: "dining_room_standard"
+    name: Dining room standard
+    icon: mdi:lightbulb
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 204
+        color_mode: color_temp
+        color_temp_kelvin: 2700
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 204
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 153
+  - id: "dining_room_relax"
+    name: Dining room relax
+    icon: mdi:sofa
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 178
+        color_mode: color_temp
+        color_temp_kelvin: 2200
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 64
+  - id: "dining_room_read"
+    name: Dining room read
+    icon: mdi:book-open-variant
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 3000
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 255
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 153
+  - id: "dining_room_bright"
+    name: Dining room bright
+    icon: mdi:brightness-7
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 3500
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 255
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 255
+  - id: "dining_room_concentrate"
+    name: Dining room concentrate
+    icon: mdi:head-lightbulb
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 4500
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 255
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 255
+  - id: "dining_room_energise"
+    name: Dining room energise
+    icon: mdi:white-balance-sunny
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 6000
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 255
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 255
+  - id: "dining_room_film"
+    name: Dining room film
+    icon: mdi:movie-open
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 38
+        color_mode: color_temp
+        color_temp_kelvin: 2200
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+  - id: "dining_room_evening"
+    name: Dining room evening
+    icon: mdi:glass-wine
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 102
+        color_mode: xy
+        xy_color: [0.5, 0.33]
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 10
+  - id: "dining_room_night"
+    name: Dining room night
+    icon: mdi:weather-night
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 38
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+  - id: "dining_room_colourful"
+    name: Dining room colourful
+    icon: mdi:palette
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 153
+        color_mode: xy
+        xy_color: [0.25, 0.1]
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+  - id: "dining_room_christmas"
+    name: Dining room christmas
+    icon: mdi:pine-tree
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 178
+        color_mode: xy
+        xy_color: [0.67, 0.32]
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 10
   - id: "1764517990701"
     name: Dining room chill
     entities:

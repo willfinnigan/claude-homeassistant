@@ -10,8 +10,10 @@
 #
 # Room scenes live in packages/rooms/<room>.yaml and list every light in the
 # room (the script finds a room's lights from its scenes). To add a room: give
-# it the standard scenes, add it to `rooms` in script.lighting_button and add a
-# trigger for its remote(s) to "Lighting - remotes".
+# it the standard scenes (assigned to the room's area), add it to `rooms` in
+# script.lighting_button, `room_ids` in script.lighting_all_off and a
+# "<Room> lighting" sensor, add a trigger for its remote(s) to "Lighting -
+# remotes", and add the room to dashboards/home.yaml.
 
 input_select:
   house_mode:
@@ -80,6 +82,9 @@ automation:
       - trigger: mqtt
         topic: zigbee2mqtt/Study hallway tap dial/action
         id: study_hallway
+      - trigger: mqtt
+        topic: zigbee2mqtt/Dining room switch/action
+        id: dining_room
     actions:
       - action: script.lighting_button
         data:
@@ -101,6 +106,7 @@ automation:
           - light.study_lamp
           - light.study_hallway_wall_light_1
           - light.study_hallway_wall_light_2
+          - light.dining_room_lamp
         from: unavailable
         to: "on"
     conditions:
@@ -116,7 +122,83 @@ automation:
           button_action: power_on
           off_since: "{{ trigger.from_state.last_changed.isoformat() }}"
 
+template:
+  - binary_sensor:
+      # Seasonal scenes are only shown (and cycled) in their month
+      - name: Christmas season
+        unique_id: christmas_season
+        icon: mdi:pine-tree
+        state: "{{ now().month == 12 }}"
+  - sensor:
+      # "<Room> lighting": the room's current scene ("Relax"), "On" when its
+      # lights were changed some other way, or "Off". The room is the area
+      # named by the entity_id, so every room uses the same template.
+      - name: Bedroom lighting
+        unique_id: bedroom_lighting
+        icon: mdi:lightbulb-group
+        state: &room_lighting >-
+          {% set area = this.entity_id | replace('sensor.', '') | replace('_lighting', '') %}
+          {% set lights = area_entities(area) | select('match', 'light[.]') | list %}
+          {% if lights | select('is_state', 'on') | list | count == 0 %}
+            Off
+          {% else %}
+            {% set changed = expand(lights) | map(attribute='last_changed') | max %}
+            {% set ns = namespace(name='On', ts=none) %}
+            {% for s in expand(area_entities(area) | select('match', 'scene[.]') | list) %}
+              {% set t = as_datetime(s.state, none) %}
+              {% if t is not none and t >= changed - timedelta(seconds=5)
+                    and (ns.ts is none or t > ns.ts) %}
+                {% set ns.name = s.name[area_name(area) | length:] | trim | capitalize %}
+                {% set ns.ts = t %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.name }}
+          {% endif %}
+      - name: Family room lighting
+        unique_id: family_room_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
+      - name: Study lighting
+        unique_id: study_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
+      - name: Study hallway lighting
+        unique_id: study_hallway_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
+      - name: Dining room lighting
+        unique_id: dining_room_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
+
 script:
+  lighting_all_off:
+    alias: Lighting - all off
+    description: >-
+      Presses Off in every room whose lights are on, so each room saves its
+      adjusted state like a remote's Off would.
+    icon: mdi:lightbulb-group-off
+    mode: single
+    variables:
+      room_ids:
+        - bedroom
+        - family_room
+        - study
+        - study_hallway
+        - dining_room
+    sequence:
+      - repeat:
+          for_each: "{{ room_ids }}"
+          sequence:
+            - if: >-
+                {{ area_entities(repeat.item) | select('match', 'light[.]')
+                   | select('is_state', 'on') | list | count > 0 }}
+              then:
+                - action: script.lighting_button
+                  data:
+                    room: "{{ repeat.item }}"
+                    button_action: off_press
+
   lighting_button:
     alias: Lighting - button
     description: >-
@@ -179,6 +261,14 @@ script:
         dial_rotate_left_step: [down, hold]
         dial_rotate_left_slow: [down, hold]
         dial_rotate_left_fast: [down, hold]
+        # Tuya 4-button switch (event mode): 1-4 = on/up/down/off; holding 2
+        # or 3 dims one step (it sends a single hold event)
+        1_single: ["on", press]
+        2_single: [up, press]
+        3_single: [down, press]
+        4_single: ["off", press]
+        2_hold: [up, hold]
+        3_hold: [down, hold]
         # Sent by "Lighting - power restored" when bulbs get power back
         power_on: ["on", power]
       # Each room's scenes per button, in cycle order. A room's lights are the
@@ -248,6 +338,22 @@ script:
               - scene.study_hallway_night
               - scene.study_hallway_colourful
               - scene.study_hallway_christmas
+        dining_room:
+          scenes:
+            "on":
+              - scene.dining_room_standard
+              - scene.dining_room_relax
+              - scene.dining_room_read
+            up:
+              - scene.dining_room_bright
+              - scene.dining_room_concentrate
+              - scene.dining_room_energise
+            down:
+              - scene.dining_room_film
+              - scene.dining_room_evening
+              - scene.dining_room_night
+              - scene.dining_room_colourful
+              - scene.dining_room_christmas
       # Scene (by name suffix) each button starts on, per house mode
       mode_defaults:
         morning: {"on": standard, up: energise, down: evening}
@@ -347,7 +453,8 @@ script:
           {% set default = ns.cat | select('search', want ~ '$') | first
                            | default(ns.cat | first | default(none)) %}
           {% if button == 'off' %}
-            {{ {'branch': 'off', 'mode': mode, 'delete': ns.snaps,
+            {# already off: keep the snapshot the previous Off saved #}
+            {{ {'branch': 'off', 'mode': mode, 'delete': ns.snaps if lamp_on else [],
                 'snapshot': ('snap_' ~ ns.cur[6:]) if adjusted else none, 'snapshot_lights': lit} }}
           {% elif kind == 'hold' %}
             {% set b = state_attr(lit | first | default(lights | first), 'brightness') | int(0) %}

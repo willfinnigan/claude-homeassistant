@@ -44,6 +44,7 @@ views:
               - sensor.study_lamp_switch_battery
               - sensor.family_room_switch_1_battery
               - sensor.study_hallway_tap_dial_battery
+              - sensor.dining_room_switch_battery
               - sensor.robovac_battery
               - sensor.robovac_2_battery
               - sensor.iphone_216_battery_level

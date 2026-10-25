@@ -1,7 +1,11 @@
 # Household dashboard (YAML mode; edit here, not in the UI). Registered under
-# lovelace: dashboards: in configuration.yaml. The room buttons call
-# script.lighting_button exactly like the wall remotes (Everyday / Bright /
-# Mood / Off); press and hold one to see every scene.
+# lovelace: dashboards: in configuration.yaml.
+#
+# Each room has the same On / Bright / Mood / Off buttons as the wall remotes
+# (they call script.lighting_button, so pressing again cycles), a Scenes tile
+# showing the room's current scene (sensor.<room>_lighting) that opens the
+# room's scene page, and its lights (tap to toggle; brightness in the light's
+# dialog). Room scene pages are subviews at /home-main/<room-with-hyphens>.
 title: Home
 views:
   - title: Home
@@ -16,18 +20,24 @@ views:
         entity: binary_sensor.rupert
       - type: entity
         entity: binary_sensor.pearl
+      - type: entity
+        entity: weather.forecast_home
     sections:
       - type: grid
         cards:
           - type: heading
             heading: House
-            icon: mdi:home-clock
+            icon: mdi:home-outline
           - type: tile
-            entity: input_select.house_mode
-            name: Mode
-            features_position: bottom
-            features:
-              - type: select-options
+            entity: script.lighting_all_off
+            name: All lights off
+            icon: mdi:lightbulb-group-off
+            color: grey
+            hide_state: true
+            tap_action: &all_off
+              action: perform-action
+              perform_action: script.lighting_all_off
+            icon_tap_action: *all_off
             grid_options:
               columns: full
           - type: tile
@@ -38,46 +48,48 @@ views:
               - type: target-temperature
             grid_options:
               columns: full
-          - type: weather-forecast
-            entity: weather.forecast_home
-            forecast_type: daily
-            show_current: true
-            show_forecast: true
+          - type: tile
+            entity: vacuum.robovac
+            name: Upstairs vacuum
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: vacuum.robovac_2
+            name: Downstairs vacuum
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Shopping list
+            icon: mdi:cart-outline
+          - type: todo-list
+            entity: todo.shopping_list
       - type: grid
         cards:
           - type: heading
             heading: Family room
             icon: mdi:sofa
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/family-room
             badges:
               - type: entity
                 entity: sensor.family_room_multi_sensor_temperature
-              - type: entity
-                entity: sensor.family_room_multi_sensor_humidity
-          - type: tile
-            entity: light.family_room_lamp
-            name: Lamp
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: full
           - type: tile
             entity: script.lighting_button
-            name: Everyday
+            name: "On"
             icon: mdi:lightbulb-on-outline
             color: amber
             vertical: true
             hide_state: true
-            tap_action: &family_room_everyday
+            tap_action: &family_room_on
               action: perform-action
               perform_action: script.lighting_button
               data:
                 room: family_room
                 button_action: on_press
-            icon_tap_action: *family_room_everyday
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
+            icon_tap_action: *family_room_on
             grid_options:
               columns: 3
               rows: 2
@@ -95,9 +107,6 @@ views:
                 room: family_room
                 button_action: up_press_release
             icon_tap_action: *family_room_bright
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
@@ -115,15 +124,12 @@ views:
                 room: family_room
                 button_action: down_press_release
             icon_tap_action: *family_room_mood
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
           - type: tile
             entity: script.lighting_button
-            name: Off
+            name: "Off"
             icon: mdi:lightbulb-off-outline
             color: grey
             vertical: true
@@ -135,42 +141,157 @@ views:
                 room: family_room
                 button_action: off_press
             icon_tap_action: *family_room_off
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
+          - type: tile
+            entity: sensor.family_room_lighting
+            name: Scenes
+            icon: mdi:palette
+            color: deep-purple
+            tap_action: &family_room_scenes
+              action: navigate
+              navigation_path: /home-main/family-room
+            icon_tap_action: *family_room_scenes
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.family_room_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dining room
+            icon: mdi:silverware-fork-knife
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/dining-room
+          - type: tile
+            entity: script.lighting_button
+            name: "On"
+            icon: mdi:lightbulb-on-outline
+            color: amber
+            vertical: true
+            hide_state: true
+            tap_action: &dining_room_on
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: dining_room
+                button_action: on_press
+            icon_tap_action: *dining_room_on
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Bright
+            icon: mdi:brightness-7
+            color: yellow
+            vertical: true
+            hide_state: true
+            tap_action: &dining_room_bright
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: dining_room
+                button_action: up_press_release
+            icon_tap_action: *dining_room_bright
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Mood
+            icon: mdi:weather-night
+            color: deep-purple
+            vertical: true
+            hide_state: true
+            tap_action: &dining_room_mood
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: dining_room
+                button_action: down_press_release
+            icon_tap_action: *dining_room_mood
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: "Off"
+            icon: mdi:lightbulb-off-outline
+            color: grey
+            vertical: true
+            hide_state: true
+            tap_action: &dining_room_off
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: dining_room
+                button_action: off_press
+            icon_tap_action: *dining_room_off
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: sensor.dining_room_lighting
+            name: Scenes
+            icon: mdi:palette
+            color: deep-purple
+            tap_action: &dining_room_scenes
+              action: navigate
+              navigation_path: /home-main/dining-room
+            icon_tap_action: *dining_room_scenes
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.dining_room_main_lights
+            name: Main lights
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.dining_room_wall_lights
+            name: Wall lights
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.dining_room_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading
             heading: Study
             icon: mdi:desk
-          - type: tile
-            entity: light.study_lamp
-            name: Lamp
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: full
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/study
           - type: tile
             entity: script.lighting_button
-            name: Everyday
+            name: "On"
             icon: mdi:lightbulb-on-outline
             color: amber
             vertical: true
             hide_state: true
-            tap_action: &study_everyday
+            tap_action: &study_on
               action: perform-action
               perform_action: script.lighting_button
               data:
                 room: study
                 button_action: on_press
-            icon_tap_action: *study_everyday
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
+            icon_tap_action: *study_on
             grid_options:
               columns: 3
               rows: 2
@@ -188,9 +309,6 @@ views:
                 room: study
                 button_action: up_press_release
             icon_tap_action: *study_bright
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
@@ -208,15 +326,12 @@ views:
                 room: study
                 button_action: down_press_release
             icon_tap_action: *study_mood
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
           - type: tile
             entity: script.lighting_button
-            name: Off
+            name: "Off"
             icon: mdi:lightbulb-off-outline
             color: grey
             vertical: true
@@ -228,50 +343,49 @@ views:
                 room: study
                 button_action: off_press
             icon_tap_action: *study_off
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
+          - type: tile
+            entity: sensor.study_lighting
+            name: Scenes
+            icon: mdi:palette
+            color: deep-purple
+            tap_action: &study_scenes
+              action: navigate
+              navigation_path: /home-main/study
+            icon_tap_action: *study_scenes
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading
             heading: Study hallway
             icon: mdi:wall-sconce-flat
-          - type: tile
-            entity: light.study_hallway_wall_light_1
-            name: Wall light 1
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: light.study_hallway_wall_light_2
-            name: Wall light 2
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: 6
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/study-hallway
           - type: tile
             entity: script.lighting_button
-            name: Everyday
+            name: "On"
             icon: mdi:lightbulb-on-outline
             color: amber
             vertical: true
             hide_state: true
-            tap_action: &study_hallway_everyday
+            tap_action: &study_hallway_on
               action: perform-action
               perform_action: script.lighting_button
               data:
                 room: study_hallway
                 button_action: on_press
-            icon_tap_action: *study_hallway_everyday
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
+            icon_tap_action: *study_hallway_on
             grid_options:
               columns: 3
               rows: 2
@@ -289,9 +403,6 @@ views:
                 room: study_hallway
                 button_action: up_press_release
             icon_tap_action: *study_hallway_bright
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
@@ -309,15 +420,12 @@ views:
                 room: study_hallway
                 button_action: down_press_release
             icon_tap_action: *study_hallway_mood
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
           - type: tile
             entity: script.lighting_button
-            name: Off
+            name: "Off"
             icon: mdi:lightbulb-off-outline
             color: grey
             vertical: true
@@ -329,47 +437,59 @@ views:
                 room: study_hallway
                 button_action: off_press
             icon_tap_action: *study_hallway_off
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
+          - type: tile
+            entity: sensor.study_hallway_lighting
+            name: Scenes
+            icon: mdi:palette
+            color: deep-purple
+            tap_action: &study_hallway_scenes
+              action: navigate
+              navigation_path: /home-main/study-hallway
+            icon_tap_action: *study_hallway_scenes
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_hallway_wall_light_1
+            name: Wall light 1
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_hallway_wall_light_2
+            name: Wall light 2
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading
             heading: Bedroom
             icon: mdi:bed
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/bedroom
             badges:
               - type: entity
                 entity: sensor.bedroom_multi_sensor_temperature
-              - type: entity
-                entity: sensor.bedroom_multi_sensor_humidity
-          - type: tile
-            entity: light.bedroom_lamp
-            name: Lamp
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: full
           - type: tile
             entity: script.lighting_button
-            name: Everyday
+            name: "On"
             icon: mdi:lightbulb-on-outline
             color: amber
             vertical: true
             hide_state: true
-            tap_action: &bedroom_everyday
+            tap_action: &bedroom_on
               action: perform-action
               perform_action: script.lighting_button
               data:
                 room: bedroom
                 button_action: on_press
-            icon_tap_action: *bedroom_everyday
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
+            icon_tap_action: *bedroom_on
             grid_options:
               columns: 3
               rows: 2
@@ -387,9 +507,6 @@ views:
                 room: bedroom
                 button_action: up_press_release
             icon_tap_action: *bedroom_bright
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
@@ -407,15 +524,12 @@ views:
                 room: bedroom
                 button_action: down_press_release
             icon_tap_action: *bedroom_mood
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
           - type: tile
             entity: script.lighting_button
-            name: Off
+            name: "Off"
             icon: mdi:lightbulb-off-outline
             color: grey
             vertical: true
@@ -427,421 +541,42 @@ views:
                 room: bedroom
                 button_action: off_press
             icon_tap_action: *bedroom_off
-            hold_action:
-              action: navigate
-              navigation_path: /home-main/scenes
             grid_options:
               columns: 3
               rows: 2
-      - type: grid
-        cards:
-          - type: heading
-            heading: Dining room
-            icon: mdi:silverware-fork-knife
           - type: tile
-            entity: light.dining_room_main_lights
-            name: Main lights
-            features_position: bottom
-            features:
-              - type: light-brightness
+            entity: sensor.bedroom_lighting
+            name: Scenes
+            icon: mdi:palette
+            color: deep-purple
+            tap_action: &bedroom_scenes
+              action: navigate
+              navigation_path: /home-main/bedroom
+            icon_tap_action: *bedroom_scenes
             grid_options:
-              columns: full
+              columns: 6
           - type: tile
-            entity: light.dining_room_wall_lights
-            name: Wall lights
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: full
-          - type: tile
-            entity: light.dining_room_lamp
+            entity: light.bedroom_lamp
             name: Lamp
-            features_position: bottom
-            features:
-              - type: light-brightness
-            grid_options:
-              columns: full
-          - type: tile
-            entity: scene.dining_room_chill
-            name: Chill
-            icon: mdi:glass-wine
-            hide_state: true
+            tap_action:
+              action: toggle
             grid_options:
               columns: 6
       - type: grid
         cards:
           - type: heading
-            heading: Around the house
-            icon: mdi:home-outline
-          - type: tile
-            entity: vacuum.robovac
-            name: Upstairs vacuum
-            features_position: bottom
-            features:
-              - type: vacuum-commands
-                commands:
-                  - start_pause
-                  - return_home
-            grid_options:
-              columns: full
-          - type: tile
-            entity: vacuum.robovac_2
-            name: Downstairs vacuum
-            features_position: bottom
-            features:
-              - type: vacuum-commands
-                commands:
-                  - start_pause
-                  - return_home
-            grid_options:
-              columns: full
+            heading: TV and music
+            icon: mdi:television
           - type: tile
             entity: media_player.lg_webos_tv_oled55c54la
             name: TV
+            grid_options:
+              columns: 6
           - type: tile
             entity: media_player.soundbar
             name: Soundbar
-          - type: todo-list
-            entity: todo.shopping_list
-            title: Shopping list
-  - title: Scenes
-    path: scenes
-    icon: mdi:palette
-    type: sections
-    max_columns: 4
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: Family room
-            icon: mdi:sofa
-          - type: heading
-            heading: Everyday
-            heading_style: subtitle
-          - type: tile
-            entity: scene.family_room_standard
-            name: Standard
-            hide_state: true
             grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_relax
-            name: Relax
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_read
-            name: Read
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Bright
-            heading_style: subtitle
-          - type: tile
-            entity: scene.family_room_bright
-            name: Bright
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_concentrate
-            name: Concentrate
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_energise
-            name: Energise
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Mood
-            heading_style: subtitle
-          - type: tile
-            entity: scene.family_room_film
-            name: Film
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_evening
-            name: Evening
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_night
-            name: Night
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_colourful
-            name: Colourful
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.family_room_christmas
-            name: Christmas
-            hide_state: true
-            grid_options:
-              columns: 4
-      - type: grid
-        cards:
-          - type: heading
-            heading: Study
-            icon: mdi:desk
-          - type: heading
-            heading: Everyday
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_standard
-            name: Standard
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_relax
-            name: Relax
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_read
-            name: Read
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Bright
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_bright
-            name: Bright
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_concentrate
-            name: Concentrate
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_energise
-            name: Energise
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Mood
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_film
-            name: Film
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_evening
-            name: Evening
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_night
-            name: Night
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_colourful
-            name: Colourful
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_christmas
-            name: Christmas
-            hide_state: true
-            grid_options:
-              columns: 4
-      - type: grid
-        cards:
-          - type: heading
-            heading: Study hallway
-            icon: mdi:wall-sconce-flat
-          - type: heading
-            heading: Everyday
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_hallway_standard
-            name: Standard
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_relax
-            name: Relax
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_read
-            name: Read
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Bright
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_hallway_bright
-            name: Bright
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_concentrate
-            name: Concentrate
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_energise
-            name: Energise
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Mood
-            heading_style: subtitle
-          - type: tile
-            entity: scene.study_hallway_film
-            name: Film
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_evening
-            name: Evening
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_night
-            name: Night
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_colourful
-            name: Colourful
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.study_hallway_christmas
-            name: Christmas
-            hide_state: true
-            grid_options:
-              columns: 4
-      - type: grid
-        cards:
-          - type: heading
-            heading: Bedroom
-            icon: mdi:bed
-          - type: heading
-            heading: Everyday
-            heading_style: subtitle
-          - type: tile
-            entity: scene.bedroom_standard
-            name: Standard
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_relax
-            name: Relax
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_read
-            name: Read
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Bright
-            heading_style: subtitle
-          - type: tile
-            entity: scene.bedroom_bright
-            name: Bright
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_concentrate
-            name: Concentrate
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_energise
-            name: Energise
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: heading
-            heading: Mood
-            heading_style: subtitle
-          - type: tile
-            entity: scene.bedroom_film
-            name: Film
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_evening
-            name: Evening
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_night
-            name: Night
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_colourful
-            name: Colourful
-            hide_state: true
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: scene.bedroom_christmas
-            name: Christmas
-            hide_state: true
-            grid_options:
-              columns: 4
-      - type: grid
-        cards:
-          - type: heading
-            heading: Dining room
-            icon: mdi:silverware-fork-knife
-          - type: tile
-            entity: scene.dining_room_chill
-            name: Chill
-            hide_state: true
-            grid_options:
-              columns: 4
+              columns: 6
   - title: Climate
     path: climate
     icon: mdi:thermometer
@@ -922,3 +657,851 @@ views:
           - type: tile
             entity: sensor.front_garden_1_temperature
             name: Outside
+  - title: Family room
+    path: family-room
+    icon: mdi:sofa
+    subview: true
+    back_path: /home-main/home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: sensor.family_room_lighting
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Everyday
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: scene.family_room_standard
+            name: Standard
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_standard
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_relax
+            name: Relax
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_relax
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_read
+            name: Read
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_read
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bright
+            icon: mdi:brightness-7
+          - type: tile
+            entity: scene.family_room_bright
+            name: Bright
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_bright
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_concentrate
+            name: Concentrate
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_concentrate
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_energise
+            name: Energise
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_energise
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mood
+            icon: mdi:weather-night
+          - type: tile
+            entity: scene.family_room_film
+            name: Film
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_film
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_evening
+            name: Evening
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_evening
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_night
+            name: Night
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_night
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_colourful
+            name: Colourful
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_colourful
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.family_room_christmas
+            name: Christmas
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.family_room_christmas
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: binary_sensor.christmas_season
+                state: "on"
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.family_room_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+  - title: Dining room
+    path: dining-room
+    icon: mdi:silverware-fork-knife
+    subview: true
+    back_path: /home-main/home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: sensor.dining_room_lighting
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Everyday
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: scene.dining_room_standard
+            name: Standard
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_standard
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_relax
+            name: Relax
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_relax
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_read
+            name: Read
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_read
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bright
+            icon: mdi:brightness-7
+          - type: tile
+            entity: scene.dining_room_bright
+            name: Bright
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_bright
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_concentrate
+            name: Concentrate
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_concentrate
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_energise
+            name: Energise
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_energise
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mood
+            icon: mdi:weather-night
+          - type: tile
+            entity: scene.dining_room_film
+            name: Film
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_film
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_evening
+            name: Evening
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_evening
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_night
+            name: Night
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_night
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_colourful
+            name: Colourful
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_colourful
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.dining_room_christmas
+            name: Christmas
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_christmas
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: binary_sensor.christmas_season
+                state: "on"
+          - type: tile
+            entity: scene.dining_room_chill
+            name: Chill
+            icon: mdi:glass-cocktail
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.dining_room_chill
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.dining_room_main_lights
+            name: Main lights
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.dining_room_wall_lights
+            name: Wall lights
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.dining_room_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+  - title: Study
+    path: study
+    icon: mdi:desk
+    subview: true
+    back_path: /home-main/home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: sensor.study_lighting
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Everyday
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: scene.study_standard
+            name: Standard
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_standard
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_relax
+            name: Relax
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_relax
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_read
+            name: Read
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_read
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bright
+            icon: mdi:brightness-7
+          - type: tile
+            entity: scene.study_bright
+            name: Bright
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_bright
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_concentrate
+            name: Concentrate
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_concentrate
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_energise
+            name: Energise
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_energise
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mood
+            icon: mdi:weather-night
+          - type: tile
+            entity: scene.study_film
+            name: Film
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_film
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_evening
+            name: Evening
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_evening
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_night
+            name: Night
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_night
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_colourful
+            name: Colourful
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_colourful
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_christmas
+            name: Christmas
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_christmas
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: binary_sensor.christmas_season
+                state: "on"
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.study_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+  - title: Study hallway
+    path: study-hallway
+    icon: mdi:wall-sconce-flat
+    subview: true
+    back_path: /home-main/home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: sensor.study_hallway_lighting
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Everyday
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: scene.study_hallway_standard
+            name: Standard
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_standard
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_relax
+            name: Relax
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_relax
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_read
+            name: Read
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_read
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bright
+            icon: mdi:brightness-7
+          - type: tile
+            entity: scene.study_hallway_bright
+            name: Bright
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_bright
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_concentrate
+            name: Concentrate
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_concentrate
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_energise
+            name: Energise
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_energise
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mood
+            icon: mdi:weather-night
+          - type: tile
+            entity: scene.study_hallway_film
+            name: Film
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_film
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_evening
+            name: Evening
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_evening
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_night
+            name: Night
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_night
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_colourful
+            name: Colourful
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_colourful
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.study_hallway_christmas
+            name: Christmas
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.study_hallway_christmas
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: binary_sensor.christmas_season
+                state: "on"
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.study_hallway_wall_light_1
+            name: Wall light 1
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_hallway_wall_light_2
+            name: Wall light 2
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+  - title: Bedroom
+    path: bedroom
+    icon: mdi:bed
+    subview: true
+    back_path: /home-main/home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: sensor.bedroom_lighting
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Everyday
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: scene.bedroom_standard
+            name: Standard
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_standard
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_relax
+            name: Relax
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_relax
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_read
+            name: Read
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_read
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bright
+            icon: mdi:brightness-7
+          - type: tile
+            entity: scene.bedroom_bright
+            name: Bright
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_bright
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_concentrate
+            name: Concentrate
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_concentrate
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_energise
+            name: Energise
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_energise
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mood
+            icon: mdi:weather-night
+          - type: tile
+            entity: scene.bedroom_film
+            name: Film
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_film
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_evening
+            name: Evening
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_evening
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_night
+            name: Night
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_night
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_colourful
+            name: Colourful
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_colourful
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.bedroom_christmas
+            name: Christmas
+            hide_state: true
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.bedroom_christmas
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: binary_sensor.christmas_season
+                state: "on"
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.bedroom_lamp
+            name: Lamp
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6

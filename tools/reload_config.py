@@ -47,12 +47,13 @@ def reload_config():
     services = [
         "homeassistant/reload_core_config",
         "input_select/reload",
+        "template/reload",
         "scene/reload",
         "script/reload",
         "automation/reload",
     ]
     # Helper reloads can fail before the integration is loaded; a restart fixes it
-    optional_services = {"input_select/reload"}
+    optional_services = {"input_select/reload", "template/reload"}
 
     try:
         print("🔄 Reloading Home Assistant configuration...")
