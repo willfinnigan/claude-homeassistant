@@ -34,10 +34,24 @@ This project uses **two separate exclude files** for different sync operations:
 
 ### SAFE TO MANAGE (YAML files)
 - `automations.yaml` - Automation definitions
-- `scenes.yaml` - Scene definitions
+- `scenes.yaml` - Scene definitions made in the UI (currently empty)
 - `scripts.yaml` - Script definitions
 - `configuration.yaml` - Main configuration
 - `secrets.yaml` - Secret values
+- `packages/` - Code-only feature packages (`!include_dir_named`, recursive; the
+  package name is the file stem, so stems must be unique). The HA UI editors
+  cannot change anything defined here.
+  - `packages/lighting.yaml` - switch → scene lighting: `input_select.house_mode`,
+    the time-band automation, the "Lighting - remotes" automation and
+    `script.lighting_button` (all button logic and lookup tables)
+  - `packages/rooms/<room>.yaml` - each room's scenes, named "<Room> <scene>" so
+    entity_ids are `scene.<room>_<scene>`; every switched room has the same set
+
+To capture a scene someone tweaked in the app: read the light's state over the
+REST API and write `state`, `brightness`, `color_mode` and `color_temp_kelvin` or
+`xy_color` into the scene in `packages/rooms/`. Test lighting logic without
+touching lights via `POST /api/services/script/lighting_button?return_response`
+with `dry_run: true` (and optionally `assume_mode`).
 
 ### NEVER MODIFY LOCALLY (Runtime State)
 These files in `.storage/` are managed by Home Assistant at runtime. Local modifications will be **overwritten** by HA on restart or ignored entirely.
@@ -80,6 +94,9 @@ Useful non-UI routes:
 - Automations: `POST /api/services/automation/reload`
 - Scenes: `POST /api/services/scene/reload`
 - Scripts: `POST /api/services/script/reload`
+- YAML helpers: `POST /api/services/input_select/reload` (etc.)
+- `make push` runs all of these (automations last); a brand-new integration
+  section or the first `packages:` include needs a restart
 
 ## Workflow Rules
 
@@ -209,6 +226,9 @@ The system tracks entities across these domains:
 This system ensures you can confidently manage Home Assistant configurations with Claude while maintaining safety and reliability.
 
 ## Entity Naming Convention
+
+Exception: whole-house and lighting helpers/scenes use plain names
+(`input_select.house_mode`, `scene.<room>_<scene>`), not the `home_` prefix.
 
 This Home Assistant setup uses a **standardized entity naming convention** for multi-location deployments:
 
