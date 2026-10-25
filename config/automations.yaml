@@ -13,15 +13,7 @@
     metadata: {}
     data: {}
     target:
-      entity_id: scene.living_room_evening
-  - action: input_boolean.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: input_boolean.is_night_time
-  - action: timer.cancel
-    target:
-      entity_id: timer.night_light_timer
+      entity_id: scene.family_room_relax
   mode: single
 - id: '1765833450742'
   alias: Family room off
@@ -40,53 +32,6 @@
     target:
       entity_id: light.family_room_lamp
   mode: single
-- id: '1765836898527'
-  alias: Night light
-  description: At night, hallway motion turns on the family room night scene and
-    (re)starts the timer; the lamp turns off when the timer finishes.
-  triggers:
-  - trigger: state
-    entity_id: binary_sensor.hallway_motion
-    to: 'on'
-    id: motion
-  - trigger: event
-    event_type: timer.finished
-    event_data:
-      entity_id: timer.night_light_timer
-    id: timer_finished
-  conditions: []
-  actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id: motion
-      - condition: state
-        entity_id: input_boolean.light_automations
-        state: 'on'
-      - condition: state
-        entity_id: input_boolean.is_night_time
-        state: 'on'
-      sequence:
-      - action: timer.start
-        target:
-          entity_id: timer.night_light_timer
-      - if:
-        - condition: state
-          entity_id: light.family_room_lamp
-          state: 'off'
-        then:
-        - action: scene.turn_on
-          target:
-            entity_id: scene.living_room_night
-        alias: Turn on lights (if they are off)
-    - conditions:
-      - condition: trigger
-        id: timer_finished
-      sequence:
-      - action: light.turn_off
-        target:
-          entity_id: light.family_room_lamp
-  mode: queued
 - id: '1766256960339'
   alias: Bedroom relax on
   description: ''
@@ -153,11 +98,11 @@
   mode: single
 - id: '1792140000000'
   alias: Monthly backup
-  description: Full backup on the 1st of each month using the automatic backup
-    settings (device + Home Assistant Cloud, keep 12 copies).
+  description: Full backup on the 1st of each month using the automatic backup settings
+    (device + Home Assistant Cloud, keep 12 copies).
   triggers:
   - trigger: time
-    at: '03:00:00'
+    at: 03:00:00
   conditions:
   - condition: template
     value_template: '{{ now().day == 1 }}'
