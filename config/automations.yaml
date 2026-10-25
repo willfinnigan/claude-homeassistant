@@ -151,3 +151,16 @@
     target:
       entity_id: scene.bedroom_night
   mode: single
+- id: '1792140000000'
+  alias: Monthly backup
+  description: Full backup on the 1st of each month using the automatic backup
+    settings (device + Home Assistant Cloud, keep 12 copies).
+  triggers:
+  - trigger: time
+    at: '03:00:00'
+  conditions:
+  - condition: template
+    value_template: '{{ now().day == 1 }}'
+  actions:
+  - action: backup.create_automatic
+  mode: single
