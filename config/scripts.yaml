@@ -22,7 +22,7 @@ robovac_clean_and_empty:
     data: {}
     target:
       entity_id: vacuum.robovac
-  - action: notify.mobile_app_wills_iphone
+  - action: notify.mobile_app_iphone
     metadata: {}
     data:
       message: RoboVac has finished cleaning. Please empty the dust tray, then tap 'Done' to send it back to dock.
