@@ -47,6 +47,13 @@ This project uses **two separate exclude files** for different sync operations:
   - `packages/rooms/<room>.yaml` - each room's scenes, named "<Room> <scene>" so
     entity_ids are `scene.<room>_<scene>`; every switched room has the same set
 
+- `dashboards/home.yaml`, `dashboards/admin.yaml` - YAML-mode dashboards registered
+  under `lovelace: dashboards:` in configuration.yaml (Home is the default panel;
+  Admin is admin-only). Room buttons call `script.lighting_button` like the remotes.
+  New rooms, lights, batteries and update entities must be added here by hand. The
+  auto-generated Overview is kept but hidden from the sidebar. YAML dashboard edits
+  need only a browser refresh; a new dashboard entry needs a restart.
+
 To capture a scene someone tweaked in the app: read the light's state over the
 REST API and write `state`, `brightness`, `color_mode` and `color_temp_kelvin` or
 `xy_color` into the scene in `packages/rooms/`. Test lighting logic without
