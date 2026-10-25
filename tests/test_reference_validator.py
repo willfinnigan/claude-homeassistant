@@ -663,14 +663,39 @@ class TestBuiltinEntities:
 
 
 class TestDashboards:
-    """Tests for YAML-mode dashboards in dashboards/."""
+    """Tests for YAML-mode dashboards (lovelace: dashboards: in configuration)."""
 
-    def _write_dashboard(self, config_dir, cards):
+    def _write_dashboard(self, config_dir, cards, register=True, badges=None):
         path = config_dir / "dashboards" / "home.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
         view = {"type": "sections", "sections": [{"type": "grid", "cards": cards}]}
+        if badges is not None:
+            view["badges"] = badges
         path.write_text(yaml.dump({"views": [view]}))
+        if register:
+            dashboards = {
+                "home-main": {
+                    "mode": "yaml",
+                    "filename": "dashboards/home.yaml",
+                    "title": "Home",
+                }
+            }
+            (config_dir / "configuration.yaml").write_text(
+                yaml.dump({"lovelace": {"dashboards": dashboards}})
+            )
         return path
+
+    def _errors_for(self, config_dir):
+        validator = ReferenceValidator(str(config_dir))
+        valid = validator.validate_all()
+        return valid, " ".join(validator.errors)
+
+    def test_known_card_entity_passes(self, temp_config_dir):
+        """A card naming an existing entity is valid."""
+        self._write_dashboard(
+            temp_config_dir, [{"type": "tile", "entity": "light.living_room"}]
+        )
+        assert self._errors_for(temp_config_dir)[0] is True
 
     def test_unknown_card_entity_is_reported(self, temp_config_dir):
         """A card's single "entity" key is checked."""
@@ -681,16 +706,73 @@ class TestDashboards:
                 {"type": "heading", "heading": "Den", "icon": "mdi:sofa"},
             ],
         )
+        valid, errors = self._errors_for(temp_config_dir)
+        assert valid is False
+        assert "light.den_lamp" in errors
 
-        validator = ReferenceValidator(str(temp_config_dir))
-        assert validator.validate_all() is False
-        assert "light.den_lamp" in " ".join(validator.errors)
-
-    def test_non_entity_strings_are_ignored(self, temp_config_dir):
-        """Only entity-shaped "entity" values are checked."""
+    def test_malformed_card_entity_is_reported(self, temp_config_dir):
+        """Typos that are not valid entity ids are reported, not skipped."""
         self._write_dashboard(
-            temp_config_dir, [{"type": "tile", "entity": "{{ states('x') }}"}]
+            temp_config_dir, [{"type": "tile", "entity": "Light.Den"}]
         )
+        valid, errors = self._errors_for(temp_config_dir)
+        assert valid is False
+        assert "Light.Den" in errors
 
-        validator = ReferenceValidator(str(temp_config_dir))
-        assert validator.validate_all() is True
+    def test_entity_rows_and_badges_are_checked(self, temp_config_dir):
+        """Entities given as {entity: ...} rows and badges are checked."""
+        self._write_dashboard(
+            temp_config_dir,
+            [
+                {
+                    "type": "history-graph",
+                    "entities": [{"entity": "sensor.den_temperature", "name": "Den"}],
+                },
+                {
+                    "type": "heading",
+                    "heading": "Den",
+                    "badges": [{"type": "entity", "entity": "sensor.den_humidity"}],
+                },
+            ],
+            badges=["person.nobody"],
+        )
+        valid, errors = self._errors_for(temp_config_dir)
+        assert valid is False
+        for entity in (
+            "sensor.den_temperature",
+            "sensor.den_humidity",
+            "person.nobody",
+        ):
+            assert entity in errors
+
+    def test_templates_are_skipped(self, temp_config_dir):
+        """Template values under "entity" are not entity ids."""
+        self._write_dashboard(
+            temp_config_dir, [{"type": "tile", "entity": "{{ 'light.den_lamp' }}"}]
+        )
+        assert self._errors_for(temp_config_dir)[0] is True
+
+    def test_unregistered_dashboard_files_are_ignored(self, temp_config_dir):
+        """Only dashboards HA loads (listed in configuration.yaml) are checked."""
+        self._write_dashboard(
+            temp_config_dir,
+            [{"type": "tile", "entity": "light.den_lamp"}],
+            register=False,
+        )
+        assert self._errors_for(temp_config_dir)[0] is True
+
+    def test_blueprint_entity_selector_is_not_an_entity(self, temp_config_dir):
+        """An automation-side "entity:" selector dict is not a reference."""
+        (temp_config_dir / "scripts.yaml").write_text(
+            yaml.dump(
+                {
+                    "pick": {
+                        "fields": {
+                            "target": {"selector": {"entity": {"domain": "light"}}}
+                        },
+                        "sequence": [],
+                    }
+                }
+            )
+        )
+        assert self._errors_for(temp_config_dir)[0] is True

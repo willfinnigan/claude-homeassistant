@@ -290,6 +290,14 @@ class TestValidatorImprovements(unittest.TestCase):
 
         self.assertIn(nested / "den.yaml", self.yaml_validator.get_yaml_files())
 
+    def test_dashboard_files_are_syntax_checked(self):
+        """YAML-mode dashboards in dashboards/ are validated."""
+        dashboards = self.config_dir / "dashboards"
+        dashboards.mkdir()
+        (dashboards / "home.yaml").write_text("views: []\n")
+
+        self.assertIn(dashboards / "home.yaml", self.yaml_validator.get_yaml_files())
+
     def test_package_named_like_top_level_file_skips_structure_checks(self):
         """A package called automations.yaml has package shape, not a list."""
         packages = self.config_dir / "packages"

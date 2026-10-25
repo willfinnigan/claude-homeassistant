@@ -98,7 +98,6 @@ class ReferenceValidator:
     _VARIABLE_ENTITY_RE = re.compile(
         r"(light|scene|switch|script|input_[a-z]+)\.[a-z0-9_]+"
     )
-    _ENTITY_ID_RE = re.compile(r"[a-z_]+\.[a-z0-9_]+")
 
     # Built-in entities that always exist but aren't in the entity registry
     # zone.home is a special, pre-defined, non-deletable zone
@@ -618,7 +617,7 @@ class ReferenceValidator:
                 current_path = f"{path}.{key}" if path else key
 
                 # Common entity reference keys
-                if key in ["entity_id", "entity_ids", "entities"]:
+                if key in ["entity_id", "entity_ids", "entities", "badges"]:
                     if isinstance(value, str):
                         if not self.should_skip_entity_validation(value):
                             entities.add(value)
@@ -628,6 +627,11 @@ class ReferenceValidator:
                                 entity, str
                             ) and not self.should_skip_entity_validation(entity):
                                 entities.add(entity)
+                            elif isinstance(entity, dict):
+                                # Dashboard rows/badges: {entity: ..., name: ...}
+                                entities.update(
+                                    self.extract_entity_references(entity, current_path)
+                                )
                     elif isinstance(value, dict):
                         # Scene bodies: keys are entity_ids, values are attributes
                         for entity in value:
@@ -638,9 +642,7 @@ class ReferenceValidator:
 
                 # Dashboard cards and badges name one entity with "entity"
                 elif key == "entity" and isinstance(value, str):
-                    if self._ENTITY_ID_RE.fullmatch(
-                        value
-                    ) and not self.should_skip_entity_validation(value):
+                    if "." in value and not self.should_skip_entity_validation(value):
                         entities.add(value)
 
                 # Automation/script variables often hold literal entity_id tables
@@ -902,10 +904,23 @@ class ReferenceValidator:
         # Packages are real config; blueprints (templates with !input) are skipped
         yaml_files.extend(self.get_package_files())
         # YAML-mode dashboards reference entities from their cards
-        dashboards_dir = self.config_dir / "dashboards"
-        if dashboards_dir.is_dir():
-            yaml_files.extend(sorted(dashboards_dir.rglob("*.yaml")))
+        yaml_files.extend(self.get_dashboard_files())
         return yaml_files
+
+    def get_dashboard_files(self) -> List[Path]:
+        """Get the YAML-mode dashboard files HA loads (lovelace: dashboards:)."""
+        config = self._load_yaml(self.config_dir / "configuration.yaml")
+        lovelace = config.get("lovelace") if isinstance(config, dict) else None
+        dashboards = lovelace.get("dashboards") if isinstance(lovelace, dict) else None
+        if not isinstance(dashboards, dict):
+            return []
+        files = []
+        for dashboard in dashboards.values():
+            if isinstance(dashboard, dict) and dashboard.get("mode") == "yaml":
+                path = self.config_dir / str(dashboard.get("filename", ""))
+                if path.is_file():
+                    files.append(path)
+        return files
 
     def validate_all(self) -> bool:
         """Validate all references in the config directory."""
