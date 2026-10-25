@@ -42,10 +42,17 @@ This project uses **two separate exclude files** for different sync operations:
 ### NEVER MODIFY LOCALLY (Runtime State)
 These files in `.storage/` are managed by Home Assistant at runtime. Local modifications will be **overwritten** by HA on restart or ignored entirely.
 
-### Entity/Device Changes (Manual Only)
+### Entity/Device Changes (Require Confirmation)
 
-Do not change entities or devices programmatically from this repo. If changes are
-needed, make them manually in the Home Assistant UI:
+Never edit `.storage/` files directly. Entity and device changes (renaming, removing
+orphaned entities, deleting devices or integrations) may be made through the Home
+Assistant API (REST or websocket, e.g. `config/entity_registry/remove`), but only
+after the user has explicitly confirmed the specific change:
+- First verify the target (e.g. check it is really stale, not just partially unavailable)
+- State exactly what will be changed or removed, and wait for confirmation
+- Run `make pull` afterwards so local `.storage/` reflects the change
+
+The user can always make these changes manually in the UI instead:
 - Settings → Devices & Services → Entities → Edit
 
 ### Reloading After YAML Changes
@@ -59,7 +66,7 @@ needed, make them manually in the Home Assistant UI:
 1. Run `make pull` to ensure local files are current
 2. Identify if the change affects YAML files or `.storage/` files
 3. YAML files → edit locally, then `make push`
-4. `.storage/` files → use the HA UI only (manual changes)
+4. `.storage/` files → never edit directly; use the HA UI, or the HA API after explicit user confirmation
 
 ### Before Running `make push`
 1. Validation runs automatically - do not push if validation fails
