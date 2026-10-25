@@ -4,8 +4,8 @@
 # Each room has the same On / Bright / Mood / Off buttons as the wall remotes
 # (they call script.lighting_button, so pressing again cycles), a Scenes tile
 # showing the room's current scene (sensor.<room>_lighting) that opens the
-# room's scene page, and its lights (tap to toggle; press and hold for the light's
-# brightness/colour dialog). Room scene pages are subviews at /home-main/<room-with-hyphens>.
+# room's scene page, and its lights (tile defaults: tap the icon to toggle, the tile
+# for the brightness/colour dialog). Room scene pages are subviews at /home-main/<room-with-hyphens>.
 title: Home
 views:
   - title: Home
@@ -161,10 +161,6 @@ views:
           - type: tile
             entity: light.family_room_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
       - type: grid
@@ -261,28 +257,16 @@ views:
           - type: tile
             entity: light.dining_room_main_lights
             name: Main lights
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.dining_room_wall_lights
             name: Wall lights
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.dining_room_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
       - type: grid
@@ -379,10 +363,6 @@ views:
           - type: tile
             entity: light.study_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
       - type: grid
@@ -479,19 +459,11 @@ views:
           - type: tile
             entity: light.study_hallway_wall_light_1
             name: Wall light 1
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.study_hallway_wall_light_2
             name: Wall light 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
       - type: grid
@@ -590,10 +562,6 @@ views:
           - type: tile
             entity: light.bedroom_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
       - type: grid
@@ -850,10 +818,6 @@ views:
           - type: tile
             entity: light.family_room_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
   - title: Dining room
@@ -1015,28 +979,16 @@ views:
           - type: tile
             entity: light.dining_room_main_lights
             name: Main lights
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.dining_room_wall_lights
             name: Wall lights
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.dining_room_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
   - title: Study
@@ -1198,10 +1150,6 @@ views:
           - type: tile
             entity: light.study_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
   - title: Study hallway
@@ -1363,19 +1311,11 @@ views:
           - type: tile
             entity: light.study_hallway_wall_light_1
             name: Wall light 1
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
           - type: tile
             entity: light.study_hallway_wall_light_2
             name: Wall light 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
   - title: Bedroom
@@ -1537,9 +1477,5 @@ views:
           - type: tile
             entity: light.bedroom_lamp
             name: Lamp
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
             grid_options:
               columns: 6
