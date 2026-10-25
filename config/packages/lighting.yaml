@@ -2,13 +2,15 @@
 #
 # Each dimmer button is a scene category and pressing it again cycles within
 # the category. Off turns the room's lights off; holding up/down (or turning a
-# dial) dims. If the lights went off less than recent_hours ago, a button brings back the last scene of its
-# category (if used within session_hours); otherwise it starts from the house
-# mode default. House mode is set from the clock for now; later it can be set
-# from sensors (dinner, film, ...) without changing the switch logic.
+# dial) dims. If the lights went off less than recent_hours ago, a button
+# brings back the last scene of its category (if used within session_hours);
+# otherwise it starts from the house mode default. House mode is set from the
+# clock for now; later it can be set from sensors (dinner, film, ...) without
+# changing the switch logic.
 #
-# Room scenes live in packages/rooms/<room>.yaml. To add a room: give it the
-# standard scenes, add it to `rooms` in script.lighting_button and add a
+# Room scenes live in packages/rooms/<room>.yaml and list every light in the
+# room (the script finds a room's lights from its scenes). To add a room: give
+# it the standard scenes, add it to `rooms` in script.lighting_button and add a
 # trigger for its remote(s) to "Lighting - remotes".
 
 input_select:
@@ -139,11 +141,10 @@ script:
         dial_rotate_left_step: [down, hold]
         dial_rotate_left_slow: [down, hold]
         dial_rotate_left_fast: [down, hold]
-      # Each room's lights and its scenes per button, in cycle order
+      # Each room's scenes per button, in cycle order. A room's lights are the
+      # lights in its scenes, so every scene lists every light in the room.
       rooms:
         bedroom:
-          lights:
-            - light.bedroom_lamp
           scenes:
             "on":
               - scene.bedroom_standard
@@ -160,8 +161,6 @@ script:
               - scene.bedroom_colourful
               - scene.bedroom_christmas
         family_room:
-          lights:
-            - light.family_room_lamp
           scenes:
             "on":
               - scene.family_room_standard
@@ -178,8 +177,6 @@ script:
               - scene.family_room_colourful
               - scene.family_room_christmas
         study:
-          lights:
-            - light.study_lamp
           scenes:
             "on":
               - scene.study_standard
@@ -196,9 +193,6 @@ script:
               - scene.study_colourful
               - scene.study_christmas
         study_hallway:
-          lights:
-            - light.study_hallway_wall_light_1
-            - light.study_hallway_wall_light_2
           scenes:
             "on":
               - scene.study_hallway_standard
@@ -232,12 +226,19 @@ script:
       dim_floor: 8
       dim_from_off: 26
       act: "{{ actions.get(button_action) }}"
+      lights: >-
+        {% set ns = namespace(lights=[]) %}
+        {% for scene_ids in (rooms[room].scenes.values() if room in rooms else []) %}
+          {% for s in scene_ids %}
+            {% set ns.lights = ns.lights + (state_attr(s, 'entity_id') or []) %}
+          {% endfor %}
+        {% endfor %}
+        {{ ns.lights | unique | select('match', 'light[.]') | list }}
       decision: >-
         {% if act is none or room not in rooms %}
           {{ {'branch': 'ignore'} }}
         {% else %}
           {% set button, kind = act[0], act[1] %}
-          {% set lights = rooms[room].lights %}
           {% set lit = lights | select('is_state', 'on') | list %}
           {% set lamp_on = lit | count > 0 %}
           {# when the room last switched on or off (latest change of its lights) #}
@@ -311,7 +312,7 @@ script:
             sequence:
               - action: light.turn_off
                 target:
-                  entity_id: "{{ rooms[room].lights }}"
+                  entity_id: "{{ lights }}"
                 data:
                   transition: "{{ transition }}"
           - conditions: "{{ decision.branch == 'dim' }}"
@@ -326,7 +327,7 @@ script:
             sequence:
               - action: light.turn_on
                 target:
-                  entity_id: "{{ rooms[room].lights }}"
+                  entity_id: "{{ lights }}"
           - conditions: "{{ decision.scene | default(none) is not none }}"
             sequence:
               - action: scene.turn_on
