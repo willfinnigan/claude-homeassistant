@@ -1,0 +1,297 @@
+# Switch -> scene lighting, identical in every room.
+#
+# Each dimmer button is a scene category and pressing it again cycles within
+# the category. Off turns the lamp off; holding up/down dims. If the lamp went
+# off less than recent_hours ago, a button brings back the last scene of its
+# category (if used within session_hours); otherwise it starts from the house
+# mode default. House mode is set from the clock for now; later it can be set
+# from sensors (dinner, film, ...) without changing the switch logic.
+#
+# Room scenes live in packages/rooms/<room>.yaml. To add a room: give it the
+# standard scenes, add it to `rooms` in script.lighting_button and add a
+# trigger for its remote(s) to "Lighting - remotes".
+
+input_select:
+  house_mode:
+    name: House mode
+    icon: mdi:home-clock
+    # Add future modes here, and a row in mode_defaults, before setting them
+    options:
+      - morning
+      - day
+      - evening
+      - night
+
+automation:
+  - id: house_mode_time_bands
+    alias: House mode - time bands
+    description: >-
+      Sets the house mode from the clock. Once sensor-driven modes exist, stop
+      this from overwriting them.
+    mode: queued
+    triggers:
+      - trigger: time
+        at: "06:00:00"
+      - trigger: time
+        at: "09:30:00"
+      - trigger: time
+        at: "18:00:00"
+      - trigger: time
+        at: "22:30:00"
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: automation_reloaded
+    actions:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.house_mode
+        data:
+          option: >-
+            {{ 'night' if now() >= today_at('22:30') or now() < today_at('06:00')
+               else 'morning' if now() < today_at('09:30')
+               else 'day' if now() < today_at('18:00')
+               else 'evening' }}
+
+  - id: lighting_remotes
+    alias: Lighting - remotes
+    description: >-
+      Sends every dimmer button event to script.lighting_button. One trigger
+      per remote; the trigger id is the room.
+    mode: parallel
+    max: 20
+    trace:
+      stored_traces: 20
+    triggers:
+      - trigger: mqtt
+        topic: zigbee2mqtt/Bedroom switch/action
+        id: bedroom
+      - trigger: mqtt
+        topic: zigbee2mqtt/Bedroom switch 2/action
+        id: bedroom
+      - trigger: mqtt
+        topic: zigbee2mqtt/Family room switch 1/action
+        id: family_room
+      - trigger: mqtt
+        topic: zigbee2mqtt/Study lamp switch/action
+        id: study
+    actions:
+      - action: script.lighting_button
+        data:
+          room: "{{ trigger.id }}"
+          button_action: "{{ trigger.payload }}"
+
+script:
+  lighting_button:
+    alias: Lighting - button
+    description: >-
+      Handles one dimmer button event for a room. With dry_run it returns the
+      decision without changing any lights.
+    icon: mdi:light-switch
+    # Queued so quick presses (and two remotes in one room) see each other's
+    # scene changes. Keep this script free of waits and delays.
+    mode: queued
+    max: 20
+    fields:
+      room:
+        description: Room key in the rooms table.
+        example: bedroom
+        required: true
+        selector:
+          text:
+      button_action:
+        description: Zigbee2MQTT action, e.g. on_press or up_hold.
+        example: on_press
+        required: true
+        selector:
+          text:
+      dry_run:
+        description: Return the decision without changing lights.
+        selector:
+          boolean:
+      assume_mode:
+        description: Dry runs only - use this house mode instead of the real one.
+        selector:
+          text:
+    variables:
+      # Zigbee2MQTT action -> [button, kind]. On/off react on press (they have
+      # no hold use); up/down react on release so a hold never changes scene.
+      # The gen2 dimmer's power button sends on_*, its Hue button off_*.
+      actions:
+        on_press: ["on", press]
+        off_press: ["off", press]
+        up_press_release: [up, press]
+        down_press_release: [down, press]
+        up_hold: [up, hold]
+        down_hold: [down, hold]
+      # Each room's lamp and its scenes per button, in cycle order
+      rooms:
+        bedroom:
+          lamp: light.bedroom_lamp
+          scenes:
+            "on":
+              - scene.bedroom_standard
+              - scene.bedroom_relax
+              - scene.bedroom_read
+            up:
+              - scene.bedroom_bright
+              - scene.bedroom_concentrate
+              - scene.bedroom_energise
+            down:
+              - scene.bedroom_film
+              - scene.bedroom_evening
+              - scene.bedroom_night
+              - scene.bedroom_colourful
+              - scene.bedroom_christmas
+        family_room:
+          lamp: light.family_room_lamp
+          scenes:
+            "on":
+              - scene.family_room_standard
+              - scene.family_room_relax
+              - scene.family_room_read
+            up:
+              - scene.family_room_bright
+              - scene.family_room_concentrate
+              - scene.family_room_energise
+            down:
+              - scene.family_room_film
+              - scene.family_room_evening
+              - scene.family_room_night
+              - scene.family_room_colourful
+              - scene.family_room_christmas
+        study:
+          lamp: light.study_lamp
+          scenes:
+            "on":
+              - scene.study_standard
+              - scene.study_relax
+              - scene.study_read
+            up:
+              - scene.study_bright
+              - scene.study_concentrate
+              - scene.study_energise
+            down:
+              - scene.study_film
+              - scene.study_evening
+              - scene.study_night
+              - scene.study_colourful
+              - scene.study_christmas
+      # Scene (by name suffix) each button starts on, per house mode
+      mode_defaults:
+        morning: {"on": standard, up: energise, down: evening}
+        day: {"on": standard, up: bright, down: film}
+        evening: {"on": relax, up: bright, down: film}
+        night: {"on": relax, up: standard, down: night}
+      fallback_mode: day
+      # Scene name suffix -> the only month it is part of the cycle
+      seasonal:
+        christmas: 12
+      recent_hours: 2
+      session_hours: 12
+      transition: 0.4
+      # Brightness is 0-255; never step to 0, which would turn the lamp off
+      dim_step: 25
+      dim_floor: 8
+      dim_from_off: 26
+      act: "{{ actions.get(button_action) }}"
+      decision: >-
+        {% if act is none or room not in rooms %}
+          {{ {'branch': 'ignore'} }}
+        {% else %}
+          {% set button, kind = act[0], act[1] %}
+          {% set lamp = rooms[room].lamp %}
+          {% set lamp_state = expand(lamp) | first | default(none) %}
+          {% set lamp_on = is_state(lamp, 'on') %}
+          {% set lamp_changed = lamp_state.last_changed if lamp_state else now() %}
+          {% set mode = assume_mode | default('', true) or states('input_select.house_mode') %}
+          {% set mode = mode if mode in mode_defaults else fallback_mode %}
+          {% if button == 'off' %}
+            {{ {'branch': 'off', 'mode': mode} }}
+          {% elif kind == 'hold' %}
+            {% set b = state_attr(lamp, 'brightness') | int(0) %}
+            {% if lamp_on %}
+              {% set step = dim_step if button == 'up' else -dim_step %}
+              {{ {'branch': 'dim', 'brightness': [[b + step, dim_floor] | max, 255] | min, 'mode': mode} }}
+            {% elif button == 'up' %}
+              {{ {'branch': 'dim', 'brightness': dim_from_off, 'mode': mode} }}
+            {% else %}
+              {{ {'branch': 'ignore', 'mode': mode} }}
+            {% endif %}
+          {% else %}
+            {% set existing = states.scene | rejectattr('state', 'eq', 'unavailable')
+                              | map(attribute='entity_id') | list %}
+            {% set ns = namespace(cat=[], cur=none, cur_ts=none, last=none, last_ts=none) %}
+            {% for category, scene_ids in rooms[room].scenes.items() %}
+              {% for s in scene_ids %}
+                {% if s in existing and seasonal.get(s.split('_') | last) in [none, now().month] %}
+                  {% if category == button %}{% set ns.cat = ns.cat + [s] %}{% endif %}
+                  {% set t = as_datetime(states(s), none) %}
+                  {% if t is not none %}
+                    {# current = used since the lamp last came on, or just now (Z2M echo lag) #}
+                    {% if (lamp_on and t >= lamp_changed - timedelta(seconds=5))
+                          or t > now() - timedelta(seconds=3) %}
+                      {% if ns.cur_ts is none or t > ns.cur_ts %}
+                        {% set ns.cur = s %}{% set ns.cur_ts = t %}
+                      {% endif %}
+                    {% endif %}
+                    {% if category == button and (ns.last_ts is none or t > ns.last_ts) %}
+                      {% set ns.last = s %}{% set ns.last_ts = t %}
+                    {% endif %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+            {% set want = '_' ~ mode_defaults[mode][button] %}
+            {% set default = ns.cat | select('search', want ~ '$') | first
+                             | default(ns.cat | first | default(none)) %}
+            {% if ns.cat | count == 0 %}
+              {{ {'branch': 'plain_on' if button == 'on' else 'ignore', 'mode': mode} }}
+            {% elif ns.cur in ns.cat %}
+              {{ {'branch': 'cycle', 'scene': ns.cat[(ns.cat.index(ns.cur) + 1) % (ns.cat | count)], 'mode': mode} }}
+            {% elif lamp_on or ns.cur is not none %}
+              {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
+            {% elif now() - lamp_changed < timedelta(hours=recent_hours)
+                    and ns.last is not none
+                    and now() - ns.last_ts < timedelta(hours=session_hours) %}
+              {{ {'branch': 'restore', 'scene': ns.last, 'mode': mode} }}
+            {% else %}
+              {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+    sequence:
+      - if:
+          - condition: template
+            value_template: "{{ dry_run | default(false) | bool }}"
+        then:
+          - stop: Dry run
+            response_variable: decision
+      - choose:
+          - conditions: "{{ decision.branch == 'off' }}"
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: "{{ rooms[room].lamp }}"
+                data:
+                  transition: "{{ transition }}"
+          - conditions: "{{ decision.branch == 'dim' }}"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: "{{ rooms[room].lamp }}"
+                data:
+                  brightness: "{{ decision.brightness }}"
+                  transition: "{{ transition }}"
+          - conditions: "{{ decision.branch == 'plain_on' }}"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: "{{ rooms[room].lamp }}"
+          - conditions: "{{ decision.scene | default(none) is not none }}"
+            sequence:
+              - action: scene.turn_on
+                target:
+                  entity_id: "{{ decision.scene }}"
+                data:
+                  transition: "{{ transition }}"

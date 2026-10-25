@@ -1,0 +1,14 @@
+# Dining room scenes (package). No switch in this room yet, so these are not
+# wired into script.lighting_button.
+scene:
+  - id: "1764517990701"
+    name: Dining room chill
+    entities:
+      light.dining_room_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: xy
+        xy_color: [0.371, 0.239]
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 255
