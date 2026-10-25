@@ -86,12 +86,42 @@ automation:
           room: "{{ trigger.id }}"
           button_action: "{{ trigger.payload }}"
 
+  - id: lighting_power_restored
+    alias: Lighting - power restored
+    description: >-
+      When a room's bulbs get power back (turned on at the wall switch), run
+      the room's On button logic. Needs Zigbee2MQTT availability so unpowered
+      bulbs show as unavailable. List every room light here.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id:
+          - light.bedroom_lamp
+          - light.family_room_lamp
+          - light.study_lamp
+          - light.study_hallway_wall_light_1
+          - light.study_hallway_wall_light_2
+        from: unavailable
+        to: "on"
+    conditions:
+      # Not Zigbee2MQTT or Home Assistant starting up (everything comes back then)
+      - condition: template
+        value_template: >-
+          {{ now() - states.binary_sensor.zigbee2mqtt_bridge_connection_state.last_changed
+             > timedelta(minutes=2) }}
+    actions:
+      - action: script.lighting_button
+        data:
+          light: "{{ trigger.entity_id }}"
+          button_action: power_on
+          off_since: "{{ trigger.from_state.last_changed.isoformat() }}"
+
 script:
   lighting_button:
     alias: Lighting - button
     description: >-
-      Handles one dimmer button event for a room. With dry_run it returns the
-      decision without changing any lights.
+      Handles one dimmer button event (or power restored) for a room. With
+      dry_run it returns the decision without changing any lights.
     icon: mdi:light-switch
     # Queued so quick presses (and two remotes in one room) see each other's
     # scene changes. Keep this script free of waits and delays.
@@ -99,9 +129,17 @@ script:
     max: 20
     fields:
       room:
-        description: Room key in the rooms table.
+        description: Room key in the rooms table (or give `light`).
         example: bedroom
-        required: true
+        selector:
+          text:
+      light:
+        description: A light in the room, used instead of `room` (power restored).
+        example: light.bedroom_lamp
+        selector:
+          text:
+      off_since:
+        description: For power_on - when the lights lost power.
         selector:
           text:
       button_action:
@@ -141,6 +179,8 @@ script:
         dial_rotate_left_step: [down, hold]
         dial_rotate_left_slow: [down, hold]
         dial_rotate_left_fast: [down, hold]
+        # Sent by "Lighting - power restored" when bulbs get power back
+        power_on: ["on", power]
       # Each room's scenes per button, in cycle order. A room's lights are the
       # lights in its scenes, so every scene lists every light in the room.
       rooms:
@@ -225,29 +265,90 @@ script:
       dim_step: 25
       dim_floor: 8
       dim_from_off: 26
+      # A light changing more than this long after a scene counts as a manual
+      # adjustment (scene changes themselves report back within ~2 s)
+      settle_seconds: 4
       act: "{{ actions.get(button_action) }}"
-      lights: >-
-        {% set ns = namespace(lights=[]) %}
-        {% for scene_ids in (rooms[room].scenes.values() if room in rooms else []) %}
-          {% for s in scene_ids %}
-            {% set ns.lights = ns.lights + (state_attr(s, 'entity_id') or []) %}
+      # The room's lights are the lights in its scenes. Called with only `light`
+      # (power restored), the room is the one whose scenes include that light.
+      room_lights: >-
+        {% set ns = namespace(map={}) %}
+        {% for r, cfg in rooms.items() %}
+          {% set rl = namespace(l=[]) %}
+          {% for scene_ids in cfg.scenes.values() %}
+            {% for s in scene_ids %}
+              {% set rl.l = rl.l + (state_attr(s, 'entity_id') or []) %}
+            {% endfor %}
           {% endfor %}
+          {% set ns.map = dict(ns.map, **{r: rl.l | unique | select('match', 'light[.]') | list}) %}
         {% endfor %}
-        {{ ns.lights | unique | select('match', 'light[.]') | list }}
+        {{ ns.map }}
+      room: >-
+        {% if room | default('', true) %}{{ room }}
+        {% else %}{{ room_lights.items() | selectattr(1, 'contains', light | default('')) | map(attribute=0) | first | default('') }}
+        {% endif %}
+      lights: "{{ room_lights.get(room, []) }}"
       decision: >-
         {% if act is none or room not in rooms %}
           {{ {'branch': 'ignore'} }}
         {% else %}
           {% set button, kind = act[0], act[1] %}
           {% set lit = lights | select('is_state', 'on') | list %}
-          {% set lamp_on = lit | count > 0 %}
-          {# when the room last switched on or off (latest change of its lights) #}
-          {% set lamp_changed = expand(lights) | map(attribute='last_changed')
-                                | max | default(now(), true) %}
+          {% set lamp_on = lit | count > 0 and kind != 'power' %}
+          {# when the room last switched on or off (latest change of its lights);
+             after a power cut, when the lights lost power #}
+          {% set lamp_changed = as_datetime(off_since, none) if kind == 'power' and off_since is defined
+                                else expand(lights) | map(attribute='last_changed') | max | default(now(), true) %}
+          {% set lamp_changed = lamp_changed or now() %}
           {% set mode = assume_mode | default('', true) or states('input_select.house_mode') %}
           {% set mode = mode if mode in mode_defaults else fallback_mode %}
+          {% set all_scenes = states.scene | rejectattr('state', 'eq', 'unavailable') | list %}
+          {% set existing = all_scenes | map(attribute='entity_id') | list %}
+          {# Off-snapshots are dynamic scenes named scene.snap_<room scene object id> #}
+          {% set ns = namespace(cat=[], cur=none, cur_ts=none, cur_snap=false, last=none, last_ts=none,
+                                snap=none, snaps=[], latest=none) %}
+          {% for category, scene_ids in rooms[room].scenes.items() %}
+            {% for s in scene_ids %}
+              {% set snap = 'scene.snap_' ~ s[6:] %}
+              {% if snap in existing %}{% set ns.snaps = ns.snaps + [snap] %}{% endif %}
+              {% if s in existing and seasonal.get(s.split('_') | last) in [none, now().month] %}
+                {% if category == button %}{% set ns.cat = ns.cat + [s] %}{% endif %}
+                {% set t = as_datetime(states(s), none) %}
+                {% set snap_t = as_datetime(states(snap), none) if snap in existing else none %}
+                {% set via_snap = snap_t is not none and (t is none or snap_t > t) %}
+                {% set eff = snap_t if via_snap else t %}
+                {% if eff is not none %}
+                  {% if ns.latest is none or eff > ns.latest %}{% set ns.latest = eff %}{% endif %}
+                  {# current = used since the lights last came on, or just now (Z2M echo lag) #}
+                  {% if (lamp_on and eff >= lamp_changed - timedelta(seconds=5))
+                        or (kind != 'power' and eff > now() - timedelta(seconds=3)) %}
+                    {% if ns.cur_ts is none or eff > ns.cur_ts %}
+                      {% set ns.cur = s %}{% set ns.cur_ts = eff %}{% set ns.cur_snap = via_snap %}
+                    {% endif %}
+                  {% endif %}
+                {% endif %}
+                {% if category == button and t is not none and (ns.last_ts is none or t > ns.last_ts) %}
+                  {% set ns.last = s %}{% set ns.last_ts = t %}
+                {% endif %}
+                {# a snapshot saved by Off just before the lights went off #}
+                {% if category == button and snap in existing and not lamp_on %}
+                  {% set saved = (expand(snap) | first).last_changed %}
+                  {% if lamp_changed - timedelta(seconds=30) <= saved <= lamp_changed + timedelta(seconds=5) %}
+                    {% set ns.snap = snap %}
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+          {# adjusted = a light changed after the current scene settled (dimmed, app, ...) #}
+          {% set adjusted = ns.cur is not none and lamp_on and (ns.cur_snap or
+                (expand(lit) | map(attribute='last_updated') | max) > ns.cur_ts + timedelta(seconds=settle_seconds)) %}
+          {% set want = '_' ~ mode_defaults[mode].get(button, '') %}
+          {% set default = ns.cat | select('search', want ~ '$') | first
+                           | default(ns.cat | first | default(none)) %}
           {% if button == 'off' %}
-            {{ {'branch': 'off', 'mode': mode} }}
+            {{ {'branch': 'off', 'mode': mode, 'delete': ns.snaps,
+                'snapshot': ('snap_' ~ ns.cur[6:]) if adjusted else none, 'snapshot_lights': lit} }}
           {% elif kind == 'hold' %}
             {% set b = state_attr(lit | first | default(lights | first), 'brightness') | int(0) %}
             {% if lamp_on %}
@@ -258,46 +359,25 @@ script:
             {% else %}
               {{ {'branch': 'ignore', 'mode': mode} }}
             {% endif %}
+          {% elif kind == 'power' and ns.latest is not none and ns.latest > now() - timedelta(seconds=10) %}
+            {# another light in the room already triggered this power-on #}
+            {{ {'branch': 'ignore', 'mode': mode} }}
+          {% elif ns.cat | count == 0 %}
+            {{ {'branch': 'plain_on' if button == 'on' else 'ignore', 'mode': mode} }}
+          {% elif ns.cur in ns.cat and adjusted %}
+            {{ {'branch': 'reset', 'scene': ns.cur, 'mode': mode} }}
+          {% elif ns.cur in ns.cat %}
+            {{ {'branch': 'cycle', 'scene': ns.cat[(ns.cat.index(ns.cur) + 1) % (ns.cat | count)], 'mode': mode} }}
+          {% elif lamp_on or ns.cur is not none %}
+            {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
+          {% elif now() - lamp_changed < timedelta(hours=recent_hours) and ns.snap is not none %}
+            {{ {'branch': 'restore_snapshot', 'scene': ns.snap, 'mode': mode} }}
+          {% elif now() - lamp_changed < timedelta(hours=recent_hours)
+                  and ns.last is not none
+                  and now() - ns.last_ts < timedelta(hours=session_hours) %}
+            {{ {'branch': 'restore', 'scene': ns.last, 'mode': mode} }}
           {% else %}
-            {% set existing = states.scene | rejectattr('state', 'eq', 'unavailable')
-                              | map(attribute='entity_id') | list %}
-            {% set ns = namespace(cat=[], cur=none, cur_ts=none, last=none, last_ts=none) %}
-            {% for category, scene_ids in rooms[room].scenes.items() %}
-              {% for s in scene_ids %}
-                {% if s in existing and seasonal.get(s.split('_') | last) in [none, now().month] %}
-                  {% if category == button %}{% set ns.cat = ns.cat + [s] %}{% endif %}
-                  {% set t = as_datetime(states(s), none) %}
-                  {% if t is not none %}
-                    {# current = used since the lights last came on, or just now (Z2M echo lag) #}
-                    {% if (lamp_on and t >= lamp_changed - timedelta(seconds=5))
-                          or t > now() - timedelta(seconds=3) %}
-                      {% if ns.cur_ts is none or t > ns.cur_ts %}
-                        {% set ns.cur = s %}{% set ns.cur_ts = t %}
-                      {% endif %}
-                    {% endif %}
-                    {% if category == button and (ns.last_ts is none or t > ns.last_ts) %}
-                      {% set ns.last = s %}{% set ns.last_ts = t %}
-                    {% endif %}
-                  {% endif %}
-                {% endif %}
-              {% endfor %}
-            {% endfor %}
-            {% set want = '_' ~ mode_defaults[mode][button] %}
-            {% set default = ns.cat | select('search', want ~ '$') | first
-                             | default(ns.cat | first | default(none)) %}
-            {% if ns.cat | count == 0 %}
-              {{ {'branch': 'plain_on' if button == 'on' else 'ignore', 'mode': mode} }}
-            {% elif ns.cur in ns.cat %}
-              {{ {'branch': 'cycle', 'scene': ns.cat[(ns.cat.index(ns.cur) + 1) % (ns.cat | count)], 'mode': mode} }}
-            {% elif lamp_on or ns.cur is not none %}
-              {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
-            {% elif now() - lamp_changed < timedelta(hours=recent_hours)
-                    and ns.last is not none
-                    and now() - ns.last_ts < timedelta(hours=session_hours) %}
-              {{ {'branch': 'restore', 'scene': ns.last, 'mode': mode} }}
-            {% else %}
-              {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
-            {% endif %}
+            {{ {'branch': 'mode_default', 'scene': default, 'mode': mode} }}
           {% endif %}
         {% endif %}
     sequence:
@@ -310,6 +390,18 @@ script:
       - choose:
           - conditions: "{{ decision.branch == 'off' }}"
             sequence:
+              # Save an adjusted room exactly as it is, so a button can bring it back
+              - if: "{{ decision.delete | count > 0 }}"
+                then:
+                  - action: scene.delete
+                    target:
+                      entity_id: "{{ decision.delete }}"
+              - if: "{{ decision.snapshot is not none }}"
+                then:
+                  - action: scene.create
+                    data:
+                      scene_id: "{{ decision.snapshot }}"
+                      snapshot_entities: "{{ decision.snapshot_lights }}"
               - action: light.turn_off
                 target:
                   entity_id: "{{ lights }}"
