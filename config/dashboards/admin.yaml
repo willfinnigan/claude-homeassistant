@@ -113,17 +113,6 @@ views:
             heading: Lighting system
             icon: mdi:lightbulb-group
           - type: tile
-            entity: input_select.house_mode
-            name: House mode
-            features_position: bottom
-            features:
-              - type: select-options
-            grid_options:
-              columns: full
-          - type: tile
-            entity: automation.house_mode_time_bands
-            name: Time bands
-          - type: tile
             entity: automation.lighting_remotes
             name: Remotes
           - type: tile

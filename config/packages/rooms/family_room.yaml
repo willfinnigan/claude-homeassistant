@@ -1,35 +1,9 @@
-# Family room scenes (package). Every switched room has the same set, used by
-# script.lighting_button in packages/lighting.yaml. Keep names as
-# "Family room <scene>" so entity_ids stay scene.family_room_<scene>.
+# Family room scenes (package), used by Up (Bright) and Down (Cozy) in
+# script.lighting_button (packages/lighting.yaml); On is Adaptive Lighting.
+# Keep names as "Family room <scene>" so entity_ids stay scene.family_room_<scene>,
+# and list every light in the room.
 scene:
-  - id: "family_room_standard"
-    name: Family room standard
-    icon: mdi:lightbulb
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 204
-        color_mode: color_temp
-        color_temp_kelvin: 2700
-  - id: "1765834488238"
-    name: Family room relax
-    icon: mdi:weather-sunset-down
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 2000
-  - id: "family_room_read"
-    name: Family room read
-    icon: mdi:book-open-variant
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 3000
-  - id: "1765834697848"
+  - id: "family_room_bright"
     name: Family room bright
     icon: mdi:brightness-7
     entities:
@@ -37,67 +11,13 @@ scene:
         state: "on"
         brightness: 255
         color_mode: color_temp
-        color_temp_kelvin: 3802
-  - id: "family_room_concentrate"
-    name: Family room concentrate
-    icon: mdi:head-lightbulb
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 4500
-  - id: "family_room_energise"
-    name: Family room energise
-    icon: mdi:white-balance-sunny
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 6000
-  - id: "family_room_film"
-    name: Family room film
-    icon: mdi:movie-open
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 38
-        color_mode: color_temp
-        color_temp_kelvin: 2200
-  - id: "family_room_evening"
-    name: Family room evening
-    icon: mdi:glass-wine
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 102
-        color_mode: xy
-        xy_color: [0.5, 0.33]
-  - id: "1765834581237"
-    name: Family room night
-    icon: mdi:weather-night
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 89
-        color_mode: xy
-        xy_color: [0.606, 0.379]
-  - id: "family_room_colourful"
-    name: Family room colourful
-    icon: mdi:palette
+        color_temp_kelvin: 4000
+  - id: "family_room_cozy"
+    name: Family room cozy
+    icon: mdi:sofa
     entities:
       light.family_room_lamp:
         state: "on"
         brightness: 153
-        color_mode: xy
-        xy_color: [0.25, 0.1]
-  - id: "family_room_christmas"
-    name: Family room christmas
-    icon: mdi:pine-tree
-    entities:
-      light.family_room_lamp:
-        state: "on"
-        brightness: 178
-        color_mode: xy
-        xy_color: [0.67, 0.32]
+        color_mode: color_temp
+        color_temp_kelvin: 2000

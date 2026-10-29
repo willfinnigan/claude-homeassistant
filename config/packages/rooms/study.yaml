@@ -1,34 +1,8 @@
-# Study scenes (package). Every switched room has the same set, used by
-# script.lighting_button in packages/lighting.yaml. Keep names as
-# "Study <scene>" so entity_ids stay scene.study_<scene>.
+# Study scenes (package), used by Up (Bright) and Down (Cozy) in
+# script.lighting_button (packages/lighting.yaml); On is Adaptive Lighting.
+# Keep names as "Study <scene>" so entity_ids stay scene.study_<scene>,
+# and list every light in the room.
 scene:
-  - id: "study_standard"
-    name: Study standard
-    icon: mdi:lightbulb
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 204
-        color_mode: color_temp
-        color_temp_kelvin: 2700
-  - id: "study_relax"
-    name: Study relax
-    icon: mdi:sofa
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 178
-        color_mode: color_temp
-        color_temp_kelvin: 2200
-  - id: "study_read"
-    name: Study read
-    icon: mdi:book-open-variant
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 3000
   - id: "study_bright"
     name: Study bright
     icon: mdi:brightness-7
@@ -37,67 +11,13 @@ scene:
         state: "on"
         brightness: 255
         color_mode: color_temp
-        color_temp_kelvin: 3500
-  - id: "study_concentrate"
-    name: Study concentrate
-    icon: mdi:head-lightbulb
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 4500
-  - id: "study_energise"
-    name: Study energise
-    icon: mdi:white-balance-sunny
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 6000
-  - id: "study_film"
-    name: Study film
-    icon: mdi:movie-open
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 38
-        color_mode: color_temp
-        color_temp_kelvin: 2200
-  - id: "study_evening"
-    name: Study evening
-    icon: mdi:glass-wine
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 102
-        color_mode: xy
-        xy_color: [0.5, 0.33]
-  - id: "study_night"
-    name: Study night
-    icon: mdi:weather-night
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 38
-        color_mode: color_temp
-        color_temp_kelvin: 2000
-  - id: "study_colourful"
-    name: Study colourful
-    icon: mdi:palette
+        color_temp_kelvin: 4000
+  - id: "study_cozy"
+    name: Study cozy
+    icon: mdi:sofa
     entities:
       light.study_lamp:
         state: "on"
         brightness: 153
-        color_mode: xy
-        xy_color: [0.25, 0.1]
-  - id: "study_christmas"
-    name: Study christmas
-    icon: mdi:pine-tree
-    entities:
-      light.study_lamp:
-        state: "on"
-        brightness: 178
-        color_mode: xy
-        xy_color: [0.67, 0.32]
+        color_mode: color_temp
+        color_temp_kelvin: 2000
