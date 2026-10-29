@@ -273,6 +273,8 @@ script:
         power_on: ["on", power]
       # Each room's scenes per button, in cycle order. A room's lights are the
       # lights in its scenes, so every scene lists every light in the room.
+      # fade: false for rooms with wall dimmers: they turn off with a fade by
+      # dimming to 0 and then come back on at 0 when pressed at the wall.
       rooms:
         bedroom:
           scenes:
@@ -339,6 +341,7 @@ script:
               - scene.study_hallway_colourful
               - scene.study_hallway_christmas
         dining_room:
+          fade: false
           scenes:
             "on":
               - scene.dining_room_standard
@@ -394,6 +397,9 @@ script:
         {% else %}{{ room_lights.items() | selectattr(1, 'contains', light | default('')) | map(attribute=0) | first | default('') }}
         {% endif %}
       lights: "{{ room_lights.get(room, []) }}"
+      # Data for scene changes and Off: the room's fade, unless it has none
+      fade_data: >-
+        {{ {'transition': transition} if rooms.get(room, {}).get('fade', true) else {} }}
       decision: >-
         {% if act is none or room not in rooms %}
           {{ {'branch': 'ignore'} }}
@@ -512,8 +518,7 @@ script:
               - action: light.turn_off
                 target:
                   entity_id: "{{ lights }}"
-                data:
-                  transition: "{{ transition }}"
+                data: "{{ fade_data }}"
           - conditions: "{{ decision.branch == 'dim' }}"
             sequence:
               - action: light.turn_on
@@ -532,5 +537,4 @@ script:
               - action: scene.turn_on
                 target:
                   entity_id: "{{ decision.scene }}"
-                data:
-                  transition: "{{ transition }}"
+                data: "{{ fade_data }}"
