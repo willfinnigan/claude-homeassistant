@@ -85,11 +85,14 @@ automation:
       - trigger: mqtt
         topic: zigbee2mqtt/Dining room switch/action
         id: dining_room
+        # Command mode sends generic actions (on, brightness_step_up, ...)
+        variables:
+          action_prefix: "tuya_cmd_"
     actions:
       - action: script.lighting_button
         data:
           room: "{{ trigger.id }}"
-          button_action: "{{ trigger.payload }}"
+          button_action: "{{ action_prefix | default('') ~ trigger.payload }}"
 
   - id: lighting_power_restored
     alias: Lighting - power restored
@@ -269,6 +272,16 @@ script:
         4_single: ["off", press]
         2_hold: [up, hold]
         3_hold: [down, hold]
+        # The same switch in command mode (no double-click wait, so faster),
+        # prefixed by "Lighting - remotes". It sends 1 on, 2 step up, 3 off,
+        # 4 step down; mapped to keep the event-mode layout. Holding 2 or 4
+        # dims one step.
+        tuya_cmd_on: ["on", press]
+        tuya_cmd_brightness_step_up: [up, press]
+        tuya_cmd_off: [down, press]
+        tuya_cmd_brightness_step_down: ["off", press]
+        tuya_cmd_brightness_move_up: [up, hold]
+        tuya_cmd_brightness_move_down: [down, hold]
         # Sent by "Lighting - power restored" when bulbs get power back
         power_on: ["on", power]
       # Each room's scenes per button, in cycle order. A room's lights are the
