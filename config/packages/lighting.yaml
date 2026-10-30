@@ -10,9 +10,12 @@
 # Adaptive Lighting (HACS, basnijholt/adaptive-lighting) has one instance per
 # room, named after the room so its switch is switch.adaptive_lighting_<room>.
 # Its settings live in the integration's options (Settings -> Devices &
-# services -> Adaptive Lighting), all rooms alike: brightness 40-80%, colour
-# 2200-4000 K, linear brightness over an hour around sunset/sunrise, earliest
-# sunset 18:00, latest sunrise 07:00, sleep 10% at 2000 K,
+# services -> Adaptive Lighting), all rooms alike: brightness 50-80%, colour
+# 2200-4000 K (warmest from sunset), earliest sunset 18:00, latest sunrise
+# 07:00, linear brightness that stays at 80% until 2 h after sunset and then
+# dims to 50% over 3 h (brightness_mode_time_light -7200, time_dark 18000:
+# brightness and colour share the sunset, so the dimming is offset from it),
+# sleep 10% at 2000 K,
 # adapt_only_on_bare_turn_on (so scenes and dimming take over),
 # skip_redundant_commands, include_config_in_attributes (the script reads each
 # instance's lights).
