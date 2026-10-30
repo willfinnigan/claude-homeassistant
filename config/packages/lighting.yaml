@@ -126,6 +126,24 @@ automation:
         data:
           transition: 2
 
+  # Dimming pauses only brightness (pause_changed); once the target passes the
+  # dimmed level, Adaptive Lighting takes the brightness back. List every
+  # Adaptive Lighting instance here.
+  - id: lighting_resume_when_caught_up
+    alias: Lighting - resume brightness when caught up
+    use_blueprint:
+      path: willfinnigan/adaptive_lighting_resume_when_caught_up.yaml
+      input:
+        adaptive_switches:
+          - switch.adaptive_lighting_dining_room
+          - switch.adaptive_lighting_dining_room_main_lights
+          - switch.adaptive_lighting_dining_room_wall_lights
+          - switch.adaptive_lighting_bedroom
+          - switch.adaptive_lighting_family_room
+          - switch.adaptive_lighting_study
+          - switch.adaptive_lighting_study_hallway
+        tolerance: 1
+
   - id: lighting_sleep_mode
     alias: Lighting - sleep mode
     description: >-

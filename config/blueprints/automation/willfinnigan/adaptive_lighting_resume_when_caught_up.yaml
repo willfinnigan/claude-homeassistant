@@ -1,0 +1,147 @@
+blueprint:
+  name: "Adaptive Lighting: resume brightness when the target catches up"
+  description: >-
+    Hand a light's brightness back to Adaptive Lighting once the profile's
+    calculated brightness target passes the level the light was manually set
+    to. Works in both directions: a lamp dimmed to 75% in the evening resumes
+    when the falling target reaches 75%; one dimmed in the morning resumes when
+    the rising target reaches it. Meant for take_over_control_mode
+    pause_changed, where dimming marks only brightness as manually controlled.
+    Each time the target changes, every brightness-paused light that is on is
+    checked against the step the target just took (widened by the tolerance).
+    After a short pause to let a dim in progress settle, the check is repeated
+    with fresh values before resuming, so lights that changed meanwhile are
+    left alone. Lights whose color is also paused (e.g. set by a scene) are
+    skipped unless enabled below; for those only brightness is resumed and
+    color stays paused. A light that is never caught up stays paused until it
+    is turned off, as usual. Nothing is resumed while a profile's "adapt
+    brightness" switch is off. Select main Adaptive Lighting switches, not
+    sleep or adaptation switches.
+    Limitation: on lights without color, a scene that sets only brightness
+    looks the same as a manual dim, so such lights resume when caught up too.
+  domain: automation
+  homeassistant:
+    min_version: "2025.9.0"
+  input:
+    adaptive_switches:
+      name: Adaptive Lighting profiles
+      description: Select the main Adaptive Lighting switches to watch.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            domain: switch
+            integration: adaptive_lighting
+    tolerance:
+      name: Tolerance
+      description: >-
+        Percentage points either side of the light's level that count as
+        caught up. Covers bulbs that report brightness in coarse steps.
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 0.5
+          unit_of_measurement: "%"
+          mode: box
+    include_color_paused:
+      name: Include lights with paused color
+      description: >-
+        Also resume the brightness of lights whose color is manually
+        controlled too (e.g. set by a scene). Their color stays paused.
+      default: false
+      selector:
+        boolean:
+
+mode: queued
+max: 20
+variables:
+  tolerance: !input tolerance
+  include_color_paused: !input include_color_paused
+  adaptive_switch: "{{ trigger.entity_id }}"
+  # The profile's "adapt brightness" switch (newer and older entity_id styles)
+  adapt_brightness_switch: >-
+    {{ [adaptive_switch ~ '_adapt_brightness',
+        adaptive_switch | replace('adaptive_lighting_', 'adaptive_lighting_adapt_brightness_', 1)]
+       | select('has_value') | first | default('') }}
+  before: >-
+    {{ trigger.from_state.attributes.get('brightness_pct')
+       if trigger.from_state else none }}
+  after: >-
+    {{ trigger.to_state.attributes.get('brightness_pct')
+       if trigger.to_state else none }}
+  # Brightness-paused lights that are on and whose level lies within the step
+  # the target just took, i.e. the target has passed (or reached) them.
+  candidates: >-
+    {% set ns = namespace(lights=[]) %}
+    {% if is_number(before) and is_number(after) %}
+      {% set low = [before | float, after | float] | min - tolerance %}
+      {% set high = [before | float, after | float] | max + tolerance %}
+      {% set color = trigger.to_state.attributes.get('manual_control_color') or [] %}
+      {% for light in trigger.to_state.attributes.get('manual_control_brightness') or [] %}
+        {% set level = state_attr(light, 'brightness') %}
+        {% if is_state(light, 'on') and is_number(level)
+              and (include_color_paused or light not in color)
+              and low <= level | float * 100 / 255 <= high %}
+          {% set ns.lights = ns.lights + [light] %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {{ ns.lights }}
+triggers:
+  - trigger: state
+    entity_id: !input adaptive_switches
+    attribute: brightness_pct
+conditions:
+  - condition: template
+    value_template: >-
+      {{ is_state(adaptive_switch, 'on')
+         and not is_state(adapt_brightness_switch, 'off')
+         and candidates | count > 0 }}
+actions:
+  # A dim with a transition can be reported part-way; let it settle, then
+  # re-check each light against the step from `before` to the current target.
+  - delay: "00:00:05"
+  - repeat:
+      for_each: "{{ candidates }}"
+      sequence:
+        - variables:
+            light: "{{ repeat.item }}"
+            target: "{{ state_attr(adaptive_switch, 'brightness_pct') }}"
+            level: "{{ state_attr(light, 'brightness') }}"
+            color_paused: >-
+              {{ light in (state_attr(adaptive_switch, 'manual_control_color') or []) }}
+            # One expression so it renders a real boolean ("false" text is truthy)
+            caught_up: >-
+              {{ is_state(adaptive_switch, 'on') and is_state(light, 'on')
+                 and is_number(target) and is_number(level)
+                 and light in (state_attr(adaptive_switch, 'manual_control_brightness') or [])
+                 and (include_color_paused or not color_paused)
+                 and [before | float, target | float] | min - tolerance
+                     <= level | float * 100 / 255
+                     <= [before | float, target | float] | max + tolerance }}
+        - choose:
+            - conditions: "{{ caught_up and color_paused }}"
+              sequence:
+                # Setting flags replaces them, so this clears only brightness;
+                # apply then adapts brightness now instead of at the next interval.
+                - action: adaptive_lighting.set_manual_control
+                  data:
+                    entity_id: "{{ adaptive_switch }}"
+                    lights: "{{ light }}"
+                    manual_control: color
+                - action: adaptive_lighting.apply
+                  data:
+                    entity_id: "{{ adaptive_switch }}"
+                    lights: "{{ light }}"
+                    adapt_brightness: true
+                    adapt_color: false
+            - conditions: "{{ caught_up }}"
+              sequence:
+                # Clears both flags and adapts the light at once.
+                - action: adaptive_lighting.set_manual_control
+                  data:
+                    entity_id: "{{ adaptive_switch }}"
+                    lights: "{{ light }}"
+                    manual_control: false
