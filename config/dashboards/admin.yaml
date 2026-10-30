@@ -119,5 +119,11 @@ views:
             entity: automation.lighting_power_restored
             name: Wall-switch power on
           - type: tile
+            entity: automation.lighting_fade_out_lights_off
+            name: Fade-out lights off
+          - type: tile
+            entity: automation.lighting_sleep_mode
+            name: Sleep mode
+          - type: tile
             entity: automation.monthly_backup
             name: Monthly backup
