@@ -96,6 +96,45 @@ automation:
           light: "{{ trigger.entity_id }}"
           button_action: power_on
 
+  - id: lighting_dimmers_on_at_wall
+    alias: Lighting - dimmers on at the wall
+    description: >-
+      Adaptive Lighting treats a light turned on outside Home Assistant (a
+      wall dimmer press) as set by hand. Hand such a light to its fade-out
+      instance unless that has dimmed to fade_out_pct or below, when the
+      press is taken as wanting light and the level is left as it is. One
+      trigger per fade_out light, with its switch as the id.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: light.dining_room_main_lights
+        from: "off"
+        to: "on"
+        id: switch.adaptive_lighting_dining_room_main_lights
+      - trigger: state
+        entity_id: light.dining_room_wall_lights
+        from: "off"
+        to: "on"
+        id: switch.adaptive_lighting_dining_room_wall_lights
+    conditions:
+      # Not turned on by a person in HA, a script or an automation
+      - condition: template
+        value_template: >-
+          {{ trigger.to_state.context.user_id is none
+             and trigger.to_state.context.parent_id is none }}
+      - condition: template
+        value_template: >-
+          {{ is_state(trigger.id, 'on')
+             and state_attr(trigger.id, 'brightness_pct') | float(0) > 10 }}
+    actions:
+      # Let the light report its on level first, so it is not taken as a dim
+      - delay: "00:00:02"
+      - action: adaptive_lighting.set_manual_control
+        data:
+          entity_id: "{{ trigger.id }}"
+          lights: "{{ trigger.entity_id }}"
+          manual_control: false
+
   - id: lighting_fade_out_lights_off
     alias: Lighting - fade-out lights off
     description: >-
