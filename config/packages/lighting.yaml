@@ -9,22 +9,14 @@
 #
 # Adaptive Lighting (HACS, basnijholt/adaptive-lighting) has one instance per
 # room, named after the room so its switch is switch.adaptive_lighting_<room>.
-# Its settings live in the integration's options (Settings -> Devices &
-# services -> Adaptive Lighting), all rooms alike: brightness 50-80%, colour
-# 2200-4000 K (warmest from sunset), earliest sunset 18:00, latest sunrise
-# 07:00, linear brightness that stays at 80% until 2 h after sunset and then
-# dims to 50% over 3 h (brightness_mode_time_light -7200, time_dark 18000:
-# brightness and colour share the sunset, so the dimming is offset from it),
-# sleep 10% at 2000 K,
-# adapt_only_on_bare_turn_on (so scenes and dimming take over),
-# skip_redundant_commands, include_config_in_attributes (the script reads each
-# instance's lights).
+# Its settings (profiles with per-room overrides) are in adaptive_lighting.yaml
+# and `make push` applies them.
 #
 # Main and wall lights get their own "fade-out" instances on a fixed clock
-# (brightness only, down to 1%): dining room main lights full until 18:00 and
-# at the minimum by 19:00, wall lights 18:00 to 20:00. Once a fade-out
-# instance is at fade_out_pct or below, On leaves its lights off and "Lighting
-# - fade-out lights off" turns them off unless they were set by hand.
+# (brightness only): dining room main lights full until 18:00 and at the
+# minimum by 19:00, wall lights 18:00 to 20:00. Once a fade-out instance is at
+# fade_out_pct or below, On leaves its lights off and "Lighting - fade-out
+# lights off" turns them off unless they were set by hand.
 #
 # Sleep mode (very dim and warm) is on from 01:00 to 06:00 in every room.
 #

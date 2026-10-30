@@ -41,11 +41,15 @@ This project uses **two separate exclude files** for different sync operations:
 - `packages/` - Code-only feature packages (`!include_dir_named`, recursive; the
   package name is the file stem, so stems must be unique). The HA UI editors
   cannot change anything defined here.
-  - `packages/lighting.yaml` - switch → scene lighting: `input_select.house_mode`,
-    the time-band automation, the "Lighting - remotes" automation and
-    `script.lighting_button` (all button logic and lookup tables)
-  - `packages/rooms/<room>.yaml` - each room's scenes, named "<Room> <scene>" so
-    entity_ids are `scene.<room>_<scene>`; every switched room has the same set
+  - `packages/lighting.yaml` - switch lighting (On = Adaptive Lighting, Up =
+    Bright, Down = Cozy, Off): the "Lighting - remotes", fade-out and sleep mode
+    automations and `script.lighting_button` (all button logic)
+  - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
+    "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
+- `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
+  profiles (lamp, fade_out) and per-instance overrides. Not read by HA; `make
+  push` applies it via `tools/adaptive_lighting_sync.py` (`--check` shows the
+  differences), overwriting changes made in the UI
 
 - `dashboards/home.yaml`, `dashboards/admin.yaml` - YAML-mode dashboards registered
   under `lovelace: dashboards:` in configuration.yaml (Home is the default panel;

@@ -57,6 +57,7 @@ push: check-env
 	@echo "$(GREEN)Configuration pushed successfully!$(NC)"
 	@echo "$(GREEN)Reloading Home Assistant configuration...$(NC)"
 	@. $(VENV_PATH)/bin/activate && python $(TOOLS_PATH)/reload_config.py
+	@. $(VENV_PATH)/bin/activate && python $(TOOLS_PATH)/adaptive_lighting_sync.py
 	@echo "$(GREEN)Configuration deployment complete!$(NC)"
 
 # Run all validation tests

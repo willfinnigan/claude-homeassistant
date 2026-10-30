@@ -1,0 +1,83 @@
+# Adaptive Lighting settings (not read by Home Assistant itself). `make push`
+# applies them with tools/adaptive_lighting_sync.py through the integration's
+# options, so edit them here rather than in the UI, which the next push
+# overwrites.
+#
+# Each instance's settings are `defaults`, then its profile, then its own
+# keys, later ones winning. Anything not set here goes back to the
+# integration's factory default. An instance named "Dining room" has the
+# switch switch.adaptive_lighting_dining_room, which script.lighting_button
+# uses for the room's On button. Times are HH:MM:SS. Option names and
+# meanings: https://github.com/basnijholt/adaptive-lighting#readme
+
+defaults:
+  sleep_brightness: 10
+  sleep_color_temp: 2000
+  # Scenes (Bright, Cozy) and dimming take over until the next On or off
+  adapt_only_on_bare_turn_on: true
+  skip_redundant_commands: true
+  # script.lighting_button reads each instance's lights from its attributes
+  include_config_in_attributes: true
+  brightness_mode: linear
+
+profiles:
+  # Lamps: colour warms to 2200 K by sunset (18:00 at the earliest); brightness
+  # stays at 80% until 2 h after sunset, then dims to 50% over 3 h. Brightness
+  # and colour share the sunset, so the dimming is offset from it.
+  lamp:
+    min_brightness: 50
+    max_brightness: 80
+    min_color_temp: 2200
+    max_color_temp: 4000
+    min_sunset_time: "18:00:00"
+    max_sunrise_time: "07:00:00"
+    brightness_mode_time_light: -7200
+    brightness_mode_time_dark: 18000
+
+  # Main and wall lights (brightness only) on a fixed clock: full until
+  # sunset_time minus brightness_mode_time_light, down to 1% by sunset_time
+  # plus brightness_mode_time_dark. At 10% or below, On leaves them off and
+  # "Lighting - fade-out lights off" turns them off (list such instances as
+  # fade_out in script.lighting_button).
+  fade_out:
+    min_brightness: 1
+    sunrise_time: "07:00:00"
+
+instances:
+  Dining room:
+    profile: lamp
+    lights:
+      - light.dining_room_lamp
+  Dining room main lights:
+    profile: fade_out
+    lights:
+      - light.dining_room_main_lights
+    max_brightness: 80
+    sunset_time: "18:30:00"   # 18:00 to 19:00
+    brightness_mode_time_light: 1800
+    brightness_mode_time_dark: 1800
+  Dining room wall lights:
+    profile: fade_out
+    lights:
+      - light.dining_room_wall_lights
+    max_brightness: 60
+    sunset_time: "19:00:00"   # 18:00 to 20:00
+    brightness_mode_time_light: 3600
+    brightness_mode_time_dark: 3600
+  Bedroom:
+    profile: lamp
+    lights:
+      - light.bedroom_lamp
+  Family room:
+    profile: lamp
+    lights:
+      - light.family_room_lamp
+  Study:
+    profile: lamp
+    lights:
+      - light.study_lamp
+  Study hallway:
+    profile: lamp
+    lights:
+      - light.study_hallway_wall_light_1
+      - light.study_hallway_wall_light_2
