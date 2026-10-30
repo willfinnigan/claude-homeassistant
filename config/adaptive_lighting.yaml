@@ -13,8 +13,10 @@
 defaults:
   sleep_brightness: 10
   sleep_color_temp: 2000
-  # Scenes (Bright, Cozy) and dimming take over until the next On or off
+  # Scenes (Bright, Cozy) and dimming take over until the next On or off, only
+  # for what they changed (dimming keeps the colour adapting)
   adapt_only_on_bare_turn_on: true
+  take_over_control_mode: pause_changed
   skip_redundant_commands: true
   # script.lighting_button reads each instance's lights from its attributes
   include_config_in_attributes: true
