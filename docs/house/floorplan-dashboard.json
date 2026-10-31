@@ -1,0 +1,3236 @@
+{
+ "title": "Floor plan",
+ "views": [
+  {
+   "title": "Lights",
+   "path": "lights",
+   "icon": "mdi:lightbulb-group",
+   "type": "panel",
+   "cards": [
+    {
+     "type": "custom:easy-floorplan-card",
+     "width": 1430,
+     "height": 1330,
+     "overlayScale": "plan",
+     "north": 30,
+     "defaultFloor": "ground",
+     "floors": [
+      {
+       "id": "ground",
+       "name": "Downstairs",
+       "short": "GF",
+       "haFloor": "ground_floor",
+       "image": "/local/house/ground_pad.jpg",
+       "walls": [
+        {
+         "id": "gw1",
+         "x1": 770,
+         "y1": 148,
+         "x2": 1232,
+         "y2": 148,
+         "thickness": 10
+        },
+        {
+         "id": "gw2",
+         "x1": 584,
+         "y1": 502,
+         "x2": 617,
+         "y2": 502,
+         "thickness": 10
+        },
+        {
+         "id": "gw3",
+         "x1": 747,
+         "y1": 502,
+         "x2": 770,
+         "y2": 502,
+         "thickness": 10
+        },
+        {
+         "id": "gw4",
+         "x1": 296,
+         "y1": 532,
+         "x2": 394,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "gw5",
+         "x1": 480,
+         "y1": 532,
+         "x2": 584,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "gw6",
+         "x1": 133,
+         "y1": 681,
+         "x2": 159,
+         "y2": 681,
+         "thickness": 10
+        },
+        {
+         "id": "gw7",
+         "x1": 212,
+         "y1": 681,
+         "x2": 296,
+         "y2": 681,
+         "thickness": 10
+        },
+        {
+         "id": "gw8",
+         "x1": 896,
+         "y1": 769,
+         "x2": 1160,
+         "y2": 769,
+         "thickness": 6
+        },
+        {
+         "id": "gw9",
+         "x1": 697,
+         "y1": 772,
+         "x2": 782,
+         "y2": 772,
+         "thickness": 6
+        },
+        {
+         "id": "gw10",
+         "x1": 1212,
+         "y1": 771,
+         "x2": 1232,
+         "y2": 771,
+         "thickness": 6
+        },
+        {
+         "id": "gw11",
+         "x1": 296,
+         "y1": 822,
+         "x2": 596,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "gw12",
+         "x1": 700,
+         "y1": 854,
+         "x2": 782,
+         "y2": 854,
+         "thickness": 6
+        },
+        {
+         "id": "gw13",
+         "x1": 896,
+         "y1": 932,
+         "x2": 1118,
+         "y2": 932,
+         "thickness": 10
+        },
+        {
+         "id": "gw14",
+         "x1": 1203,
+         "y1": 932,
+         "x2": 1232,
+         "y2": 932,
+         "thickness": 10
+        },
+        {
+         "id": "gw15",
+         "x1": 133,
+         "y1": 1062,
+         "x2": 157,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw16",
+         "x1": 210,
+         "y1": 1062,
+         "x2": 296,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw17",
+         "x1": 596,
+         "y1": 1090,
+         "x2": 666,
+         "y2": 1090,
+         "thickness": 6
+        },
+        {
+         "id": "gw18",
+         "x1": 721,
+         "y1": 1095,
+         "x2": 811,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw19",
+         "x1": 870,
+         "y1": 1095,
+         "x2": 920,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw20",
+         "x1": 1043,
+         "y1": 1095,
+         "x2": 1083,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw21",
+         "x1": 526,
+         "y1": 1163,
+         "x2": 649,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw22",
+         "x1": 296,
+         "y1": 1163,
+         "x2": 371,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw23",
+         "x1": 723,
+         "y1": 1163,
+         "x2": 782,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw24",
+         "x1": 133,
+         "y1": 681,
+         "x2": 133,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw25",
+         "x1": 296,
+         "y1": 532,
+         "x2": 296,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw26",
+         "x1": 584,
+         "y1": 502,
+         "x2": 584,
+         "y2": 604,
+         "thickness": 10
+        },
+        {
+         "id": "gw27",
+         "x1": 573,
+         "y1": 756,
+         "x2": 573,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "gw28",
+         "x1": 596,
+         "y1": 822,
+         "x2": 596,
+         "y2": 881,
+         "thickness": 6
+        },
+        {
+         "id": "gw29",
+         "x1": 596,
+         "y1": 1053,
+         "x2": 596,
+         "y2": 1163,
+         "thickness": 6
+        },
+        {
+         "id": "gw30",
+         "x1": 700,
+         "y1": 834,
+         "x2": 700,
+         "y2": 1019,
+         "thickness": 6
+        },
+        {
+         "id": "gw31",
+         "x1": 706,
+         "y1": 710,
+         "x2": 706,
+         "y2": 789,
+         "thickness": 6
+        },
+        {
+         "id": "gw32",
+         "x1": 770,
+         "y1": 413,
+         "x2": 770,
+         "y2": 524,
+         "thickness": 10
+        },
+        {
+         "id": "gw33",
+         "x1": 770,
+         "y1": 148,
+         "x2": 770,
+         "y2": 233,
+         "thickness": 10
+        },
+        {
+         "id": "gw34",
+         "x1": 782,
+         "y1": 697,
+         "x2": 782,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw35",
+         "x1": 896,
+         "y1": 769,
+         "x2": 896,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "gw36",
+         "x1": 976,
+         "y1": 836,
+         "x2": 976,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "gw37",
+         "x1": 1083,
+         "y1": 932,
+         "x2": 1083,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw38",
+         "x1": 1130,
+         "y1": 148,
+         "x2": 1130,
+         "y2": 205,
+         "thickness": 6
+        },
+        {
+         "id": "gw39",
+         "x1": 1232,
+         "y1": 148,
+         "x2": 1232,
+         "y2": 224,
+         "thickness": 10
+        },
+        {
+         "id": "gw40",
+         "x1": 1232,
+         "y1": 362,
+         "x2": 1232,
+         "y2": 538,
+         "thickness": 10
+        },
+        {
+         "id": "gw41",
+         "x1": 1232,
+         "y1": 647,
+         "x2": 1232,
+         "y2": 785,
+         "thickness": 10
+        },
+        {
+         "id": "gw42",
+         "x1": 1232,
+         "y1": 839,
+         "x2": 1232,
+         "y2": 932,
+         "thickness": 10
+        }
+       ],
+       "openings": [
+        {
+         "id": "gwin1",
+         "type": "window",
+         "x": 682,
+         "y": 502,
+         "length": 130,
+         "angle": 0
+        },
+        {
+         "id": "gwin2",
+         "type": "window",
+         "x": 1160,
+         "y": 932,
+         "length": 85,
+         "angle": 0
+        },
+        {
+         "id": "gwin3",
+         "type": "window",
+         "x": 840,
+         "y": 1095,
+         "length": 59,
+         "angle": 0
+        },
+        {
+         "id": "gwin4",
+         "type": "window",
+         "x": 982,
+         "y": 1095,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "gwin5",
+         "type": "window",
+         "x": 1232,
+         "y": 293,
+         "length": 138,
+         "angle": 90
+        },
+        {
+         "id": "gd_dining",
+         "type": "door",
+         "x": 436,
+         "y": 532,
+         "length": 88,
+         "angle": 0,
+         "sash": "double",
+         "glazed": true,
+         "sill": 0
+        },
+        {
+         "id": "gd_kitchen_w",
+         "type": "door",
+         "x": 770,
+         "y": 323,
+         "length": 100,
+         "angle": 90,
+         "sash": "double",
+         "glazed": true
+        },
+        {
+         "id": "gwin_kitchen_w1",
+         "type": "window",
+         "x": 770,
+         "y": 250,
+         "length": 24,
+         "angle": 90
+        },
+        {
+         "id": "gwin_kitchen_w2",
+         "type": "window",
+         "x": 770,
+         "y": 396,
+         "length": 24,
+         "angle": 90
+        },
+        {
+         "id": "gd_kitchen_e",
+         "type": "door",
+         "x": 1232,
+         "y": 592,
+         "length": 110,
+         "angle": 90,
+         "sash": "double",
+         "glazed": true
+        },
+        {
+         "id": "gd_utility",
+         "type": "door",
+         "x": 1232,
+         "y": 806,
+         "length": 60,
+         "angle": 90
+        },
+        {
+         "id": "gd_front",
+         "type": "door",
+         "x": 685,
+         "y": 1163,
+         "length": 70,
+         "angle": 0
+        },
+        {
+         "id": "gwin_living_bay",
+         "type": "window",
+         "x": 449,
+         "y": 1163,
+         "length": 160,
+         "angle": 0
+        },
+        {
+         "id": "gd_workshop_n",
+         "type": "door",
+         "x": 186,
+         "y": 681,
+         "length": 57,
+         "angle": 0
+        },
+        {
+         "id": "gd_workshop_s",
+         "type": "door",
+         "x": 185,
+         "y": 1062,
+         "length": 55,
+         "angle": 0
+        },
+        {
+         "id": "gsky1",
+         "type": "skylight",
+         "x": 1138,
+         "y": 300,
+         "length": 80,
+         "width": 70,
+         "angle": 0
+        },
+        {
+         "id": "gsky2",
+         "type": "skylight",
+         "x": 1146,
+         "y": 458,
+         "length": 80,
+         "width": 66,
+         "angle": 0
+        },
+        {
+         "id": "gsky3",
+         "type": "skylight",
+         "x": 1146,
+         "y": 590,
+         "length": 80,
+         "width": 66,
+         "angle": 0
+        },
+        {
+         "id": "gsky4",
+         "type": "skylight",
+         "x": 1108,
+         "y": 355,
+         "length": 60,
+         "width": 44,
+         "angle": 0
+        }
+       ],
+       "items": [
+        {
+         "id": "dining_room_lamp",
+         "x": 531,
+         "y": 563,
+         "name": "Dining room lamp",
+         "entity": "light.dining_room_lamp",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "dining_room_main_lights",
+         "x": 433,
+         "y": 672,
+         "name": "Dining room main lights",
+         "entity": "light.dining_room_main_lights",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "dining_room_switch",
+         "x": 564,
+         "y": 807,
+         "name": "Dining room switch (4-button)",
+         "entity": "sensor.dining_room_switch_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        },
+        {
+         "id": "dining_room_wall_dimmers",
+         "x": 562,
+         "y": 777,
+         "name": "Dining room wall dimmers",
+         "icon": "mdi:light-switch",
+         "showState": false,
+         "size": 26
+        },
+        {
+         "id": "dining_room_wall_lights",
+         "x": 308,
+         "y": 669,
+         "name": "Dining room wall lights",
+         "entity": "light.dining_room_wall_lights",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "family_room_lamp",
+         "x": 1200,
+         "y": 416,
+         "name": "Family room lamp",
+         "entity": "light.family_room_lamp",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "family_room_main_1",
+         "x": 857,
+         "y": 647,
+         "name": "Family room main 1",
+         "entity": "light.family_room_main_1",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_main_2",
+         "x": 854,
+         "y": 572,
+         "name": "Family room main 2",
+         "entity": "light.family_room_main_2",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_main_3",
+         "x": 908,
+         "y": 532,
+         "name": "Family room main 3",
+         "entity": "light.family_room_main_3",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_main_4",
+         "x": 1010,
+         "y": 532,
+         "name": "Family room main 4",
+         "entity": "light.family_room_main_4",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_main_5",
+         "x": 1119,
+         "y": 530,
+         "name": "Family room main 5",
+         "entity": "light.family_room_main_5",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_main_6",
+         "x": 1134,
+         "y": 604,
+         "name": "Family room main 6",
+         "entity": "light.family_room_main_6",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "family_room_switch_1",
+         "x": 1210,
+         "y": 464,
+         "name": "Family room switch 1 (Hue dimmer)",
+         "entity": "sensor.family_room_switch_1_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        },
+        {
+         "id": "study_hallway_tap_dial",
+         "x": 769,
+         "y": 527,
+         "name": "Tap dial (family room spots)",
+         "entity": "sensor.study_hallway_tap_dial_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        },
+        {
+         "id": "study_hallway_wall_light_1",
+         "x": 884,
+         "y": 822,
+         "name": "Study hallway wall light 1",
+         "entity": "light.study_hallway_wall_light_1",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "study_hallway_wall_light_2",
+         "x": 882,
+         "y": 853,
+         "name": "Study hallway wall light 2",
+         "entity": "light.study_hallway_wall_light_2",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "study_lamp",
+         "x": 885,
+         "y": 1061,
+         "name": "Study lamp",
+         "entity": "light.study_lamp",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "study_lamp_switch",
+         "x": 901,
+         "y": 938,
+         "name": "Study lamp switch (Hue dimmer)",
+         "entity": "sensor.study_lamp_switch_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        }
+       ],
+       "texts": [],
+       "furniture": [],
+       "trackers": [],
+       "areas": [
+        {
+         "id": "workshop",
+         "name": "Workshop",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 133,
+           "y": 681
+          },
+          {
+           "x": 296,
+           "y": 681
+          },
+          {
+           "x": 296,
+           "y": 1062
+          },
+          {
+           "x": 133,
+           "y": 1062
+          }
+         ]
+        },
+        {
+         "id": "dining_room",
+         "name": "Dining room",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 296,
+           "y": 532
+          },
+          {
+           "x": 578,
+           "y": 532
+          },
+          {
+           "x": 578,
+           "y": 822
+          },
+          {
+           "x": 296,
+           "y": 822
+          }
+         ],
+         "haArea": "dining_room"
+        },
+        {
+         "id": "living_room",
+         "name": "Living room",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 296,
+           "y": 822
+          },
+          {
+           "x": 596,
+           "y": 822
+          },
+          {
+           "x": 596,
+           "y": 1163
+          },
+          {
+           "x": 296,
+           "y": 1163
+          }
+         ],
+         "haArea": "living_room"
+        },
+        {
+         "id": "hallway",
+         "name": "Hallway",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 584,
+           "y": 502
+          },
+          {
+           "x": 776,
+           "y": 502
+          },
+          {
+           "x": 776,
+           "y": 1095
+          },
+          {
+           "x": 584,
+           "y": 1095
+          }
+         ],
+         "haArea": "hallway"
+        },
+        {
+         "id": "porch",
+         "name": "Porch",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 596,
+           "y": 1095
+          },
+          {
+           "x": 776,
+           "y": 1095
+          },
+          {
+           "x": 776,
+           "y": 1163
+          },
+          {
+           "x": 596,
+           "y": 1163
+          }
+         ]
+        },
+        {
+         "id": "family_room",
+         "name": "Family room",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 776,
+           "y": 148
+          },
+          {
+           "x": 1232,
+           "y": 148
+          },
+          {
+           "x": 1232,
+           "y": 770
+          },
+          {
+           "x": 776,
+           "y": 770
+          }
+         ],
+         "haArea": "family_room"
+        },
+        {
+         "id": "study_hallway",
+         "name": "Study hallway",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 776,
+           "y": 770
+          },
+          {
+           "x": 896,
+           "y": 770
+          },
+          {
+           "x": 896,
+           "y": 932
+          },
+          {
+           "x": 776,
+           "y": 932
+          }
+         ],
+         "haArea": "study_hallway"
+        },
+        {
+         "id": "wc",
+         "name": "WC",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 896,
+           "y": 770
+          },
+          {
+           "x": 976,
+           "y": 770
+          },
+          {
+           "x": 976,
+           "y": 932
+          },
+          {
+           "x": 896,
+           "y": 932
+          }
+         ]
+        },
+        {
+         "id": "utility",
+         "name": "Utility",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 976,
+           "y": 770
+          },
+          {
+           "x": 1232,
+           "y": 770
+          },
+          {
+           "x": 1232,
+           "y": 932
+          },
+          {
+           "x": 976,
+           "y": 932
+          }
+         ],
+         "haArea": "utility"
+        },
+        {
+         "id": "study",
+         "name": "Study",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 782,
+           "y": 932
+          },
+          {
+           "x": 1083,
+           "y": 932
+          },
+          {
+           "x": 1083,
+           "y": 1090
+          },
+          {
+           "x": 782,
+           "y": 1090
+          }
+         ],
+         "haArea": "study"
+        },
+        {
+         "id": "under_the_stairs",
+         "name": "Under the stairs",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 706,
+           "y": 772
+          },
+          {
+           "x": 770,
+           "y": 772
+          },
+          {
+           "x": 770,
+           "y": 854
+          },
+          {
+           "x": 706,
+           "y": 854
+          }
+         ],
+         "haArea": "under_the_stairs"
+        }
+       ]
+      },
+      {
+       "id": "first",
+       "name": "Upstairs",
+       "short": "1F",
+       "haFloor": "upstairs",
+       "image": "/local/house/first_pad.jpg",
+       "walls": [
+        {
+         "id": "fw1",
+         "x1": 298,
+         "y1": 532,
+         "x2": 390,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw2",
+         "x1": 513,
+         "y1": 532,
+         "x2": 625,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw3",
+         "x1": 768,
+         "y1": 532,
+         "x2": 808,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw4",
+         "x1": 895,
+         "y1": 532,
+         "x2": 1086,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw5",
+         "x1": 717,
+         "y1": 668,
+         "x2": 779,
+         "y2": 668,
+         "thickness": 6
+        },
+        {
+         "id": "fw6",
+         "x1": 298,
+         "y1": 680,
+         "x2": 411,
+         "y2": 680,
+         "thickness": 6
+        },
+        {
+         "id": "fw7",
+         "x1": 493,
+         "y1": 682,
+         "x2": 598,
+         "y2": 682,
+         "thickness": 6
+        },
+        {
+         "id": "fw8",
+         "x1": 664,
+         "y1": 730,
+         "x2": 818,
+         "y2": 730,
+         "thickness": 6
+        },
+        {
+         "id": "fw9",
+         "x1": 672,
+         "y1": 820,
+         "x2": 703,
+         "y2": 820,
+         "thickness": 6
+        },
+        {
+         "id": "fw10",
+         "x1": 298,
+         "y1": 822,
+         "x2": 378,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw11",
+         "x1": 525,
+         "y1": 822,
+         "x2": 598,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw12",
+         "x1": 784,
+         "y1": 822,
+         "x2": 818,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw13",
+         "x1": 872,
+         "y1": 822,
+         "x2": 1086,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw14",
+         "x1": 669,
+         "y1": 932,
+         "x2": 784,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "fw15",
+         "x1": 784,
+         "y1": 1094,
+         "x2": 813,
+         "y2": 1094,
+         "thickness": 10
+        },
+        {
+         "id": "fw16",
+         "x1": 873,
+         "y1": 1094,
+         "x2": 923,
+         "y2": 1094,
+         "thickness": 10
+        },
+        {
+         "id": "fw17",
+         "x1": 1046,
+         "y1": 1095,
+         "x2": 1086,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "fw18",
+         "x1": 526,
+         "y1": 1163,
+         "x2": 653,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "fw19",
+         "x1": 298,
+         "y1": 1162,
+         "x2": 376,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw20",
+         "x1": 724,
+         "y1": 1162,
+         "x2": 784,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw21",
+         "x1": 298,
+         "y1": 532,
+         "x2": 298,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw22",
+         "x1": 354,
+         "y1": 680,
+         "x2": 354,
+         "y2": 711,
+         "thickness": 6
+        },
+        {
+         "id": "fw23",
+         "x1": 356,
+         "y1": 794,
+         "x2": 356,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw24",
+         "x1": 369,
+         "y1": 532,
+         "x2": 369,
+         "y2": 611,
+         "thickness": 6
+        },
+        {
+         "id": "fw25",
+         "x1": 550,
+         "y1": 682,
+         "x2": 550,
+         "y2": 707,
+         "thickness": 6
+        },
+        {
+         "id": "fw26",
+         "x1": 550,
+         "y1": 797,
+         "x2": 550,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw27",
+         "x1": 598,
+         "y1": 532,
+         "x2": 598,
+         "y2": 834,
+         "thickness": 6
+        },
+        {
+         "id": "fw28",
+         "x1": 598,
+         "y1": 888,
+         "x2": 598,
+         "y2": 1163,
+         "thickness": 6
+        },
+        {
+         "id": "fw29",
+         "x1": 703,
+         "y1": 820,
+         "x2": 703,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "fw30",
+         "x1": 779,
+         "y1": 532,
+         "x2": 779,
+         "y2": 730,
+         "thickness": 6
+        },
+        {
+         "id": "fw31",
+         "x1": 784,
+         "y1": 822,
+         "x2": 784,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw32",
+         "x1": 888,
+         "y1": 725,
+         "x2": 888,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw33",
+         "x1": 1086,
+         "y1": 532,
+         "x2": 1086,
+         "y2": 616,
+         "thickness": 10
+        },
+        {
+         "id": "fw34",
+         "x1": 1086,
+         "y1": 694,
+         "x2": 1086,
+         "y2": 867,
+         "thickness": 10
+        },
+        {
+         "id": "fw35",
+         "x1": 1086,
+         "y1": 934,
+         "x2": 1086,
+         "y2": 1095,
+         "thickness": 10
+        }
+       ],
+       "openings": [
+        {
+         "id": "fwin1",
+         "type": "window",
+         "x": 452,
+         "y": 532,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "fwin2",
+         "type": "window",
+         "x": 852,
+         "y": 532,
+         "length": 87,
+         "angle": 0
+        },
+        {
+         "id": "fwin3",
+         "type": "window",
+         "x": 843,
+         "y": 1094,
+         "length": 60,
+         "angle": 0
+        },
+        {
+         "id": "fwin4",
+         "type": "window",
+         "x": 984,
+         "y": 1094,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "fwin5",
+         "type": "window",
+         "x": 688,
+         "y": 1162,
+         "length": 71,
+         "angle": 0
+        },
+        {
+         "id": "fwin6",
+         "type": "window",
+         "x": 1086,
+         "y": 655,
+         "length": 78,
+         "angle": 90
+        },
+        {
+         "id": "fwin7",
+         "type": "window",
+         "x": 1086,
+         "y": 900,
+         "length": 67,
+         "angle": 90
+        },
+        {
+         "id": "fwin_bath1",
+         "type": "window",
+         "x": 648,
+         "y": 532,
+         "length": 45,
+         "angle": 0
+        },
+        {
+         "id": "fwin_bath2",
+         "type": "window",
+         "x": 734,
+         "y": 532,
+         "length": 68,
+         "angle": 0
+        },
+        {
+         "id": "fwin_bed_bay",
+         "type": "window",
+         "x": 450,
+         "y": 1163,
+         "length": 160,
+         "angle": 0
+        },
+        {
+         "id": "fsky_landing",
+         "type": "skylight",
+         "x": 708,
+         "y": 766,
+         "length": 120,
+         "width": 30,
+         "angle": 0
+        }
+       ],
+       "items": [
+        {
+         "id": "bedroom_lamp",
+         "x": 579,
+         "y": 1086,
+         "name": "Bedroom lamp",
+         "entity": "light.bedroom_lamp",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "bedroom_switch",
+         "x": 324,
+         "y": 1106,
+         "name": "Bedroom switch (Hue dimmer)",
+         "entity": "sensor.bedroom_switch_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        },
+        {
+         "id": "bedroom_switch_2",
+         "x": 321,
+         "y": 897,
+         "name": "Bedroom switch 2 (Hue dimmer)",
+         "entity": "sensor.bedroom_switch_2_battery",
+         "icon": "mdi:remote",
+         "showState": false,
+         "size": 26
+        }
+       ],
+       "texts": [],
+       "furniture": [],
+       "trackers": [],
+       "areas": [
+        {
+         "id": "bedroom",
+         "name": "Bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 298,
+           "y": 822
+          },
+          {
+           "x": 598,
+           "y": 822
+          },
+          {
+           "x": 598,
+           "y": 1163
+          },
+          {
+           "x": 298,
+           "y": 1163
+          }
+         ],
+         "haArea": "bedroom"
+        },
+        {
+         "id": "ensuite",
+         "name": "En-suite",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 298,
+           "y": 532
+          },
+          {
+           "x": 598,
+           "y": 532
+          },
+          {
+           "x": 598,
+           "y": 680
+          },
+          {
+           "x": 298,
+           "y": 680
+          }
+         ]
+        },
+        {
+         "id": "wardrobe",
+         "name": "Walk-in wardrobe",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 298,
+           "y": 680
+          },
+          {
+           "x": 598,
+           "y": 680
+          },
+          {
+           "x": 598,
+           "y": 822
+          },
+          {
+           "x": 298,
+           "y": 822
+          }
+         ]
+        },
+        {
+         "id": "bathroom",
+         "name": "Bathroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 532
+          },
+          {
+           "x": 779,
+           "y": 532
+          },
+          {
+           "x": 779,
+           "y": 730
+          },
+          {
+           "x": 598,
+           "y": 730
+          }
+         ]
+        },
+        {
+         "id": "landing",
+         "name": "Landing",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 730
+          },
+          {
+           "x": 888,
+           "y": 730
+          },
+          {
+           "x": 888,
+           "y": 820
+          },
+          {
+           "x": 779,
+           "y": 820
+          },
+          {
+           "x": 779,
+           "y": 932
+          },
+          {
+           "x": 598,
+           "y": 932
+          }
+         ]
+        },
+        {
+         "id": "bedroom_back",
+         "name": "Back bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 784,
+           "y": 532
+          },
+          {
+           "x": 1086,
+           "y": 532
+          },
+          {
+           "x": 1086,
+           "y": 822
+          },
+          {
+           "x": 784,
+           "y": 822
+          }
+         ]
+        },
+        {
+         "id": "bedroom_front",
+         "name": "Front bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 784,
+           "y": 822
+          },
+          {
+           "x": 1086,
+           "y": 822
+          },
+          {
+           "x": 1086,
+           "y": 1095
+          },
+          {
+           "x": 784,
+           "y": 1095
+          }
+         ]
+        },
+        {
+         "id": "bedroom_small",
+         "name": "Small bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 932
+          },
+          {
+           "x": 784,
+           "y": 932
+          },
+          {
+           "x": 784,
+           "y": 1163
+          },
+          {
+           "x": 598,
+           "y": 1163
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "sunlight": true,
+     "showViewControls": true,
+     "sunDimming": true,
+     "sunBrightnessMin": 0.3,
+     "ambientDaylight": true,
+     "cloudCoverEntity": "weather.forecast_home"
+    }
+   ]
+  },
+  {
+   "title": "Sensors",
+   "path": "sensors",
+   "icon": "mdi:thermometer",
+   "type": "panel",
+   "cards": [
+    {
+     "type": "custom:easy-floorplan-card",
+     "width": 1430,
+     "height": 1330,
+     "overlayScale": "plan",
+     "north": 30,
+     "defaultFloor": "ground",
+     "floors": [
+      {
+       "id": "ground",
+       "name": "Downstairs",
+       "short": "GF",
+       "haFloor": "ground_floor",
+       "image": "/local/house/ground_pad.jpg",
+       "walls": [
+        {
+         "id": "gw1",
+         "x1": 770,
+         "y1": 148,
+         "x2": 1232,
+         "y2": 148,
+         "thickness": 10
+        },
+        {
+         "id": "gw2",
+         "x1": 584,
+         "y1": 502,
+         "x2": 617,
+         "y2": 502,
+         "thickness": 10
+        },
+        {
+         "id": "gw3",
+         "x1": 747,
+         "y1": 502,
+         "x2": 770,
+         "y2": 502,
+         "thickness": 10
+        },
+        {
+         "id": "gw4",
+         "x1": 296,
+         "y1": 532,
+         "x2": 394,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "gw5",
+         "x1": 480,
+         "y1": 532,
+         "x2": 584,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "gw6",
+         "x1": 133,
+         "y1": 681,
+         "x2": 159,
+         "y2": 681,
+         "thickness": 10
+        },
+        {
+         "id": "gw7",
+         "x1": 212,
+         "y1": 681,
+         "x2": 296,
+         "y2": 681,
+         "thickness": 10
+        },
+        {
+         "id": "gw8",
+         "x1": 896,
+         "y1": 769,
+         "x2": 1160,
+         "y2": 769,
+         "thickness": 6
+        },
+        {
+         "id": "gw9",
+         "x1": 697,
+         "y1": 772,
+         "x2": 782,
+         "y2": 772,
+         "thickness": 6
+        },
+        {
+         "id": "gw10",
+         "x1": 1212,
+         "y1": 771,
+         "x2": 1232,
+         "y2": 771,
+         "thickness": 6
+        },
+        {
+         "id": "gw11",
+         "x1": 296,
+         "y1": 822,
+         "x2": 596,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "gw12",
+         "x1": 700,
+         "y1": 854,
+         "x2": 782,
+         "y2": 854,
+         "thickness": 6
+        },
+        {
+         "id": "gw13",
+         "x1": 896,
+         "y1": 932,
+         "x2": 1118,
+         "y2": 932,
+         "thickness": 10
+        },
+        {
+         "id": "gw14",
+         "x1": 1203,
+         "y1": 932,
+         "x2": 1232,
+         "y2": 932,
+         "thickness": 10
+        },
+        {
+         "id": "gw15",
+         "x1": 133,
+         "y1": 1062,
+         "x2": 157,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw16",
+         "x1": 210,
+         "y1": 1062,
+         "x2": 296,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw17",
+         "x1": 596,
+         "y1": 1090,
+         "x2": 666,
+         "y2": 1090,
+         "thickness": 6
+        },
+        {
+         "id": "gw18",
+         "x1": 721,
+         "y1": 1095,
+         "x2": 811,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw19",
+         "x1": 870,
+         "y1": 1095,
+         "x2": 920,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw20",
+         "x1": 1043,
+         "y1": 1095,
+         "x2": 1083,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw21",
+         "x1": 526,
+         "y1": 1163,
+         "x2": 649,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw22",
+         "x1": 296,
+         "y1": 1163,
+         "x2": 371,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw23",
+         "x1": 723,
+         "y1": 1163,
+         "x2": 782,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw24",
+         "x1": 133,
+         "y1": 681,
+         "x2": 133,
+         "y2": 1062,
+         "thickness": 10
+        },
+        {
+         "id": "gw25",
+         "x1": 296,
+         "y1": 532,
+         "x2": 296,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw26",
+         "x1": 584,
+         "y1": 502,
+         "x2": 584,
+         "y2": 604,
+         "thickness": 10
+        },
+        {
+         "id": "gw27",
+         "x1": 573,
+         "y1": 756,
+         "x2": 573,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "gw28",
+         "x1": 596,
+         "y1": 822,
+         "x2": 596,
+         "y2": 881,
+         "thickness": 6
+        },
+        {
+         "id": "gw29",
+         "x1": 596,
+         "y1": 1053,
+         "x2": 596,
+         "y2": 1163,
+         "thickness": 6
+        },
+        {
+         "id": "gw30",
+         "x1": 700,
+         "y1": 834,
+         "x2": 700,
+         "y2": 1019,
+         "thickness": 6
+        },
+        {
+         "id": "gw31",
+         "x1": 706,
+         "y1": 710,
+         "x2": 706,
+         "y2": 789,
+         "thickness": 6
+        },
+        {
+         "id": "gw32",
+         "x1": 770,
+         "y1": 413,
+         "x2": 770,
+         "y2": 524,
+         "thickness": 10
+        },
+        {
+         "id": "gw33",
+         "x1": 770,
+         "y1": 148,
+         "x2": 770,
+         "y2": 233,
+         "thickness": 10
+        },
+        {
+         "id": "gw34",
+         "x1": 782,
+         "y1": 697,
+         "x2": 782,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "gw35",
+         "x1": 896,
+         "y1": 769,
+         "x2": 896,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "gw36",
+         "x1": 976,
+         "y1": 836,
+         "x2": 976,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "gw37",
+         "x1": 1083,
+         "y1": 932,
+         "x2": 1083,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "gw38",
+         "x1": 1130,
+         "y1": 148,
+         "x2": 1130,
+         "y2": 205,
+         "thickness": 6
+        },
+        {
+         "id": "gw39",
+         "x1": 1232,
+         "y1": 148,
+         "x2": 1232,
+         "y2": 224,
+         "thickness": 10
+        },
+        {
+         "id": "gw40",
+         "x1": 1232,
+         "y1": 362,
+         "x2": 1232,
+         "y2": 538,
+         "thickness": 10
+        },
+        {
+         "id": "gw41",
+         "x1": 1232,
+         "y1": 647,
+         "x2": 1232,
+         "y2": 785,
+         "thickness": 10
+        },
+        {
+         "id": "gw42",
+         "x1": 1232,
+         "y1": 839,
+         "x2": 1232,
+         "y2": 932,
+         "thickness": 10
+        }
+       ],
+       "openings": [
+        {
+         "id": "gwin1",
+         "type": "window",
+         "x": 682,
+         "y": 502,
+         "length": 130,
+         "angle": 0
+        },
+        {
+         "id": "gwin2",
+         "type": "window",
+         "x": 1160,
+         "y": 932,
+         "length": 85,
+         "angle": 0
+        },
+        {
+         "id": "gwin3",
+         "type": "window",
+         "x": 840,
+         "y": 1095,
+         "length": 59,
+         "angle": 0
+        },
+        {
+         "id": "gwin4",
+         "type": "window",
+         "x": 982,
+         "y": 1095,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "gwin5",
+         "type": "window",
+         "x": 1232,
+         "y": 293,
+         "length": 138,
+         "angle": 90
+        },
+        {
+         "id": "gd_dining",
+         "type": "door",
+         "x": 436,
+         "y": 532,
+         "length": 88,
+         "angle": 0,
+         "sash": "double",
+         "glazed": true,
+         "sill": 0
+        },
+        {
+         "id": "gd_kitchen_w",
+         "type": "door",
+         "x": 770,
+         "y": 323,
+         "length": 100,
+         "angle": 90,
+         "sash": "double",
+         "glazed": true
+        },
+        {
+         "id": "gwin_kitchen_w1",
+         "type": "window",
+         "x": 770,
+         "y": 250,
+         "length": 24,
+         "angle": 90
+        },
+        {
+         "id": "gwin_kitchen_w2",
+         "type": "window",
+         "x": 770,
+         "y": 396,
+         "length": 24,
+         "angle": 90
+        },
+        {
+         "id": "gd_kitchen_e",
+         "type": "door",
+         "x": 1232,
+         "y": 592,
+         "length": 110,
+         "angle": 90,
+         "sash": "double",
+         "glazed": true
+        },
+        {
+         "id": "gd_utility",
+         "type": "door",
+         "x": 1232,
+         "y": 806,
+         "length": 60,
+         "angle": 90
+        },
+        {
+         "id": "gd_front",
+         "type": "door",
+         "x": 685,
+         "y": 1163,
+         "length": 70,
+         "angle": 0
+        },
+        {
+         "id": "gwin_living_bay",
+         "type": "window",
+         "x": 449,
+         "y": 1163,
+         "length": 160,
+         "angle": 0
+        },
+        {
+         "id": "gd_workshop_n",
+         "type": "door",
+         "x": 186,
+         "y": 681,
+         "length": 57,
+         "angle": 0
+        },
+        {
+         "id": "gd_workshop_s",
+         "type": "door",
+         "x": 185,
+         "y": 1062,
+         "length": 55,
+         "angle": 0
+        },
+        {
+         "id": "gsky1",
+         "type": "skylight",
+         "x": 1138,
+         "y": 300,
+         "length": 80,
+         "width": 70,
+         "angle": 0
+        },
+        {
+         "id": "gsky2",
+         "type": "skylight",
+         "x": 1146,
+         "y": 458,
+         "length": 80,
+         "width": 66,
+         "angle": 0
+        },
+        {
+         "id": "gsky3",
+         "type": "skylight",
+         "x": 1146,
+         "y": 590,
+         "length": 80,
+         "width": 66,
+         "angle": 0
+        },
+        {
+         "id": "gsky4",
+         "type": "skylight",
+         "x": 1108,
+         "y": 355,
+         "length": 60,
+         "width": 44,
+         "angle": 0
+        }
+       ],
+       "items": [
+        {
+         "id": "hallway_hue_motion",
+         "x": 697,
+         "y": 747,
+         "name": "Hallway motion (lux)",
+         "entity": "binary_sensor.hallway_hue_motion_occupancy",
+         "readings": [
+          {
+           "entity": "sensor.hallway_hue_motion_illuminance"
+          }
+         ],
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "display": "iconRipple"
+        },
+        {
+         "id": "hallway_hue_motion_2",
+         "x": 761,
+         "y": 703,
+         "name": "Hallway motion 2 (lux)",
+         "entity": "binary_sensor.hallway_hue_motion_2_occupancy",
+         "readings": [
+          {
+           "entity": "sensor.hallway_hue_motion_2_illuminance"
+          }
+         ],
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "display": "iconRipple"
+        },
+        {
+         "id": "kitchen_multi_sensor",
+         "x": 911,
+         "y": 209,
+         "name": "Kitchen multi-sensor",
+         "entity": "sensor.kitchen_multi_sensor_temperature",
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "badgeContent": "value",
+         "readings": [
+          {
+           "entity": "sensor.kitchen_multi_sensor_humidity"
+          }
+         ]
+        },
+        {
+         "id": "living_room_multi_sensor",
+         "x": 313,
+         "y": 1043,
+         "name": "Living room multi-sensor",
+         "entity": "sensor.living_room_multi_sensor_temperature",
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "badgeContent": "value",
+         "readings": [
+          {
+           "entity": "sensor.living_room_multi_sensor_humidity"
+          }
+         ]
+        },
+        {
+         "id": "under_stairs_multi_sensor",
+         "x": 758,
+         "y": 789,
+         "name": "Under stairs multi-sensor",
+         "entity": "sensor.under_stairs_cupboard_multi_sensor_temperature",
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "badgeContent": "value",
+         "readings": [
+          {
+           "entity": "sensor.under_stairs_cupboard_multi_sensor_humidity"
+          }
+         ]
+        },
+        {
+         "id": "utility_room_multi_sensor",
+         "x": 987,
+         "y": 870,
+         "name": "Utility room multi-sensor",
+         "entity": "sensor.utility_room_multi_sensor_temperature",
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "badgeContent": "value",
+         "readings": [
+          {
+           "entity": "sensor.utility_room_multi_sensor_humidity"
+          }
+         ]
+        }
+       ],
+       "texts": [],
+       "furniture": [],
+       "trackers": [],
+       "areas": [
+        {
+         "id": "workshop",
+         "name": "Workshop",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 133,
+           "y": 681
+          },
+          {
+           "x": 296,
+           "y": 681
+          },
+          {
+           "x": 296,
+           "y": 1062
+          },
+          {
+           "x": 133,
+           "y": 1062
+          }
+         ]
+        },
+        {
+         "id": "dining_room",
+         "name": "Dining room",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 296,
+           "y": 532
+          },
+          {
+           "x": 578,
+           "y": 532
+          },
+          {
+           "x": 578,
+           "y": 822
+          },
+          {
+           "x": 296,
+           "y": 822
+          }
+         ],
+         "haArea": "dining_room"
+        },
+        {
+         "id": "living_room",
+         "name": "Living room",
+         "showName": false,
+         "opacity": 0.3,
+         "points": [
+          {
+           "x": 296,
+           "y": 822
+          },
+          {
+           "x": 596,
+           "y": 822
+          },
+          {
+           "x": 596,
+           "y": 1163
+          },
+          {
+           "x": 296,
+           "y": 1163
+          }
+         ],
+         "haArea": "living_room",
+         "entity": "sensor.living_room_multi_sensor_temperature",
+         "stateColor": [
+          {
+           "color": "#4f8fe6"
+          },
+          {
+           "above": 16,
+           "color": "#62c0e8"
+          },
+          {
+           "above": 18,
+           "color": "#55b955"
+          },
+          {
+           "above": 22,
+           "color": "#f0a032"
+          },
+          {
+           "above": 25,
+           "color": "#e0533a"
+          }
+         ]
+        },
+        {
+         "id": "hallway",
+         "name": "Hallway",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 584,
+           "y": 502
+          },
+          {
+           "x": 776,
+           "y": 502
+          },
+          {
+           "x": 776,
+           "y": 1095
+          },
+          {
+           "x": 584,
+           "y": 1095
+          }
+         ],
+         "haArea": "hallway",
+         "entity": "binary_sensor.hallway_hue_motion_occupancy",
+         "activeColor": "#55b955",
+         "activeOpacity": 0.35
+        },
+        {
+         "id": "porch",
+         "name": "Porch",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 596,
+           "y": 1095
+          },
+          {
+           "x": 776,
+           "y": 1095
+          },
+          {
+           "x": 776,
+           "y": 1163
+          },
+          {
+           "x": 596,
+           "y": 1163
+          }
+         ]
+        },
+        {
+         "id": "family_room",
+         "name": "Family room",
+         "showName": false,
+         "opacity": 0.3,
+         "points": [
+          {
+           "x": 776,
+           "y": 148
+          },
+          {
+           "x": 1232,
+           "y": 148
+          },
+          {
+           "x": 1232,
+           "y": 770
+          },
+          {
+           "x": 776,
+           "y": 770
+          }
+         ],
+         "haArea": "family_room",
+         "entity": "sensor.family_room_multi_sensor_temperature",
+         "stateColor": [
+          {
+           "color": "#4f8fe6"
+          },
+          {
+           "above": 16,
+           "color": "#62c0e8"
+          },
+          {
+           "above": 18,
+           "color": "#55b955"
+          },
+          {
+           "above": 22,
+           "color": "#f0a032"
+          },
+          {
+           "above": 25,
+           "color": "#e0533a"
+          }
+         ]
+        },
+        {
+         "id": "study_hallway",
+         "name": "Study hallway",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 776,
+           "y": 770
+          },
+          {
+           "x": 896,
+           "y": 770
+          },
+          {
+           "x": 896,
+           "y": 932
+          },
+          {
+           "x": 776,
+           "y": 932
+          }
+         ],
+         "haArea": "study_hallway"
+        },
+        {
+         "id": "wc",
+         "name": "WC",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 896,
+           "y": 770
+          },
+          {
+           "x": 976,
+           "y": 770
+          },
+          {
+           "x": 976,
+           "y": 932
+          },
+          {
+           "x": 896,
+           "y": 932
+          }
+         ]
+        },
+        {
+         "id": "utility",
+         "name": "Utility",
+         "showName": false,
+         "opacity": 0.3,
+         "points": [
+          {
+           "x": 976,
+           "y": 770
+          },
+          {
+           "x": 1232,
+           "y": 770
+          },
+          {
+           "x": 1232,
+           "y": 932
+          },
+          {
+           "x": 976,
+           "y": 932
+          }
+         ],
+         "haArea": "utility",
+         "entity": "sensor.utility_room_multi_sensor_temperature",
+         "stateColor": [
+          {
+           "color": "#4f8fe6"
+          },
+          {
+           "above": 16,
+           "color": "#62c0e8"
+          },
+          {
+           "above": 18,
+           "color": "#55b955"
+          },
+          {
+           "above": 22,
+           "color": "#f0a032"
+          },
+          {
+           "above": 25,
+           "color": "#e0533a"
+          }
+         ]
+        },
+        {
+         "id": "study",
+         "name": "Study",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 782,
+           "y": 932
+          },
+          {
+           "x": 1083,
+           "y": 932
+          },
+          {
+           "x": 1083,
+           "y": 1090
+          },
+          {
+           "x": 782,
+           "y": 1090
+          }
+         ],
+         "haArea": "study"
+        },
+        {
+         "id": "under_the_stairs",
+         "name": "Under the stairs",
+         "showName": false,
+         "opacity": 0.3,
+         "points": [
+          {
+           "x": 706,
+           "y": 772
+          },
+          {
+           "x": 770,
+           "y": 772
+          },
+          {
+           "x": 770,
+           "y": 854
+          },
+          {
+           "x": 706,
+           "y": 854
+          }
+         ],
+         "haArea": "under_the_stairs",
+         "entity": "sensor.under_stairs_cupboard_multi_sensor_temperature",
+         "stateColor": [
+          {
+           "color": "#4f8fe6"
+          },
+          {
+           "above": 16,
+           "color": "#62c0e8"
+          },
+          {
+           "above": 18,
+           "color": "#55b955"
+          },
+          {
+           "above": 22,
+           "color": "#f0a032"
+          },
+          {
+           "above": 25,
+           "color": "#e0533a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "first",
+       "name": "Upstairs",
+       "short": "1F",
+       "haFloor": "upstairs",
+       "image": "/local/house/first_pad.jpg",
+       "walls": [
+        {
+         "id": "fw1",
+         "x1": 298,
+         "y1": 532,
+         "x2": 390,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw2",
+         "x1": 513,
+         "y1": 532,
+         "x2": 625,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw3",
+         "x1": 768,
+         "y1": 532,
+         "x2": 808,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw4",
+         "x1": 895,
+         "y1": 532,
+         "x2": 1086,
+         "y2": 532,
+         "thickness": 10
+        },
+        {
+         "id": "fw5",
+         "x1": 717,
+         "y1": 668,
+         "x2": 779,
+         "y2": 668,
+         "thickness": 6
+        },
+        {
+         "id": "fw6",
+         "x1": 298,
+         "y1": 680,
+         "x2": 411,
+         "y2": 680,
+         "thickness": 6
+        },
+        {
+         "id": "fw7",
+         "x1": 493,
+         "y1": 682,
+         "x2": 598,
+         "y2": 682,
+         "thickness": 6
+        },
+        {
+         "id": "fw8",
+         "x1": 664,
+         "y1": 730,
+         "x2": 818,
+         "y2": 730,
+         "thickness": 6
+        },
+        {
+         "id": "fw9",
+         "x1": 672,
+         "y1": 820,
+         "x2": 703,
+         "y2": 820,
+         "thickness": 6
+        },
+        {
+         "id": "fw10",
+         "x1": 298,
+         "y1": 822,
+         "x2": 378,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw11",
+         "x1": 525,
+         "y1": 822,
+         "x2": 598,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw12",
+         "x1": 784,
+         "y1": 822,
+         "x2": 818,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw13",
+         "x1": 872,
+         "y1": 822,
+         "x2": 1086,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw14",
+         "x1": 669,
+         "y1": 932,
+         "x2": 784,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "fw15",
+         "x1": 784,
+         "y1": 1094,
+         "x2": 813,
+         "y2": 1094,
+         "thickness": 10
+        },
+        {
+         "id": "fw16",
+         "x1": 873,
+         "y1": 1094,
+         "x2": 923,
+         "y2": 1094,
+         "thickness": 10
+        },
+        {
+         "id": "fw17",
+         "x1": 1046,
+         "y1": 1095,
+         "x2": 1086,
+         "y2": 1095,
+         "thickness": 10
+        },
+        {
+         "id": "fw18",
+         "x1": 526,
+         "y1": 1163,
+         "x2": 653,
+         "y2": 1163,
+         "thickness": 10
+        },
+        {
+         "id": "fw19",
+         "x1": 298,
+         "y1": 1162,
+         "x2": 376,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw20",
+         "x1": 724,
+         "y1": 1162,
+         "x2": 784,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw21",
+         "x1": 298,
+         "y1": 532,
+         "x2": 298,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw22",
+         "x1": 354,
+         "y1": 680,
+         "x2": 354,
+         "y2": 711,
+         "thickness": 6
+        },
+        {
+         "id": "fw23",
+         "x1": 356,
+         "y1": 794,
+         "x2": 356,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw24",
+         "x1": 369,
+         "y1": 532,
+         "x2": 369,
+         "y2": 611,
+         "thickness": 6
+        },
+        {
+         "id": "fw25",
+         "x1": 550,
+         "y1": 682,
+         "x2": 550,
+         "y2": 707,
+         "thickness": 6
+        },
+        {
+         "id": "fw26",
+         "x1": 550,
+         "y1": 797,
+         "x2": 550,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw27",
+         "x1": 598,
+         "y1": 532,
+         "x2": 598,
+         "y2": 834,
+         "thickness": 6
+        },
+        {
+         "id": "fw28",
+         "x1": 598,
+         "y1": 888,
+         "x2": 598,
+         "y2": 1163,
+         "thickness": 6
+        },
+        {
+         "id": "fw29",
+         "x1": 703,
+         "y1": 820,
+         "x2": 703,
+         "y2": 932,
+         "thickness": 6
+        },
+        {
+         "id": "fw30",
+         "x1": 779,
+         "y1": 532,
+         "x2": 779,
+         "y2": 730,
+         "thickness": 6
+        },
+        {
+         "id": "fw31",
+         "x1": 784,
+         "y1": 822,
+         "x2": 784,
+         "y2": 1162,
+         "thickness": 10
+        },
+        {
+         "id": "fw32",
+         "x1": 888,
+         "y1": 725,
+         "x2": 888,
+         "y2": 822,
+         "thickness": 6
+        },
+        {
+         "id": "fw33",
+         "x1": 1086,
+         "y1": 532,
+         "x2": 1086,
+         "y2": 616,
+         "thickness": 10
+        },
+        {
+         "id": "fw34",
+         "x1": 1086,
+         "y1": 694,
+         "x2": 1086,
+         "y2": 867,
+         "thickness": 10
+        },
+        {
+         "id": "fw35",
+         "x1": 1086,
+         "y1": 934,
+         "x2": 1086,
+         "y2": 1095,
+         "thickness": 10
+        }
+       ],
+       "openings": [
+        {
+         "id": "fwin1",
+         "type": "window",
+         "x": 452,
+         "y": 532,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "fwin2",
+         "type": "window",
+         "x": 852,
+         "y": 532,
+         "length": 87,
+         "angle": 0
+        },
+        {
+         "id": "fwin3",
+         "type": "window",
+         "x": 843,
+         "y": 1094,
+         "length": 60,
+         "angle": 0
+        },
+        {
+         "id": "fwin4",
+         "type": "window",
+         "x": 984,
+         "y": 1094,
+         "length": 123,
+         "angle": 0
+        },
+        {
+         "id": "fwin5",
+         "type": "window",
+         "x": 688,
+         "y": 1162,
+         "length": 71,
+         "angle": 0
+        },
+        {
+         "id": "fwin6",
+         "type": "window",
+         "x": 1086,
+         "y": 655,
+         "length": 78,
+         "angle": 90
+        },
+        {
+         "id": "fwin7",
+         "type": "window",
+         "x": 1086,
+         "y": 900,
+         "length": 67,
+         "angle": 90
+        },
+        {
+         "id": "fwin_bath1",
+         "type": "window",
+         "x": 648,
+         "y": 532,
+         "length": 45,
+         "angle": 0
+        },
+        {
+         "id": "fwin_bath2",
+         "type": "window",
+         "x": 734,
+         "y": 532,
+         "length": 68,
+         "angle": 0
+        },
+        {
+         "id": "fwin_bed_bay",
+         "type": "window",
+         "x": 450,
+         "y": 1163,
+         "length": 160,
+         "angle": 0
+        },
+        {
+         "id": "fsky_landing",
+         "type": "skylight",
+         "x": 708,
+         "y": 766,
+         "length": 120,
+         "width": 30,
+         "angle": 0
+        }
+       ],
+       "items": [
+        {
+         "id": "bedroom_multi_sensor",
+         "x": 314,
+         "y": 1048,
+         "name": "Bedroom multi-sensor",
+         "entity": "sensor.bedroom_multi_sensor_temperature",
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "badgeContent": "value",
+         "readings": [
+          {
+           "entity": "sensor.bedroom_multi_sensor_humidity"
+          }
+         ]
+        }
+       ],
+       "texts": [],
+       "furniture": [],
+       "trackers": [],
+       "areas": [
+        {
+         "id": "bedroom",
+         "name": "Bedroom",
+         "showName": false,
+         "opacity": 0.3,
+         "points": [
+          {
+           "x": 298,
+           "y": 822
+          },
+          {
+           "x": 598,
+           "y": 822
+          },
+          {
+           "x": 598,
+           "y": 1163
+          },
+          {
+           "x": 298,
+           "y": 1163
+          }
+         ],
+         "haArea": "bedroom",
+         "entity": "sensor.bedroom_multi_sensor_temperature",
+         "stateColor": [
+          {
+           "color": "#4f8fe6"
+          },
+          {
+           "above": 16,
+           "color": "#62c0e8"
+          },
+          {
+           "above": 18,
+           "color": "#55b955"
+          },
+          {
+           "above": 22,
+           "color": "#f0a032"
+          },
+          {
+           "above": 25,
+           "color": "#e0533a"
+          }
+         ]
+        },
+        {
+         "id": "ensuite",
+         "name": "En-suite",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 298,
+           "y": 532
+          },
+          {
+           "x": 598,
+           "y": 532
+          },
+          {
+           "x": 598,
+           "y": 680
+          },
+          {
+           "x": 298,
+           "y": 680
+          }
+         ]
+        },
+        {
+         "id": "wardrobe",
+         "name": "Walk-in wardrobe",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 298,
+           "y": 680
+          },
+          {
+           "x": 598,
+           "y": 680
+          },
+          {
+           "x": 598,
+           "y": 822
+          },
+          {
+           "x": 298,
+           "y": 822
+          }
+         ]
+        },
+        {
+         "id": "bathroom",
+         "name": "Bathroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 532
+          },
+          {
+           "x": 779,
+           "y": 532
+          },
+          {
+           "x": 779,
+           "y": 730
+          },
+          {
+           "x": 598,
+           "y": 730
+          }
+         ]
+        },
+        {
+         "id": "landing",
+         "name": "Landing",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 730
+          },
+          {
+           "x": 888,
+           "y": 730
+          },
+          {
+           "x": 888,
+           "y": 820
+          },
+          {
+           "x": 779,
+           "y": 820
+          },
+          {
+           "x": 779,
+           "y": 932
+          },
+          {
+           "x": 598,
+           "y": 932
+          }
+         ]
+        },
+        {
+         "id": "bedroom_back",
+         "name": "Back bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 784,
+           "y": 532
+          },
+          {
+           "x": 1086,
+           "y": 532
+          },
+          {
+           "x": 1086,
+           "y": 822
+          },
+          {
+           "x": 784,
+           "y": 822
+          }
+         ]
+        },
+        {
+         "id": "bedroom_front",
+         "name": "Front bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 784,
+           "y": 822
+          },
+          {
+           "x": 1086,
+           "y": 822
+          },
+          {
+           "x": 1086,
+           "y": 1095
+          },
+          {
+           "x": 784,
+           "y": 1095
+          }
+         ]
+        },
+        {
+         "id": "bedroom_small",
+         "name": "Small bedroom",
+         "showName": false,
+         "opacity": 0,
+         "points": [
+          {
+           "x": 598,
+           "y": 932
+          },
+          {
+           "x": 784,
+           "y": 932
+          },
+          {
+           "x": 784,
+           "y": 1163
+          },
+          {
+           "x": 598,
+           "y": 1163
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "showViewControls": true
+    }
+   ]
+  }
+ ]
+}
