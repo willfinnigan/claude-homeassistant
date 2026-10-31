@@ -1,0 +1,59 @@
+# House map
+
+16 Kingsley Drive, Cheadle Hulme. Base plan: `floorplan-agent-2025.jpeg` (Lens
+Media, April 2025 listing; still accurate, not to scale). This file records what
+Home Assistant can't: where rooms are, which way their windows face, and where
+lights, switches and sensors sit. Keep it in step when devices are added or moved.
+
+## Orientation
+
+On the plan, up is roughly north-north-east (the arrow is about 30° clockwise
+of up), so:
+
+| Plan side | Faces (approx.) | Sun |
+|---|---|---|
+| Bottom (front, street) | SSW | strongest; late morning to evening |
+| Right | ESE | morning |
+| Top (back) | NNE | little direct sun |
+| Left | WNW | summer evenings |
+
+## Downstairs (HA floor: Downstairs)
+
+| Room on plan | HA area | Windows (facing) | Lights | Switches / remotes | Sensors |
+|---|---|---|---|---|---|
+| Open plan kitchen/living | `family_room`, `kitchen` | French doors + side windows (WNW), window + French doors (ESE), 4 roof lights | `light.family_room_lamp`, `light.family_room_main_1`…`_6` (group `light.family_room_main_lights`) | Family room switch 1 (Hue dimmer); wall rockers for the spots, two-way (being replaced with GM2002BKAB) | Family room multi-sensor; Kitchen multi-sensor (temp/humidity) |
+| Passage from family room to study | `study_hallway` | none | `light.study_hallway_wall_light_1`, `_2` | Study hallway tap dial (controls the family room spots) | |
+| Study | `study` | 2 windows (SSW) | `light.study_lamp` | Study lamp switch (Hue dimmer gen 2) | |
+| Dining room | `dining_room` | French doors (NNE) | `light.dining_room_lamp`, `light.dining_room_main_lights`, `light.dining_room_wall_lights` (wall dimmers) | Dining room switch (4-button) | |
+| Living room (front, bay) | `living_room` | bay (SSW) | none in HA yet | | Living room multi-sensor |
+| Hallway | `hallway` | window at the back end (NNE); porch at the front | none in HA yet | | Hallway hue motion, Hallway hue motion 2 (both have lux) |
+| Under the stairs (St) | `under_the_stairs` | none | | | Zigbee2MQTT coordinator, multi-sensor |
+| Utility room | `utility` | window (SSW), back door (ESE) | | | Utility room multi-sensor |
+| WC | – | none | | | |
+| Workshop | – | doors (WNW) | | | |
+
+## Upstairs (HA floor: Upstairs)
+
+| Room on plan | HA area | Windows (facing) | Lights | Switches / remotes | Sensors |
+|---|---|---|---|---|---|
+| Bedroom (front, bay) + walk-in wardrobe + en-suite | `bedroom` (TBC) | bay (SSW); en-suite window (NNE) | `light.bedroom_lamp` | Bedroom switch, Bedroom switch 2 (Hue dimmers) | Bedroom multi-sensor |
+| Bedroom (back right) | – | NNE and ESE | | | |
+| Bedroom (front right) | – | ESE and SSW | | | |
+| Bedroom (small, front) | – | SSW | | | |
+| Bathroom | – | NNE | | | |
+| Landing | – | roof light over the stairs | | | |
+
+## Daylight sensing notes
+
+- The only lux sensors are the two hallway Hue motion sensors; the hallway's
+  light comes mostly from its NNE window, so it is a poor proxy for the front
+  rooms.
+- Front (SSW) rooms brighten far earlier than the dining room (NNE); the family
+  room's roof lights make it the brightest. Thresholds need to be per room or
+  per side.
+
+## To fill in
+
+- Which bedroom is HA's `bedroom` (assumed the front bay one).
+- Wall switches: location, which lights, one- or two-way, neutral in the box.
+- Exact positions of the lamps and sensors within each room.
