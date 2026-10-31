@@ -85,11 +85,6 @@ automation:
           - light.study_hallway_wall_light_1
           - light.study_hallway_wall_light_2
           - light.dining_room_lamp
-        from: unavailable
-        to: "on"
-      # Bulbs in a group (not in any scene themselves): the id is the room
-      - trigger: state
-        entity_id:
           - light.family_room_main_1
           - light.family_room_main_2
           - light.family_room_main_3
@@ -98,7 +93,6 @@ automation:
           - light.family_room_main_6
         from: unavailable
         to: "on"
-        id: family_room_main
     conditions:
       # Not Zigbee2MQTT or Home Assistant starting up (everything comes back then)
       - condition: template
@@ -106,17 +100,10 @@ automation:
           {{ now() - states.binary_sensor.zigbee2mqtt_bridge_connection_state.last_changed
              > timedelta(minutes=2) }}
     actions:
-      - if: "{{ trigger.id | regex_match('^[0-9]+$') }}"
-        then:
-          - action: script.lighting_button
-            data:
-              light: "{{ trigger.entity_id }}"
-              button_action: power_on
-        else:
-          - action: script.lighting_button
-            data:
-              room: "{{ trigger.id }}"
-              button_action: power_on
+      - action: script.lighting_button
+        data:
+          light: "{{ trigger.entity_id }}"
+          button_action: power_on
 
   - id: lighting_dimmers_on_at_wall
     alias: Lighting - dimmers on at the wall
@@ -431,7 +418,10 @@ script:
         # Sent by "Lighting - power restored" when bulbs get power back
         power_on: ["on", power]
       # Each room's scenes per button, and its Adaptive Lighting switches for
-      # On (fade_out: instances that dim to nothing in the evening)
+      # On (fade_out: instances that dim to nothing in the evening). Off uses
+      # off_groups (Zigbee2MQTT groups) in place of their member bulbs: one
+      # broadcast, all at once. Group commands are rate-limited, so nothing
+      # else uses them.
       rooms:
         bedroom:
           up: scene.bedroom_bright
@@ -444,12 +434,15 @@ script:
           adaptive:
             - switch.adaptive_lighting_family_room
             - switch.adaptive_lighting_family_room_main_lights
+          off_groups: &family_room_main_groups
+            - light.family_room_main_lights
         # Part of a room: the family room main lights alone (tap dial)
         family_room_main:
           up: scene.family_room_main_bright
           down: scene.family_room_main_cozy
           adaptive:
             - switch.adaptive_lighting_family_room_main_lights
+          off_groups: *family_room_main_groups
         study:
           up: scene.study_bright
           down: scene.study_cozy
@@ -501,7 +494,12 @@ script:
           {% set button, kind = act[0], act[1] %}
           {% set lit = lights | select('is_state', 'on') | list %}
           {% if button == 'off' %}
-            {{ {'branch': 'off'} }}
+            {% set groups = rooms[room].get('off_groups', []) %}
+            {% set members = namespace(l=[]) %}
+            {% for g in groups %}
+              {% set members.l = members.l + (state_attr(g, 'group_entities') or []) %}
+            {% endfor %}
+            {{ {'branch': 'off', 'targets': lights | reject('in', members.l) | list + groups} }}
           {% elif kind == 'hold' %}
             {% set b = state_attr(lit | first | default(lights | first), 'brightness') | int(0) %}
             {% if lit | count > 0 %}
@@ -553,7 +551,7 @@ script:
             sequence:
               - action: light.turn_off
                 target:
-                  entity_id: "{{ lights }}"
+                  entity_id: "{{ decision.targets }}"
                 data:
                   transition: "{{ transition }}"
           - conditions: "{{ decision.branch == 'dim' }}"

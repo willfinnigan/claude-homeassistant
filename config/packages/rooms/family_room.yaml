@@ -1,7 +1,9 @@
 # Family room scenes (package), used by Up (Bright) and Down (Cozy) in
 # script.lighting_button (packages/lighting.yaml); On is Adaptive Lighting.
 # Keep names as "Family room <scene>" so entity_ids stay scene.family_room_<scene>,
-# and list every light in the room.
+# and list every light in the room. The 6 main spots are listed one by one,
+# not as their Zigbee group: group commands are broadcasts, which the
+# coordinator only allows a few of every few seconds (only Off uses the group).
 scene:
   - id: "family_room_bright"
     name: Family room bright
@@ -12,11 +14,16 @@ scene:
         brightness: 255
         color_mode: color_temp
         color_temp_kelvin: 4000
-      light.family_room_main_lights:
+      light.family_room_main_1: &main_bright
         state: "on"
         brightness: 255
         color_mode: color_temp
         color_temp_kelvin: 4000
+      light.family_room_main_2: *main_bright
+      light.family_room_main_3: *main_bright
+      light.family_room_main_4: *main_bright
+      light.family_room_main_5: *main_bright
+      light.family_room_main_6: *main_bright
   - id: "family_room_cozy"
     name: Family room cozy
     icon: mdi:sofa
@@ -26,25 +33,36 @@ scene:
         brightness: 153
         color_mode: color_temp
         color_temp_kelvin: 2000
-      light.family_room_main_lights:
+      light.family_room_main_1: &main_off
         state: "off"
+      light.family_room_main_2: *main_off
+      light.family_room_main_3: *main_off
+      light.family_room_main_4: *main_off
+      light.family_room_main_5: *main_off
+      light.family_room_main_6: *main_off
   # The main lights alone, for the tap dial (room family_room_main): Up is
   # full, Down is warm and dim
   - id: "family_room_main_bright"
     name: Family room main bright
     icon: mdi:brightness-7
     entities:
-      light.family_room_main_lights:
-        state: "on"
-        brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 4000
+      light.family_room_main_1: *main_bright
+      light.family_room_main_2: *main_bright
+      light.family_room_main_3: *main_bright
+      light.family_room_main_4: *main_bright
+      light.family_room_main_5: *main_bright
+      light.family_room_main_6: *main_bright
   - id: "family_room_main_cozy"
     name: Family room main cozy
     icon: mdi:sofa
     entities:
-      light.family_room_main_lights:
+      light.family_room_main_1: &main_cozy
         state: "on"
         brightness: 64
         color_mode: color_temp
         color_temp_kelvin: 2000
+      light.family_room_main_2: *main_cozy
+      light.family_room_main_3: *main_cozy
+      light.family_room_main_4: *main_cozy
+      light.family_room_main_5: *main_cozy
+      light.family_room_main_6: *main_cozy

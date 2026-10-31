@@ -90,7 +90,13 @@ instances:
   Family room main lights:
     profile: ceiling
     lights:
-      - light.family_room_main_lights   # Zigbee2MQTT group of the 6 spots
+      # One by one, not their Zigbee group (group commands are rate-limited)
+      - light.family_room_main_1
+      - light.family_room_main_2
+      - light.family_room_main_3
+      - light.family_room_main_4
+      - light.family_room_main_5
+      - light.family_room_main_6
   Study:
     profile: lamp
     lights:
