@@ -1,0 +1,250 @@
+{
+ "bedroom_lamp": {
+  "entity": "light.bedroom_lamp",
+  "kind": "lamp",
+  "name": "Bedroom lamp",
+  "note": "",
+  "x": 0.7466,
+  "y": 0.8156
+ },
+ "bedroom_multi_sensor": {
+  "entity": "sensor.bedroom_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Bedroom multi-sensor",
+  "note": "",
+  "x": 0.6172,
+  "y": 0.7896
+ },
+ "bedroom_switch": {
+  "entity": "sensor.bedroom_switch_battery",
+  "kind": "remote",
+  "name": "Bedroom switch (Hue dimmer)",
+  "note": "",
+  "x": 0.6222,
+  "y": 0.8296
+ },
+ "bedroom_switch_2": {
+  "entity": "sensor.bedroom_switch_2_battery",
+  "kind": "remote",
+  "name": "Bedroom switch 2 (Hue dimmer)",
+  "note": "",
+  "x": 0.6204,
+  "y": 0.6865
+ },
+ "dining_room_lamp": {
+  "entity": "light.dining_room_lamp",
+  "kind": "lamp",
+  "name": "Dining room lamp",
+  "note": "",
+  "x": 0.2009,
+  "y": 0.4572
+ },
+ "dining_room_main_lights": {
+  "entity": "light.dining_room_main_lights",
+  "kind": "light",
+  "name": "Dining room main lights",
+  "note": "On a wall dimmer",
+  "x": 0.1529,
+  "y": 0.5323
+ },
+ "dining_room_switch": {
+  "entity": "sensor.dining_room_switch_battery",
+  "kind": "remote",
+  "name": "Dining room switch (4-button)",
+  "note": "",
+  "x": 0.217,
+  "y": 0.6249
+ },
+ "dining_room_wall_dimmers": {
+  "entity": null,
+  "kind": "switch",
+  "name": "Dining room wall dimmers",
+  "note": "Rotary dimmers for the main and wall lights",
+  "x": 0.2156,
+  "y": 0.6041
+ },
+ "dining_room_wall_lights": {
+  "entity": "light.dining_room_wall_lights",
+  "kind": "light",
+  "name": "Dining room wall lights",
+  "note": "On a wall dimmer",
+  "x": 0.0916,
+  "y": 0.5298
+ },
+ "family_room_lamp": {
+  "entity": "light.family_room_lamp",
+  "kind": "lamp",
+  "name": "Family room lamp",
+  "note": "",
+  "x": 0.5275,
+  "y": 0.3571
+ },
+ "family_room_main_1": {
+  "entity": "light.family_room_main_1",
+  "kind": "light",
+  "name": "Family room main 1",
+  "note": "",
+  "x": 0.3598,
+  "y": 0.5148
+ },
+ "family_room_main_2": {
+  "entity": "light.family_room_main_2",
+  "kind": "light",
+  "name": "Family room main 2",
+  "note": "",
+  "x": 0.3582,
+  "y": 0.4635
+ },
+ "family_room_main_3": {
+  "entity": "light.family_room_main_3",
+  "kind": "light",
+  "name": "Family room main 3",
+  "note": "",
+  "x": 0.385,
+  "y": 0.4361
+ },
+ "family_room_main_4": {
+  "entity": "light.family_room_main_4",
+  "kind": "light",
+  "name": "Family room main 4",
+  "note": "",
+  "x": 0.4346,
+  "y": 0.4362
+ },
+ "family_room_main_5": {
+  "entity": "light.family_room_main_5",
+  "kind": "light",
+  "name": "Family room main 5",
+  "note": "",
+  "x": 0.4876,
+  "y": 0.4347
+ },
+ "family_room_main_6": {
+  "entity": "light.family_room_main_6",
+  "kind": "light",
+  "name": "Family room main 6",
+  "note": "",
+  "x": 0.495,
+  "y": 0.4853
+ },
+ "family_room_multi_sensor": {
+  "entity": "sensor.family_room_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Family room multi-sensor",
+  "note": "",
+  "x": null,
+  "y": null
+ },
+ "family_room_spots_switch_a": {
+  "entity": null,
+  "kind": "switch",
+  "name": "Family room spots wall switch A",
+  "note": "Two-way with switch B; old dimmer being replaced with a GM2002BKAB rocker",
+  "x": null,
+  "y": null
+ },
+ "family_room_spots_switch_b": {
+  "entity": null,
+  "kind": "switch",
+  "name": "Family room spots wall switch B",
+  "note": "Two-way with switch A",
+  "x": null,
+  "y": null
+ },
+ "family_room_switch_1": {
+  "entity": "sensor.family_room_switch_1_battery",
+  "kind": "remote",
+  "name": "Family room switch 1 (Hue dimmer)",
+  "note": "",
+  "x": 0.5322,
+  "y": 0.3898
+ },
+ "hallway_hue_motion": {
+  "entity": "binary_sensor.hallway_hue_motion_occupancy",
+  "kind": "sensor",
+  "name": "Hallway motion (lux)",
+  "note": "",
+  "x": 0.2815,
+  "y": 0.5834
+ },
+ "hallway_hue_motion_2": {
+  "entity": "binary_sensor.hallway_hue_motion_2_occupancy",
+  "kind": "sensor",
+  "name": "Hallway motion 2 (lux)",
+  "note": "",
+  "x": 0.3132,
+  "y": 0.5534
+ },
+ "kitchen_multi_sensor": {
+  "entity": "sensor.kitchen_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Kitchen multi-sensor",
+  "note": "",
+  "x": 0.386,
+  "y": 0.2151
+ },
+ "living_room_multi_sensor": {
+  "entity": "sensor.living_room_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Living room multi-sensor",
+  "note": "",
+  "x": 0.0944,
+  "y": 0.7862
+ },
+ "study_hallway_tap_dial": {
+  "entity": "sensor.study_hallway_tap_dial_battery",
+  "kind": "remote",
+  "name": "Tap dial (family room spots)",
+  "note": "",
+  "x": 0.3171,
+  "y": 0.4332
+ },
+ "study_hallway_wall_light_1": {
+  "entity": "light.study_hallway_wall_light_1",
+  "kind": "light",
+  "name": "Study hallway wall light 1",
+  "note": "",
+  "x": 0.3732,
+  "y": 0.635
+ },
+ "study_hallway_wall_light_2": {
+  "entity": "light.study_hallway_wall_light_2",
+  "kind": "light",
+  "name": "Study hallway wall light 2",
+  "note": "",
+  "x": 0.3721,
+  "y": 0.6564
+ },
+ "study_lamp": {
+  "entity": "light.study_lamp",
+  "kind": "lamp",
+  "name": "Study lamp",
+  "note": "",
+  "x": 0.3733,
+  "y": 0.7987
+ },
+ "study_lamp_switch": {
+  "entity": "sensor.study_lamp_switch_battery",
+  "kind": "remote",
+  "name": "Study lamp switch (Hue dimmer)",
+  "note": "",
+  "x": 0.3814,
+  "y": 0.7143
+ },
+ "under_stairs_multi_sensor": {
+  "entity": "sensor.under_stairs_cupboard_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Under stairs multi-sensor",
+  "note": "",
+  "x": 0.3115,
+  "y": 0.612
+ },
+ "utility_room_multi_sensor": {
+  "entity": "sensor.utility_room_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Utility room multi-sensor",
+  "note": "",
+  "x": 0.4233,
+  "y": 0.6676
+ }
+}

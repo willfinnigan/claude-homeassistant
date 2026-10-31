@@ -36,7 +36,7 @@ of up), so:
 
 | Room on plan | HA area | Windows (facing) | Lights | Switches / remotes | Sensors |
 |---|---|---|---|---|---|
-| Bedroom (front, bay) + walk-in wardrobe + en-suite | `bedroom` (TBC) | bay (SSW); en-suite window (NNE) | `light.bedroom_lamp` | Bedroom switch, Bedroom switch 2 (Hue dimmers) | Bedroom multi-sensor |
+| Bedroom (front, bay) + walk-in wardrobe + en-suite | `bedroom` | bay (SSW); en-suite window (NNE) | `light.bedroom_lamp` | Bedroom switch, Bedroom switch 2 (Hue dimmers) | Bedroom multi-sensor |
 | Bedroom (back right) | – | NNE and ESE | | | |
 | Bedroom (front right) | – | ESE and SSW | | | |
 | Bedroom (small, front) | – | SSW | | | |
@@ -54,7 +54,6 @@ of up), so:
 
 ## To fill in
 
-- Which bedroom is HA's `bedroom` (assumed the front bay one).
 - Wall switches: location, which lights, one- or two-way, neutral in the box.
 - Exact positions of the lamps and sensors within each room.
 
@@ -64,4 +63,5 @@ Exact positions live in the "Kingsley Drive device map" artifact
 (https://claude.ai/artifact/QhyPh47bv57ep2pYj5uHzf, source `planner/index.html`).
 Its `items` collection holds one document per device: name, kind, entity, note,
 and x/y as fractions of `floorplan-agent-2025.jpeg` (0–1 from the top-left; the
-ground floor is the left half, the first floor the right).
+ground floor is the left half, the first floor the right). `devices.json` is a
+snapshot of it; refresh it after moving things on the map.
