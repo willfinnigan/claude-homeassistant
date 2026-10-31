@@ -28,6 +28,18 @@ views:
             heading: House
             icon: mdi:home-outline
           - type: tile
+            entity: script.lighting_morning
+            name: Morning lamps
+            icon: mdi:weather-sunset-up
+            color: amber
+            hide_state: true
+            tap_action: &morning
+              action: perform-action
+              perform_action: script.lighting_morning
+            icon_tap_action: *morning
+            grid_options:
+              columns: full
+          - type: tile
             entity: script.lighting_all_off
             name: All lights off
             icon: mdi:lightbulb-group-off
