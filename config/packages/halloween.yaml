@@ -1,0 +1,49 @@
+# Halloween scene (package): every colour light in orange, purple, green or
+# red, every other light off. Like the room scenes it pauses Adaptive
+# Lighting on each light until that light is turned off or its On button is
+# pressed; "All lights off" ends it.
+scene:
+  - id: "halloween"
+    name: Halloween
+    icon: mdi:halloween
+    entities:
+      # Family room: spots alternate orange and purple, lamp green
+      light.family_room_main_1: &orange
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.6, 0.38]
+      light.family_room_main_2: &purple
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.25, 0.1]
+      light.family_room_main_3: *orange
+      light.family_room_main_4: *purple
+      light.family_room_main_5: *orange
+      light.family_room_main_6: *purple
+      light.family_room_lamp: &green
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.18, 0.69]
+      # Dining room: lamp orange; the main and wall lights have no colour
+      light.dining_room_lamp: *orange
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *purple
+      light.study_hallway_wall_light_1: *green
+      light.study_hallway_wall_light_2: &red
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.68, 0.31]
+      # Bedroom: a dim red
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 80
+        color_mode: xy
+        xy_color: [0.68, 0.31]
