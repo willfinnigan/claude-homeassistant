@@ -1,7 +1,6 @@
-# Halloween scene (package): every colour light in orange, purple, green or
-# red, every other light off. Like the room scenes it pauses Adaptive
-# Lighting on each light until that light is turned off or its On button is
-# pressed; "All lights off" ends it.
+# Halloween mode (package): every colour light in orange, purple, green or
+# red, every other light off. Turned on through script.lighting_mode so that
+# "Back to normal" restores the house (packages/lighting_modes.yaml).
 scene:
   - id: "halloween"
     name: Halloween

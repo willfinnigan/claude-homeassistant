@@ -1,0 +1,127 @@
+# Special lighting modes (package): whole-house scenes such as Halloween
+# (packages/modes/<mode>.yaml) that "Back to normal" can undo.
+#
+# script.lighting_mode saves every light's state (scene.create) and which
+# lights Adaptive Lighting was not controlling, then turns on the mode's
+# scene. Switching from one mode to another keeps the first save, so Back to
+# normal always returns to the house as it was before any mode.
+# script.lighting_back_to_normal turns the saved scene on, then hands each
+# light that was on under Adaptive Lighting back to it with the same pauses
+# it had (brightness, colour or both). "All lights off" also ends a mode.
+
+template:
+  - triggers:
+      - trigger: event
+        event_type: lighting_mode
+    sensor:
+      # The active mode's name, or "off"; `manual` holds each light's
+      # Adaptive Lighting pause from before the mode (true, brightness, color)
+      - name: Lighting mode
+        unique_id: lighting_mode
+        icon: mdi:party-popper
+        state: "{{ trigger.event.data.mode }}"
+        attributes:
+          manual: "{{ trigger.event.data.manual }}"
+
+script:
+  lighting_mode:
+    alias: Lighting - mode
+    description: >-
+      Turns on a special mode's scene, first saving the lights so "Back to
+      normal" can restore them.
+    icon: mdi:party-popper
+    mode: queued
+    fields:
+      scene:
+        description: The mode's scene
+        required: true
+        example: scene.halloween
+        selector:
+          entity:
+            domain: scene
+    sequence:
+      - if: "{{ states('sensor.lighting_mode') in ['off', 'unknown', 'unavailable'] }}"
+        then:
+          - action: scene.create
+            data:
+              scene_id: lighting_before_mode
+              # Bulbs one by one: Zigbee2MQTT groups would add rate-limited broadcasts
+              snapshot_entities: >-
+                {{ states.light | rejectattr('attributes.group_entities', 'defined')
+                   | rejectattr('attributes.entity_id', 'defined')
+                   | map(attribute='entity_id') | list }}
+          - variables:
+              manual: >-
+                {% set ns = namespace(m={}) %}
+                {% for sw in integration_entities('adaptive_lighting') | select('match', 'switch[.]') %}
+                  {% set b = state_attr(sw, 'manual_control_brightness') or [] %}
+                  {% set c = state_attr(sw, 'manual_control_color') or [] %}
+                  {% for l in state_attr(sw, 'manual_control') or [] %}
+                    {% set flag = true if (l in b and l in c) or (l not in b and l not in c)
+                                  else ('brightness' if l in b else 'color') %}
+                    {% set ns.m = dict(ns.m, **{l: flag}) %}
+                  {% endfor %}
+                {% endfor %}
+                {{ ns.m }}
+        else:
+          - variables:
+              manual: "{{ state_attr('sensor.lighting_mode', 'manual') or {} }}"
+      - event: lighting_mode
+        event_data:
+          mode: "{{ state_attr(scene, 'friendly_name') or scene }}"
+          manual: "{{ manual }}"
+      - action: scene.turn_on
+        target:
+          entity_id: "{{ scene }}"
+        data:
+          transition: 2
+
+  lighting_back_to_normal:
+    alias: Lighting - back to normal
+    description: >-
+      Ends a special mode: lights go back to how they were, and Adaptive
+      Lighting takes back the ones it was controlling.
+    icon: mdi:restore
+    mode: single
+    sequence:
+      - condition: template
+        value_template: "{{ states('sensor.lighting_mode') not in ['off', 'unknown', 'unavailable'] }}"
+      - variables:
+          manual: "{{ state_attr('sensor.lighting_mode', 'manual') or {} }}"
+      - action: scene.turn_on
+        target:
+          entity_id: scene.lighting_before_mode
+        data:
+          transition: 2
+      - delay: "00:00:03"
+      # Each light that is on gets back exactly the pause it had (none = adapt),
+      # and whatever is not paused adapts now
+      - repeat:
+          for_each: >-
+            {% set ns = namespace(p=[]) %}
+            {% for sw in integration_entities('adaptive_lighting') | select('match', 'switch[.]')
+                          | select('is_state', 'on') %}
+              {% for l in (state_attr(sw, 'configuration') or {}).get('lights', [])
+                          | select('is_state', 'on') %}
+                {% set ns.p = ns.p + [{'switch': sw, 'light': l, 'flag': manual.get(l, false)}] %}
+              {% endfor %}
+            {% endfor %}
+            {{ ns.p }}
+          sequence:
+            - action: adaptive_lighting.set_manual_control
+              data:
+                entity_id: "{{ repeat.item.switch }}"
+                lights: "{{ repeat.item.light }}"
+                manual_control: "{{ repeat.item.flag }}"
+            - if: "{{ repeat.item.flag in ['brightness', 'color'] }}"
+              then:
+                - action: adaptive_lighting.apply
+                  data:
+                    entity_id: "{{ repeat.item.switch }}"
+                    lights: "{{ repeat.item.light }}"
+                    adapt_brightness: "{{ repeat.item.flag != 'brightness' }}"
+                    adapt_color: "{{ repeat.item.flag != 'color' }}"
+      - event: lighting_mode
+        event_data:
+          mode: "off"
+          manual: {}

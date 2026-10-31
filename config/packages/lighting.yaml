@@ -308,6 +308,13 @@ script:
                   data:
                     room: "{{ repeat.item }}"
                     button_action: off_press
+      # Ends any special mode (packages/lighting_modes.yaml)
+      - if: "{{ states('sensor.lighting_mode') not in ['off', 'unknown', 'unavailable'] }}"
+        then:
+          - event: lighting_mode
+            event_data:
+              mode: "off"
+              manual: {}
 
   lighting_morning:
     alias: Lighting - morning lamps

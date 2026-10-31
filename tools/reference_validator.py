@@ -334,7 +334,23 @@ class ReferenceValidator:
             entities.update(self._automation_entities(data.get("automation")))
             entities.update(self._script_entities(data.get("script")))
             entities.update(self._scene_entities(data.get("scene")))
+            entities.update(self._created_scene_entities(data))
 
+        return entities
+
+    def _created_scene_entities(self, node: Any) -> Set[str]:
+        """Scenes made at runtime by a scene.create action (data.scene_id)."""
+        entities: Set[str] = set()
+        if isinstance(node, dict):
+            if node.get("action") == "scene.create" or node.get("service") == "scene.create":
+                scene_id = (node.get("data") or {}).get("scene_id")
+                if isinstance(scene_id, str) and self._is_valid_object_id(scene_id):
+                    entities.add(f"scene.{scene_id}")
+            for value in node.values():
+                entities.update(self._created_scene_entities(value))
+        elif isinstance(node, list):
+            for value in node:
+                entities.update(self._created_scene_entities(value))
         return entities
 
     def _extract_groups(self) -> Set[str]:
