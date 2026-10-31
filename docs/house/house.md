@@ -57,3 +57,11 @@ of up), so:
 - Which bedroom is HA's `bedroom` (assumed the front bay one).
 - Wall switches: location, which lights, one- or two-way, neutral in the box.
 - Exact positions of the lamps and sensors within each room.
+
+## Device map
+
+Exact positions live in the "Kingsley Drive device map" artifact
+(https://claude.ai/artifact/QhyPh47bv57ep2pYj5uHzf, source `planner/index.html`).
+Its `items` collection holds one document per device: name, kind, entity, note,
+and x/y as fractions of `floorplan-agent-2025.jpeg` (0–1 from the top-left; the
+ground floor is the left half, the first floor the right).

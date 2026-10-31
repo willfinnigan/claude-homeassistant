@@ -1,0 +1,397 @@
+<title>Kingsley Drive Device Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: plan canvas on the left, a working panel (selected item, unplaced items, add) on the right; stacks on phones. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --fg: #1d2731;
+  --muted: #5d6b78;
+  --line: #d6dde4;
+  --accent: #0f6e77;
+  --accent-soft: #dcefef;
+  --k-light: #d08a12;
+  --k-lamp: #e0a93b;
+  --k-sensor: #1f8a70;
+  --k-switch: #3b5bc4;
+  --k-remote: #7b4cc2;
+  --k-other: #6b7682;
+  --danger: #b33a3a;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181e; --surface: #1b232b; --fg: #e4e9ee; --muted: #9aa7b3; --line: #2e3a45;
+    --accent: #4fb8bf; --accent-soft: #183739; --danger: #e07070; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181e; --surface: #1b232b; --fg: #e4e9ee; --muted: #9aa7b3; --line: #2e3a45;
+  --accent: #4fb8bf; --accent-soft: #183739; --danger: #e07070; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 32px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin-right: auto; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 10px; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: var(--danger); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.canvas-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-height: 80vh; }
+.plan { position: relative; width: 100%; touch-action: none; user-select: none; }
+.plan img { display: block; width: 100%; max-width: none; pointer-events: none; }
+.plan.armed { cursor: crosshair; }
+.marker {
+  position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); padding: 0; cursor: grab;
+  display: grid; place-items: center; color: #fff; font: 600 10px/1 var(--font-mono); touch-action: none;
+}
+.marker:active { cursor: grabbing; }
+.marker.sel { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 3; }
+.marker .tag {
+  position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); white-space: nowrap;
+  background: rgba(20,28,36,.85); color: #fff; font: 500 11px/1.3 var(--font-body); padding: 1px 5px; border-radius: 4px;
+  pointer-events: none; display: none;
+}
+.plan.labels .marker .tag, .marker.sel .tag, .marker:hover .tag { display: block; }
+.k-light { background: var(--k-light); } .k-lamp { background: var(--k-lamp); }
+.k-sensor { background: var(--k-sensor); } .k-switch { background: var(--k-switch); }
+.k-remote { background: var(--k-remote); } .k-other { background: var(--k-other); }
+
+aside { display: grid; gap: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+.status { font-size: 12px; color: var(--muted); }
+.list { display: grid; gap: 4px; max-height: 320px; overflow: auto; }
+.item {
+  display: flex; align-items: center; gap: 8px; text-align: left; width: 100%;
+  border: 1px solid transparent; background: none; border-radius: 6px; padding: 4px 6px; cursor: pointer;
+}
+.item:hover { border-color: var(--line); }
+.item.sel { background: var(--accent-soft); border-color: var(--accent); }
+.item small { color: var(--muted); font-family: var(--font-mono); font-size: 11px; display: block; overflow-wrap: anywhere; }
+.item > span:last-child { min-width: 0; }
+label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+input[type=text], select, textarea {
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--bg); width: 100%;
+}
+textarea { min-height: 60px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mono { font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .marker { transition: box-shadow .15s; } }
+</style>
+
+<header>
+  <h1>Kingsley Drive device map</h1>
+  <p class="sub">Place each light, sensor and switch where it really is. Positions save automatically and Claude reads them from here.</p>
+</header>
+
+<div class="layout">
+  <section>
+    <div class="toolbar">
+      <div class="legend" aria-label="Legend">
+        <span><i class="dot k-light"></i>Ceiling / wall light</span>
+        <span><i class="dot k-lamp"></i>Lamp</span>
+        <span><i class="dot k-sensor"></i>Sensor</span>
+        <span><i class="dot k-switch"></i>Wall switch</span>
+        <span><i class="dot k-remote"></i>Remote</span>
+      </div>
+      <button class="btn" id="labelsBtn" aria-pressed="false">Show labels</button>
+      <button class="btn" id="zoomBtn">Zoom 100%</button>
+    </div>
+    <div class="canvas-wrap" id="wrap">
+      <div class="plan" id="plan">
+        <img src="floorplan.jpeg" alt="Floor plan of 16 Kingsley Drive, ground floor on the left, first floor on the right" id="planImg">
+      </div>
+    </div>
+    <p class="status" id="status">Loading saved positions…</p>
+  </section>
+
+  <aside>
+    <div class="panel" id="selPanel">
+      <h2>Selected</h2>
+      <p class="hint" id="selHint">Pick an item from the list, then tap the plan to place it. Drag a marker to move it.</p>
+      <div id="selBody" hidden>
+        <div class="row" style="align-items:center"><i class="dot" id="selDot"></i><strong id="selName"></strong></div>
+        <div class="mono" id="selEntity"></div>
+        <label for="selKind">Type
+          <select id="selKind">
+            <option value="light">Ceiling / wall light</option>
+            <option value="lamp">Lamp</option>
+            <option value="sensor">Sensor</option>
+            <option value="switch">Wall switch</option>
+            <option value="remote">Remote</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label for="selNote">Notes (e.g. "two-way with the door switch", "neutral in box", "on the window sill facing out")
+          <textarea id="selNote"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn" id="selPlace">Place on plan</button>
+          <button class="btn" id="selUnplace">Take off plan</button>
+          <button class="btn danger" id="selDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Not placed yet</h2>
+      <div class="list" id="unplaced"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Placed</h2>
+      <div class="list" id="placed"></div>
+    </div>
+
+    <form class="panel" id="addForm">
+      <h2>Add something</h2>
+      <p class="hint">For things not in Home Assistant yet, like wall switches or planned sensors.</p>
+      <label for="addName">Name
+        <input type="text" id="addName" placeholder="Family room door switch" required>
+      </label>
+      <label for="addKind">Type
+        <select id="addKind">
+          <option value="switch">Wall switch</option>
+          <option value="sensor">Sensor</option>
+          <option value="light">Ceiling / wall light</option>
+          <option value="lamp">Lamp</option>
+          <option value="remote">Remote</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <button class="btn primary" type="submit">Add and place</button>
+    </form>
+  </aside>
+</div>
+
+<script>
+const KIND_LETTER = { light: "L", lamp: "La", sensor: "S", switch: "Sw", remote: "R", other: "?" };
+const KIND_ORDER = ["light", "lamp", "switch", "remote", "sensor", "other"];
+const $ = (id) => document.getElementById(id);
+const plan = $("plan"), statusEl = $("status");
+let items = new Map();           // id -> body
+let selected = null;             // id
+let armed = false;               // next tap on the plan places `selected`
+let col = null;                  // db collection
+let canWrite = false;
+let zoom = 1;
+
+function setStatus(t) { statusEl.textContent = t; }
+function isPlaced(it) { return typeof it.x === "number" && typeof it.y === "number"; }
+function sortItems(list) {
+  return list.sort((a, b) => (KIND_ORDER.indexOf(a[1].kind) - KIND_ORDER.indexOf(b[1].kind)) || String(a[1].name).localeCompare(b[1].name));
+}
+
+function render() { renderMarkers(); renderPanels(); }
+
+function renderMarkers() {
+  plan.querySelectorAll(".marker").forEach((m) => m.remove());
+  for (const [id, it] of items) {
+    if (!isPlaced(it)) continue;
+    const m = document.createElement("button");
+    m.className = `marker k-${it.kind || "other"}` + (id === selected ? " sel" : "");
+    m.style.left = it.x * 100 + "%";
+    m.style.top = it.y * 100 + "%";
+    m.dataset.id = id;
+    m.setAttribute("aria-label", `${it.name} (${it.kind})`);
+    m.textContent = KIND_LETTER[it.kind] || "?";
+    const tag = document.createElement("span");
+    tag.className = "tag"; tag.textContent = it.name;
+    m.appendChild(tag);
+    attachDrag(m, id);
+    plan.appendChild(m);
+  }
+  plan.classList.toggle("armed", armed);
+}
+
+function renderPanels() {
+  const all = sortItems([...items.entries()]);
+  fillList($("unplaced"), all.filter(([, it]) => !isPlaced(it)), "Everything is on the plan.");
+  fillList($("placed"), all.filter(([, it]) => isPlaced(it)), "Nothing placed yet.");
+  renderSelected();
+}
+
+function fillList(el, entries, empty) {
+  el.replaceChildren();
+  if (!entries.length) { const p = document.createElement("p"); p.className = "hint"; p.textContent = empty; el.appendChild(p); return; }
+  for (const [id, it] of entries) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "item" + (id === selected ? " sel" : "");
+    const dot = document.createElement("i"); dot.className = `dot k-${it.kind || "other"}`;
+    const txt = document.createElement("span");
+    txt.textContent = it.name;
+    if (it.entity) { const s = document.createElement("small"); s.textContent = it.entity; txt.appendChild(s); }
+    b.append(dot, txt);
+    b.addEventListener("click", () => select(id, !isPlaced(it)));
+    el.appendChild(b);
+  }
+}
+
+function renderSelected() {
+  const it = selected && items.get(selected);
+  $("selBody").hidden = !it;
+  if (!it) {
+    $("selHint").textContent = "Pick an item from the list, then tap the plan to place it. Drag a marker to move it.";
+    return;
+  }
+  $("selHint").textContent = armed ? `Tap the plan where "${it.name}" is.` : (isPlaced(it) ? "Drag the marker, or use the arrow keys, to fine-tune." : "Not on the plan yet.");
+  $("selDot").className = `dot k-${it.kind || "other"}`;
+  $("selName").textContent = it.name;
+  $("selEntity").textContent = it.entity || "Not in Home Assistant";
+  $("selKind").value = it.kind || "other";
+  if (document.activeElement !== $("selNote")) $("selNote").value = it.note || "";
+  $("selUnplace").hidden = !isPlaced(it);
+  $("selPlace").textContent = isPlaced(it) ? "Place again" : "Place on plan";
+  $("selPlace").setAttribute("aria-pressed", String(armed));
+  $("selDelete").hidden = !!it.entity;
+  for (const id of ["selKind", "selNote", "selPlace", "selUnplace", "selDelete"]) $(id).disabled = !canWrite;
+}
+
+function select(id, arm) {
+  selected = id; armed = !!arm && canWrite;
+  render();
+}
+
+async function save(id, patch) {
+  if (!col) return;
+  const cur = items.get(id);
+  if (!cur) return;
+  items.set(id, { ...cur, ...patch });
+  render();
+  try { await col.doc(id).update(patch); setStatus("Saved."); }
+  catch (e) { setStatus(e.code === "invalid_argument" ? "You can view this map but not change it." : "Couldn't save just now. Try again in a moment."); }
+}
+
+function posFromEvent(e) {
+  const r = plan.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  return { x: Math.round(x * 10000) / 10000, y: Math.round(y * 10000) / 10000 };
+}
+
+plan.addEventListener("pointerdown", (e) => {
+  if (e.target !== plan && e.target.id !== "planImg") return;
+  if (armed && selected) { armed = false; save(selected, posFromEvent(e)); }
+  else if (selected) { selected = null; render(); }
+});
+
+function attachDrag(m, id) {
+  m.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    if (selected !== id) {
+      selected = id; armed = false;
+      plan.querySelectorAll(".marker.sel").forEach((x) => x.classList.remove("sel"));
+      m.classList.add("sel"); plan.classList.remove("armed");
+      renderPanels();
+    }
+    const el = m;
+    if (!canWrite) return;
+    el.setPointerCapture(e.pointerId);
+    let moved = false, last = null;
+    const start = { x: e.clientX, y: e.clientY };
+    const move = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 3) return;
+      moved = true; last = posFromEvent(ev);
+      el.style.left = last.x * 100 + "%"; el.style.top = last.y * 100 + "%";
+    };
+    const up = () => {
+      el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+      if (moved && last) save(id, last);
+    };
+    el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  });
+  m.addEventListener("keydown", (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!d || !canWrite) return;
+    e.preventDefault();
+    const it = items.get(id), step = e.shiftKey ? 0.01 : 0.002;
+    nudge(id, { x: +(it.x + d[0] * step).toFixed(4), y: +(it.y + d[1] * step).toFixed(4) });
+  });
+}
+
+let nudgeTimer = null;
+function nudge(id, pos) {
+  items.set(id, { ...items.get(id), ...pos });
+  render();
+  plan.querySelector(`.marker[data-id="${CSS.escape(id)}"]`)?.focus();
+  clearTimeout(nudgeTimer);
+  nudgeTimer = setTimeout(() => save(id, pos), 600);
+}
+
+$("selKind").addEventListener("change", (e) => selected && save(selected, { kind: e.target.value }));
+$("selNote").addEventListener("change", (e) => selected && save(selected, { note: e.target.value.trim() }));
+$("selPlace").addEventListener("click", () => { armed = !armed; render(); });
+$("selUnplace").addEventListener("click", () => selected && save(selected, { x: null, y: null }));
+$("selDelete").addEventListener("click", async () => {
+  const id = selected; if (!id || !col) return;
+  if ($("selDelete").dataset.confirm !== id) { $("selDelete").dataset.confirm = id; $("selDelete").textContent = "Tap again to delete"; return; }
+  $("selDelete").dataset.confirm = ""; $("selDelete").textContent = "Delete";
+  try { await col.doc(id).delete(); items.delete(id); selected = null; render(); setStatus("Deleted."); }
+  catch { setStatus("Couldn't delete just now."); }
+});
+$("labelsBtn").addEventListener("click", (e) => {
+  const on = !plan.classList.contains("labels");
+  plan.classList.toggle("labels", on); e.currentTarget.setAttribute("aria-pressed", String(on));
+});
+$("zoomBtn").addEventListener("click", (e) => {
+  zoom = zoom === 1 ? 1.5 : zoom === 1.5 ? 2 : 1;
+  plan.style.width = zoom * 100 + "%";
+  e.currentTarget.textContent = `Zoom ${zoom * 100}%`;
+});
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!col || !canWrite) return;
+  const name = $("addName").value.trim(); if (!name) return;
+  const body = { name, kind: $("addKind").value, entity: null, x: null, y: null, note: "" };
+  const ref = col.doc();
+  items.set(ref.id, body);
+  $("addName").value = "";
+  select(ref.id, true);
+  try { await ref.set(body); setStatus(`Added "${name}". Tap the plan to place it.`); }
+  catch { items.delete(ref.id); render(); setStatus("Couldn't add that just now."); }
+});
+
+render();
+
+(async () => {
+  const db = await window.claude?.use?.("db");
+  if (!db) { setStatus("Saved positions aren't available here. Open the map signed in to claude.ai."); return; }
+  col = db.collection("items");
+  canWrite = true;
+  const timer = setTimeout(() => setStatus("Can't reach the saved positions yet."), 10000);
+  col.onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    items = new Map(snap.docs.map((d) => [d.id, { ...d.data() }]));
+    if (selected && !items.has(selected)) selected = null;
+    render();
+    const n = [...items.values()].filter(isPlaced).length;
+    setStatus(items.size ? `${n} of ${items.size} items placed.` : "No items yet. Add one below.");
+  }, (err) => { clearTimeout(timer); setStatus("Lost the connection to the saved positions. Reload to try again."); });
+})();
+</script>
