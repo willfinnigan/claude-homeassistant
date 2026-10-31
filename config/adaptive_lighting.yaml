@@ -103,7 +103,7 @@ instances:
     lights:
       - light.study_lamp
   Study hallway:
-    profile: lamp
+    profile: ceiling
     lights:
       - light.study_hallway_wall_light_1
       - light.study_hallway_wall_light_2

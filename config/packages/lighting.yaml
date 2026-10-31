@@ -100,6 +100,9 @@ automation:
           {{ now() - states.binary_sensor.zigbee2mqtt_bridge_connection_state.last_changed
              > timedelta(minutes=2) }}
     actions:
+      # A bulb that has just got power is still starting up and can miss a
+      # command sent straight away
+      - delay: "00:00:03"
       - action: script.lighting_button
         data:
           light: "{{ trigger.entity_id }}"
