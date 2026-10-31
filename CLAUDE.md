@@ -47,7 +47,7 @@ This project uses **two separate exclude files** for different sync operations:
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
-  profiles (lamp, fade_out) and per-instance overrides. Not read by HA; `make
+  profiles (lamp, ceiling, fade_out) and per-instance overrides. Not read by HA; `make
   push` applies it via `tools/adaptive_lighting_sync.py` (`--check` shows the
   differences), overwriting changes made in the UI
 

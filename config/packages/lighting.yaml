@@ -71,9 +71,10 @@ automation:
   - id: lighting_power_restored
     alias: Lighting - power restored
     description: >-
-      When a room's bulbs get power back (turned on at the wall switch), run
-      the room's On button logic. Needs Zigbee2MQTT availability so unpowered
-      bulbs show as unavailable. List every room light here.
+      When bulbs get power back (turned on at the wall switch), hand them to
+      Adaptive Lighting with the On button logic, leaving the room's other
+      lights alone. Needs Zigbee2MQTT availability so unpowered bulbs show as
+      unavailable. List every room light here.
     mode: queued
     triggers:
       - trigger: state
@@ -105,11 +106,17 @@ automation:
           {{ now() - states.binary_sensor.zigbee2mqtt_bridge_connection_state.last_changed
              > timedelta(minutes=2) }}
     actions:
-      - action: script.lighting_button
-        data:
-          room: "{{ '' if trigger.id | regex_match('^[0-9]+$') else trigger.id }}"
-          light: "{{ trigger.entity_id }}"
-          button_action: power_on
+      - if: "{{ trigger.id | regex_match('^[0-9]+$') }}"
+        then:
+          - action: script.lighting_button
+            data:
+              light: "{{ trigger.entity_id }}"
+              button_action: power_on
+        else:
+          - action: script.lighting_button
+            data:
+              room: "{{ trigger.id }}"
+              button_action: power_on
 
   - id: lighting_dimmers_on_at_wall
     alias: Lighting - dimmers on at the wall
@@ -506,8 +513,20 @@ script:
               {{ {'branch': 'ignore'} }}
             {% endif %}
           {% elif button == 'on' %}
+            {% set adaptive = rooms[room].adaptive %}
             {% set fade_out = rooms[room].get('fade_out', []) %}
-            {% set ns = namespace(apply=rooms[room].adaptive, off=[]) %}
+            {% if kind == 'power' and light | default('') %}
+              {# Power restored: only the instance(s) of the light that got power #}
+              {% set has_light = namespace(sw=[]) %}
+              {% for sw in adaptive + fade_out %}
+                {% if light in (state_attr(sw, 'configuration') or {}).get('lights', []) %}
+                  {% set has_light.sw = has_light.sw + [sw] %}
+                {% endif %}
+              {% endfor %}
+              {% set adaptive = adaptive | select('in', has_light.sw) | list %}
+              {% set fade_out = fade_out | select('in', has_light.sw) | list %}
+            {% endif %}
+            {% set ns = namespace(apply=adaptive, off=[]) %}
             {% for sw in fade_out %}
               {% if state_attr(sw, 'brightness_pct') | float(0) > fade_out_pct %}
                 {% set ns.apply = ns.apply + [sw] %}
@@ -516,7 +535,7 @@ script:
                                          | select('is_state', 'on') | list %}
               {% endif %}
             {% endfor %}
-            {{ {'branch': 'adaptive', 'switches': rooms[room].adaptive + fade_out,
+            {{ {'branch': 'adaptive', 'switches': adaptive + fade_out,
                 'apply': ns.apply, 'off': ns.off} }}
           {% else %}
             {{ {'branch': 'scene', 'scene': rooms[room][button]} }}
