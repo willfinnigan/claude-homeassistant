@@ -75,6 +75,30 @@ script:
           entity_id: "{{ scene }}"
         data:
           transition: 2
+      # Mark the mode's lights as manually controlled so Adaptive Lighting
+      # leaves them alone, then send the scene once more for any bulb that
+      # missed the first command
+      - repeat:
+          for_each: >-
+            {{ integration_entities('adaptive_lighting') | select('match', 'switch[.]')
+               | reject('search', '_(sleep_mode|adapt_brightness|adapt_color)$') | list }}
+          sequence:
+            - variables:
+                lights: >-
+                  {{ (state_attr(repeat.item, 'configuration') or {}).get('lights', [])
+                     | select('in', state_attr(scene, 'entity_id') or [])
+                     | select('is_state', 'on') | list }}
+            - if: "{{ lights | count > 0 }}"
+              then:
+                - action: adaptive_lighting.set_manual_control
+                  data:
+                    entity_id: "{{ repeat.item }}"
+                    lights: "{{ lights }}"
+                    manual_control: true
+      - delay: "00:00:05"
+      - action: scene.turn_on
+        target:
+          entity_id: "{{ scene }}"
 
   lighting_back_to_normal:
     alias: Lighting - back to normal
