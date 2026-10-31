@@ -12,6 +12,11 @@ scene:
         brightness: 255
         color_mode: color_temp
         color_temp_kelvin: 4000
+      light.family_room_main_lights:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 4000
   - id: "family_room_cozy"
     name: Family room cozy
     icon: mdi:sofa
@@ -19,5 +24,27 @@ scene:
       light.family_room_lamp:
         state: "on"
         brightness: 153
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      light.family_room_main_lights:
+        state: "off"
+  # The main lights alone, for the tap dial (room family_room_main): Up is
+  # full, Down is warm and dim
+  - id: "family_room_main_bright"
+    name: Family room main bright
+    icon: mdi:brightness-7
+    entities:
+      light.family_room_main_lights:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 4000
+  - id: "family_room_main_cozy"
+    name: Family room main cozy
+    icon: mdi:sofa
+    entities:
+      light.family_room_main_lights:
+        state: "on"
+        brightness: 64
         color_mode: color_temp
         color_temp_kelvin: 2000

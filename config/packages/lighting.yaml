@@ -26,7 +26,9 @@
 # it the two scenes, an Adaptive Lighting instance with its lights, add it to
 # `rooms` in script.lighting_button, `room_ids` in script.lighting_all_off and
 # a "<Room> lighting" sensor, add a trigger for its remote(s) to "Lighting -
-# remotes", and add the room to dashboards/home.yaml.
+# remotes", and add the room to dashboards/home.yaml. A remote for only some
+# of a room's lights gets its own key in `rooms` with its own two scenes
+# (e.g. family_room_main), but no sensor or all-off entry.
 
 automation:
   - id: lighting_remotes
@@ -53,7 +55,7 @@ automation:
         id: study
       - trigger: mqtt
         topic: zigbee2mqtt/Study hallway tap dial/action
-        id: study_hallway
+        id: family_room_main
       - trigger: mqtt
         topic: zigbee2mqtt/Dining room switch/action
         id: dining_room
@@ -84,6 +86,18 @@ automation:
           - light.dining_room_lamp
         from: unavailable
         to: "on"
+      # Bulbs in a group (not in any scene themselves): the id is the room
+      - trigger: state
+        entity_id:
+          - light.family_room_main_1
+          - light.family_room_main_2
+          - light.family_room_main_3
+          - light.family_room_main_4
+          - light.family_room_main_5
+          - light.family_room_main_6
+        from: unavailable
+        to: "on"
+        id: family_room_main
     conditions:
       # Not Zigbee2MQTT or Home Assistant starting up (everything comes back then)
       - condition: template
@@ -93,6 +107,7 @@ automation:
     actions:
       - action: script.lighting_button
         data:
+          room: "{{ '' if trigger.id | regex_match('^[0-9]+$') else trigger.id }}"
           light: "{{ trigger.entity_id }}"
           button_action: power_on
 
@@ -179,6 +194,7 @@ automation:
           - switch.adaptive_lighting_dining_room_wall_lights
           - switch.adaptive_lighting_bedroom
           - switch.adaptive_lighting_family_room
+          - switch.adaptive_lighting_family_room_main_lights
           - switch.adaptive_lighting_study
           - switch.adaptive_lighting_study_hallway
         tolerance: 1
@@ -420,6 +436,13 @@ script:
           down: scene.family_room_cozy
           adaptive:
             - switch.adaptive_lighting_family_room
+            - switch.adaptive_lighting_family_room_main_lights
+        # Part of a room: the family room main lights alone (tap dial)
+        family_room_main:
+          up: scene.family_room_main_bright
+          down: scene.family_room_main_cozy
+          adaptive:
+            - switch.adaptive_lighting_family_room_main_lights
         study:
           up: scene.study_bright
           down: scene.study_cozy

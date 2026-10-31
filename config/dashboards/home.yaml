@@ -160,6 +160,12 @@ views:
             name: Lamp
             grid_options:
               columns: 6
+          - type: tile
+            entity: light.family_room_main_lights
+            name: Main lights
+            icon: mdi:ceiling-light-multiple
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading

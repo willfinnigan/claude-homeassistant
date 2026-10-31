@@ -36,6 +36,19 @@ profiles:
     brightness_mode_time_light: -7200
     brightness_mode_time_dark: 18000
 
+  # Ceiling lights with colour (e.g. spots): full and neutral by day; from
+  # sunset (18:00 at the earliest) they warm like the lamps and dim to 20%
+  # over 3 h, but never turn themselves off.
+  ceiling:
+    min_brightness: 20
+    max_brightness: 100
+    min_color_temp: 2200
+    max_color_temp: 4000
+    min_sunset_time: "18:00:00"
+    max_sunrise_time: "07:00:00"
+    brightness_mode_time_light: 0
+    brightness_mode_time_dark: 10800
+
   # Main and wall lights (brightness only) on a fixed clock: full until
   # sunset_time minus brightness_mode_time_light, down to 1% by sunset_time
   # plus brightness_mode_time_dark. At 10% or below, On leaves them off and
@@ -74,6 +87,10 @@ instances:
     profile: lamp
     lights:
       - light.family_room_lamp
+  Family room main lights:
+    profile: ceiling
+    lights:
+      - light.family_room_main_lights   # Zigbee2MQTT group of the 6 spots
   Study:
     profile: lamp
     lights:
