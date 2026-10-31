@@ -44,6 +44,7 @@ This project uses **two separate exclude files** for different sync operations:
   - `packages/lighting.yaml` - switch lighting (On = Adaptive Lighting, Up =
     Bright, Down = Cozy, Off): the "Lighting - remotes", fade-out and sleep mode
     automations and `script.lighting_button` (all button logic)
+  - `packages/halloween.yaml` - whole-house Halloween scene (colour lights only)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
