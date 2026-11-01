@@ -28,15 +28,15 @@ views:
             heading: House
             icon: mdi:home-outline
           - type: tile
-            entity: script.lighting_morning
-            name: Morning lamps
-            icon: mdi:weather-sunset-up
+            entity: script.lighting_downstairs_lamps
+            name: Downstairs lamps
+            icon: mdi:lamps
             color: amber
             hide_state: true
-            tap_action: &morning
+            tap_action: &downstairs_lamps
               action: perform-action
-              perform_action: script.lighting_morning
-            icon_tap_action: *morning
+              perform_action: script.lighting_downstairs_lamps
+            icon_tap_action: *downstairs_lamps
             grid_options:
               columns: full
           - type: tile

@@ -319,19 +319,53 @@ script:
               mode: "off"
               manual: {}
 
-  lighting_morning:
-    alias: Lighting - morning lamps
+  lighting_downstairs_lamps:
+    alias: Lighting - downstairs lamps
     description: >-
       Turns on the dining room, family room and study lamps under Adaptive
-      Lighting (sleep mode's level before 06:00), leaving other lights alone.
-    icon: mdi:weather-sunset-up
+      Lighting (sleep mode's level before 06:00) and every other light off.
+    icon: mdi:lamps
     mode: single
     variables:
       lamps:
         switch.adaptive_lighting_dining_room: light.dining_room_lamp
         switch.adaptive_lighting_family_room: light.family_room_lamp
         switch.adaptive_lighting_study: light.study_lamp
+      room_ids:
+        - bedroom
+        - family_room
+        - study
+        - study_hallway
+        - dining_room
     sequence:
+      # Each room's Off (as its button would send it), without the lamps
+      - repeat:
+          for_each: "{{ room_ids }}"
+          sequence:
+            - action: script.lighting_button
+              data:
+                room: "{{ repeat.item }}"
+                button_action: off_press
+                dry_run: true
+              response_variable: off
+            - variables:
+                targets: >-
+                  {{ off.targets | reject('in', lamps.values() | list)
+                     | select('is_state', 'on') | list }}
+            - if: "{{ targets | count > 0 }}"
+              then:
+                - action: light.turn_off
+                  target:
+                    entity_id: "{{ targets }}"
+                  data:
+                    transition: 1
+      # Ends any special mode (packages/lighting_modes.yaml)
+      - if: "{{ states('sensor.lighting_mode') not in ['off', 'unknown', 'unavailable'] }}"
+        then:
+          - event: lighting_mode
+            event_data:
+              mode: "off"
+              manual: {}
       - action: switch.turn_on
         target:
           entity_id: "{{ lamps.keys() | list }}"
