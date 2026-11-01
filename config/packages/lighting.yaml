@@ -322,9 +322,8 @@ script:
   lighting_morning:
     alias: Lighting - morning lamps
     description: >-
-      Turns on the dining room, family room and study lamps at 2000 K with
-      Adaptive Lighting's brightness (sleep mode's level before 06:00),
-      leaving other lights alone. The colour stays until On or off.
+      Turns on the dining room, family room and study lamps under Adaptive
+      Lighting (sleep mode's level before 06:00), leaving other lights alone.
     icon: mdi:weather-sunset-up
     mode: single
     variables:
@@ -339,18 +338,18 @@ script:
       - repeat:
           for_each: "{{ lamps.items() | list }}"
           sequence:
-            # Clear anything a scene or dimming left. Setting only the colour
-            # pauses only the colour (pause_changed); brightness keeps adapting.
+            # Clear anything a scene or dimming left, then let Adaptive
+            # Lighting turn the lamp on
             - action: adaptive_lighting.set_manual_control
               data:
                 entity_id: "{{ repeat.item[0] }}"
                 lights: "{{ repeat.item[1] }}"
                 manual_control: false
-            - action: light.turn_on
-              target:
-                entity_id: "{{ repeat.item[1] }}"
+            - action: adaptive_lighting.apply
               data:
-                color_temp_kelvin: 2000
+                entity_id: "{{ repeat.item[0] }}"
+                lights: "{{ repeat.item[1] }}"
+                turn_on_lights: true
                 transition: 1
 
   lighting_button:
