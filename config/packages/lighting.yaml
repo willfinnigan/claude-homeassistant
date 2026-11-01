@@ -347,10 +347,10 @@ script:
                 room: "{{ repeat.item }}"
                 button_action: off_press
                 dry_run: true
-              response_variable: off
+              response_variable: room_off
             - variables:
                 targets: >-
-                  {{ off.targets | reject('in', lamps.values() | list)
+                  {{ room_off.targets | reject('in', lamps.values() | list)
                      | select('is_state', 'on') | list }}
             - if: "{{ targets | count > 0 }}"
               then:
