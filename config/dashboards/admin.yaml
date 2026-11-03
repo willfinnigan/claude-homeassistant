@@ -45,6 +45,7 @@ views:
               - sensor.family_room_switch_1_battery
               - sensor.study_hallway_tap_dial_battery
               - sensor.dining_room_switch_battery
+              - sensor.workshop_motion_battery
               - sensor.robovac_battery
               - sensor.robovac_2_battery
               - sensor.iphone_216_battery_level
@@ -78,6 +79,7 @@ views:
               - update.hallway_hue_motion_2
               - update.study_lamp
               - update.study_lamp_switch
+              - update.workshop_main_lights
               - update.study_hallway_tap_dial
               - update.study_hallway_wall_light_1
               - update.study_hallway_wall_light_2
