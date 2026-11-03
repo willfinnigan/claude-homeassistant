@@ -75,7 +75,10 @@ automation:
       Adaptive Lighting with the On button logic, leaving the room's other
       lights alone. Needs Zigbee2MQTT availability so unpowered bulbs show as
       unavailable. List every room light here.
-    mode: queued
+    # Parallel so one bulb's wait doesn't hold up the others; the script
+    # queues the commands
+    mode: parallel
+    max: 20
     triggers:
       - trigger: state
         entity_id:
@@ -92,7 +95,6 @@ automation:
           - light.family_room_main_5
           - light.family_room_main_6
         from: unavailable
-        to: "on"
     conditions:
       # Not Zigbee2MQTT or Home Assistant starting up (everything comes back then)
       - condition: template
@@ -100,6 +102,11 @@ automation:
           {{ now() - states.binary_sensor.zigbee2mqtt_bridge_connection_state.last_changed
              > timedelta(minutes=2) }}
     actions:
+      # A bulb that was off before the cut comes back as "off" (Zigbee2MQTT's
+      # last known state) and reports "on" a few seconds later
+      - wait_template: "{{ is_state(trigger.entity_id, 'on') }}"
+        timeout: "00:00:15"
+        continue_on_timeout: false
       # A bulb that has just got power is still starting up and can miss a
       # command sent straight away
       - delay: "00:00:03"
