@@ -66,3 +66,20 @@ scene:
       light.family_room_main_4: *main_cozy
       light.family_room_main_5: *main_cozy
       light.family_room_main_6: *main_cozy
+
+# The 6 main spots as a Home Assistant group for the dashboard tile. It sends
+# one command per spot (not a broadcast), and Adaptive Lighting sees changes
+# made through it as set by hand, so it leaves the brightness alone until the
+# next On or off. The Zigbee group (light.family_room_main_lights) can't do
+# either.
+light:
+  - platform: group
+    unique_id: family_room_main
+    name: Family room main
+    entities:
+      - light.family_room_main_1
+      - light.family_room_main_2
+      - light.family_room_main_3
+      - light.family_room_main_4
+      - light.family_room_main_5
+      - light.family_room_main_6

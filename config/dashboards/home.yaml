@@ -192,7 +192,7 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: light.family_room_main_lights
+            entity: light.family_room_main
             name: Main lights
             icon: mdi:ceiling-light-multiple
             grid_options:
