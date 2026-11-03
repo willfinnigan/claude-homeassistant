@@ -552,21 +552,12 @@ views:
                 entity: binary_sensor.workshop_motion_occupancy
                 name: Motion
           # Lights turn on with motion and off after the delay without it
-          # (packages/workshop.yaml)
+          # (packages/workshop.yaml; the delay is on the Admin dashboard)
           - type: tile
             entity: switch.workshop_main_lights
             name: Lights
             grid_options:
               columns: 6
-          - type: tile
-            entity: input_number.workshop_lights_off_delay
-            name: Off after
-            features:
-              - type: numeric-input
-                style: buttons
-            grid_options:
-              columns: 6
-              rows: 2
           - type: tile
             entity: input_boolean.workshop_lights_motion_paused
             name: Motion paused

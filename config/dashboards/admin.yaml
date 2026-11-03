@@ -127,5 +127,17 @@ views:
             entity: automation.lighting_sleep_mode
             name: Sleep mode
           - type: tile
+            entity: automation.workshop_lights_on_motion
+            name: Workshop motion lights
+          - type: tile
+            entity: input_number.workshop_lights_off_delay
+            name: Workshop lights off after
+            features:
+              - type: numeric-input
+                style: buttons
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
             entity: automation.monthly_backup
             name: Monthly backup
