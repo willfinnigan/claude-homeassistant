@@ -30,7 +30,7 @@ of up), so:
 | Under the stairs (St) | `under_the_stairs` | none | | | Zigbee2MQTT coordinator, multi-sensor |
 | Utility room | `utility` | window (SSW), back door (ESE) | | | Utility room multi-sensor |
 | WC | – | none | | | |
-| Workshop | – | doors (WNW) | | | |
+| Workshop | `workshop` | doors (WNW) | Workshop main lights (Sonoff ZBMINIR2 behind the wall switch) | wall switch | Workshop motion (Aqara, lux) |
 
 ## Upstairs (HA floor: Upstairs)
 
