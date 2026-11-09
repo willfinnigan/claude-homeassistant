@@ -145,3 +145,15 @@ views:
           - type: tile
             entity: automation.monthly_backup
             name: Monthly backup
+          - type: tile
+            entity: automation.dehumidifier_tank_full_alert
+            name: Dehumidifier tank full alert
+          - type: tile
+            entity: input_number.dehumidifier_tank_full_humidity
+            name: Tank full alert above
+            features:
+              - type: numeric-input
+                style: buttons
+            grid_options:
+              columns: 6
+              rows: 2

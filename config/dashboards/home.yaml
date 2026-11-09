@@ -637,6 +637,75 @@ views:
             entity: sensor.under_stairs_cupboard_multi_sensor_humidity
             name: Under the stairs
       - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Dehumidifier (under the stairs)
+            icon: mdi:air-humidifier
+          - type: conditional
+            conditions:
+              - condition: state
+                entity: binary_sensor.under_stairs_cupboard_dehumidifier_tank_full
+                state: "on"
+            card:
+              type: markdown
+              content: >-
+                ⚠️ **Tank full?** The dehumidifier has stopped drying while the
+                cupboard is humid. Empty the tank.
+          - type: tile
+            entity: sensor.under_stairs_cupboard_dehumidifier_status
+            name: Status
+          - type: tile
+            entity: sensor.under_stairs_cupboard_multi_sensor_humidity
+            name: Humidity
+          - type: tile
+            entity: sensor.under_stairs_cupboard_dehumidifier_power
+            name: Power
+          - type: statistic
+            entity: sensor.under_stairs_cupboard_dehumidifier_energy
+            name: This week
+            stat_type: change
+            period:
+              calendar:
+                period: week
+          - type: tile
+            entity: switch.under_stairs_cupboard_dehumidifier
+            name: Plug
+          - type: history-graph
+            title: Humidity and dehumidifier, last 48 hours
+            hours_to_show: 48
+            grid_options:
+              columns: full
+            entities:
+              - entity: sensor.under_stairs_cupboard_multi_sensor_humidity
+                name: Humidity
+              - entity: sensor.under_stairs_cupboard_dehumidifier_status
+                name: Dehumidifier
+          - type: statistics-graph
+            title: Energy per week
+            entities:
+              - entity: sensor.under_stairs_cupboard_dehumidifier_energy
+                name: Dehumidifier
+            stat_types:
+              - change
+            period: week
+            days_to_show: 91
+            chart_type: bar
+            grid_options:
+              columns: full
+          - type: statistics-graph
+            title: Energy per month, last year
+            entities:
+              - entity: sensor.under_stairs_cupboard_dehumidifier_energy
+                name: Dehumidifier
+            stat_types:
+              - change
+            period: month
+            days_to_show: 365
+            chart_type: bar
+            grid_options:
+              columns: full
+      - type: grid
         cards:
           - type: heading
             heading: Garden

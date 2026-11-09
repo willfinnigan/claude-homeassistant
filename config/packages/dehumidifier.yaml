@@ -1,0 +1,98 @@
+# Under-stairs cupboard dehumidifier (package), on a SmartThings power-meter
+# plug. Its own humidistat decides when it dries; the plug only tells us what
+# it is doing from the power it draws: about 320 W drying (compressor), about
+# 40 W fan only, near 0 W stopped.
+#
+# Tank full: the dehumidifier stops drying when its tank fills, so the
+# cupboard gets damper. A full tank is assumed when the plug is on, the
+# compressor has not run for 30 minutes and the humidity is at or above the
+# alert level (above the dehumidifier's own 65-70% target, or it fires when
+# the dehumidifier is simply satisfied).
+
+input_number:
+  dehumidifier_tank_full_humidity:
+    name: Dehumidifier tank full alert humidity
+    icon: mdi:water-percent-alert
+    min: 50
+    max: 90
+    step: 1
+    unit_of_measurement: "%"
+    mode: box
+    # No initial: the value set in Admin survives restarts (75%, above the
+    # dehumidifier's own 65-70% target, which its own sensor measures)
+
+template:
+  - sensor:
+      - name: Under stairs cupboard dehumidifier status
+        unique_id: under_stairs_cupboard_dehumidifier_status
+        icon: mdi:air-humidifier
+        device_class: enum
+        state: >-
+          {% set power = states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0) %}
+          {% if not is_state('switch.under_stairs_cupboard_dehumidifier', 'on') %}Off
+          {% elif is_state('binary_sensor.under_stairs_cupboard_dehumidifier_tank_full', 'on') %}Tank full
+          {% elif power >= 150 %}Drying
+          {% elif power >= 5 %}Fan only
+          {% else %}Stopped
+          {% endif %}
+        attributes:
+          options: "{{ ['Off', 'Drying', 'Fan only', 'Stopped', 'Tank full'] }}"
+  - binary_sensor:
+      - name: Under stairs cupboard dehumidifier tank full
+        unique_id: under_stairs_cupboard_dehumidifier_tank_full
+        device_class: problem
+        icon: mdi:cup-water
+        delay_on:
+          minutes: 30
+        availability: >-
+          {{ has_value('sensor.under_stairs_cupboard_multi_sensor_humidity')
+             and has_value('sensor.under_stairs_cupboard_dehumidifier_power') }}
+        state: >-
+          {{ is_state('switch.under_stairs_cupboard_dehumidifier', 'on')
+             and states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0) < 150
+             and states('sensor.under_stairs_cupboard_multi_sensor_humidity') | float(0)
+                 >= states('input_number.dehumidifier_tank_full_humidity') | float(75) }}
+
+automation:
+  - id: dehumidifier_tank_full_alert
+    alias: Dehumidifier - tank full alert
+    description: >-
+      Phone notification when the under-stairs dehumidifier looks full (not
+      drying while the cupboard is humid); cleared once it dries again.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.under_stairs_cupboard_dehumidifier_tank_full
+        from: "off"
+        to: "on"
+        id: full
+      - trigger: state
+        entity_id: binary_sensor.under_stairs_cupboard_dehumidifier_tank_full
+        from: "on"
+        to: "off"
+        id: cleared
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: full
+            sequence:
+              - action: notify.mobile_app_iphone
+                data:
+                  title: Dehumidifier tank full?
+                  message: >-
+                    The under-stairs dehumidifier hasn't run for 30 minutes and
+                    the cupboard is at
+                    {{ states('sensor.under_stairs_cupboard_multi_sensor_humidity') | round(0) }}%
+                    humidity. Empty the tank.
+                  data:
+                    tag: dehumidifier_tank_full
+          - conditions:
+              - condition: trigger
+                id: cleared
+            sequence:
+              - action: notify.mobile_app_iphone
+                data:
+                  message: clear_notification
+                  data:
+                    tag: dehumidifier_tank_full
