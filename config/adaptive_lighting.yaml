@@ -90,7 +90,7 @@ instances:
       - light.family_room_lamp
   Family room main lights:
     profile: ceiling
-    max_brightness: 75
+    max_brightness: 50
     lights:
       # One by one, not their Zigbee group (group commands are rate-limited)
       - light.family_room_main_1
