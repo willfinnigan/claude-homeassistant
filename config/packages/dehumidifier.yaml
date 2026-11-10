@@ -44,9 +44,14 @@ template:
         icon: mdi:cup-water
         delay_on:
           minutes: 30
+        # Unavailable when the humidity is stale: Z2M only marks the battery
+        # sensor unavailable after 25 h, so a dead sensor keeps its last value.
+        # It reports on change and in an hourly-ish heartbeat.
         availability: >-
           {{ has_value('sensor.under_stairs_cupboard_multi_sensor_humidity')
-             and has_value('sensor.under_stairs_cupboard_dehumidifier_power') }}
+             and has_value('sensor.under_stairs_cupboard_dehumidifier_power')
+             and now() - states.sensor.under_stairs_cupboard_multi_sensor_humidity.last_reported
+                 < timedelta(hours=2) }}
         state: >-
           {{ is_state('switch.under_stairs_cupboard_dehumidifier', 'on')
              and states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0) < 150
