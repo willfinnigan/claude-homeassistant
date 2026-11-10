@@ -197,6 +197,12 @@ views:
             icon: mdi:ceiling-light-multiple
             grid_options:
               columns: 6
+          - type: tile
+            entity: switch.family_room_cabinet_lights
+            name: Cabinet lights
+            icon: mdi:wall-sconce-flat
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading
