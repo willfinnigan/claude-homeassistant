@@ -23,28 +23,29 @@ defaults:
   brightness_mode: linear
 
 profiles:
-  # Lamps: colour warms to 2200 K by sunset (18:00 at the earliest); brightness
-  # stays at 100% until 2 h after sunset, then dims to 50% over 3 h. Brightness
-  # and colour share the sunset, so the dimming is offset from it.
+  # Lamps: warm white (3000 K) by day, warming to 2200 K by sunset (18:00 at
+  # the earliest); brightness stays at 100% until 2 h after sunset, then dims
+  # to 50% over 3 h. Brightness and colour share the sunset, so the dimming is
+  # offset from it.
   lamp:
     min_brightness: 50
     max_brightness: 100
     min_color_temp: 2200
-    max_color_temp: 4000
+    max_color_temp: 3000
     min_sunset_time: "18:00:00"
     max_sunrise_time: "07:00:00"
     brightness_mode_time_light: -7200
     brightness_mode_time_dark: 18000
 
-  # Ceiling lights with colour (e.g. spots): full and neutral by day; they warm
-  # like the lamps by sunset (18:00 at the earliest) and dim from 30 min
-  # before it to 20% 3 h after it (about 70% by 18:45), but never turn
-  # themselves off.
+  # Ceiling lights with colour (e.g. spots): full and warm white (3000 K) by
+  # day; they warm like the lamps by sunset (18:00 at the earliest) and dim
+  # from 30 min before it to 20% 3 h after it (about 70% by 18:45), but never
+  # turn themselves off.
   ceiling:
     min_brightness: 20
     max_brightness: 100
     min_color_temp: 2200
-    max_color_temp: 4000
+    max_color_temp: 3000
     min_sunset_time: "18:00:00"
     max_sunrise_time: "07:00:00"
     brightness_mode_time_light: 1800
