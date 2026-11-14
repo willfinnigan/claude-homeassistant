@@ -588,6 +588,26 @@ views:
       - type: grid
         cards:
           - type: heading
+            heading: Heating
+            icon: mdi:radiator
+          - type: tile
+            entity: climate.study_study
+            name: Study
+            features:
+              - type: target-temperature
+          - type: tile
+            entity: climate.living_room_living_room
+            name: Living room
+            features:
+              - type: target-temperature
+          - type: tile
+            entity: climate.utility_room_utility_room
+            name: Utility
+            features:
+              - type: target-temperature
+      - type: grid
+        cards:
+          - type: heading
             heading: Indoors
             icon: mdi:home-thermometer
           - type: tile

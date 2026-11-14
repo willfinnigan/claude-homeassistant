@@ -1,0 +1,121 @@
+# Zigbee battery sensor health (package): phone alerts when a battery sensor
+# drops off the network or its battery runs low.
+#
+# Drop-outs: Zigbee2MQTT marks a battery device unavailable when it has not
+# been heard from for 180 minutes (availability.passive.timeout in
+# /config/zigbee2mqtt/configuration.yaml). Every sensor listed under "Dropped
+# off" reports at least hourly, so 3 hours of silence means it has lost its
+# connection or its battery. The Hue remotes only send when pressed, so they
+# keep a per-device 25-hour timeout there and are not listed here. A device's
+# battery entity stands in for the whole device: all of its entities go
+# unavailable together.
+#
+# New battery sensors must be added here by hand.
+
+automation:
+  - id: sensor_health_dropped_off
+    alias: Sensor health - dropped off
+    description: >-
+      Phone alert when a Zigbee battery sensor has been unavailable for 15
+      minutes; the alert is cleared when it comes back.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: &dropout_sensors
+          - sensor.living_room_multi_sensor_battery
+          - sensor.bedroom_multi_sensor_battery
+          - sensor.kitchen_multi_sensor_battery
+          - sensor.under_stairs_cupboard_multi_sensor_battery
+          - sensor.utility_room_multi_sensor_battery
+          - sensor.family_room_multi_sensor_battery
+          - sensor.hallway_hue_motion_battery
+          - sensor.hallway_hue_motion_2_battery
+          - sensor.workshop_motion_battery
+          - sensor.0x00158d0002f910d8_battery
+          - sensor.0x00158d0003120fbd_battery
+          - sensor.0x00158d000312deb3_battery
+          - sensor.eucalyptus_1_battery
+          - sensor.eucalyptus_2_battery
+          - sensor.front_garden_1_battery
+          - sensor.dining_room_switch_battery
+        to: unavailable
+        for:
+          minutes: 15
+        id: dropped
+      - trigger: state
+        entity_id: *dropout_sensors
+        from: unavailable
+        id: back
+    variables:
+      device: >-
+        {{ device_attr(trigger.entity_id, 'name_by_user')
+           or device_attr(trigger.entity_id, 'name')
+           or trigger.entity_id }}
+      tag: "sensor_offline_{{ trigger.entity_id }}"
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: dropped
+            sequence:
+              - action: notify.mobile_app_iphone
+                data:
+                  title: Sensor offline
+                  message: >-
+                    {{ device }} hasn't reported for over 3 hours. It may need
+                    a new battery or re-pairing.
+                  data:
+                    tag: "{{ tag }}"
+          - conditions:
+              - condition: trigger
+                id: back
+              - condition: template
+                value_template: "{{ trigger.to_state.state not in ['unavailable', 'unknown'] }}"
+            sequence:
+              - action: notify.mobile_app_iphone
+                data:
+                  message: clear_notification
+                  data:
+                    tag: "{{ tag }}"
+
+  - id: sensor_health_low_battery
+    alias: Sensor health - low battery
+    description: Phone alert when a Zigbee battery device drops below 20%.
+    mode: queued
+    triggers:
+      - trigger: numeric_state
+        entity_id:
+          - sensor.living_room_multi_sensor_battery
+          - sensor.bedroom_multi_sensor_battery
+          - sensor.kitchen_multi_sensor_battery
+          - sensor.under_stairs_cupboard_multi_sensor_battery
+          - sensor.utility_room_multi_sensor_battery
+          - sensor.family_room_multi_sensor_battery
+          - sensor.hallway_hue_motion_battery
+          - sensor.hallway_hue_motion_2_battery
+          - sensor.workshop_motion_battery
+          - sensor.0x00158d0002f910d8_battery
+          - sensor.0x00158d0003120fbd_battery
+          - sensor.0x00158d000312deb3_battery
+          - sensor.eucalyptus_1_battery
+          - sensor.eucalyptus_2_battery
+          - sensor.front_garden_1_battery
+          - sensor.dining_room_switch_battery
+          - sensor.bedroom_switch_battery
+          - sensor.bedroom_switch_2_battery
+          - sensor.family_room_switch_1_battery
+          - sensor.study_lamp_switch_battery
+          - sensor.study_hallway_tap_dial_battery
+          - sensor.0x0017880103a51fa4_battery
+        below: 20
+    actions:
+      - action: notify.mobile_app_iphone
+        data:
+          title: Battery low
+          message: >-
+            {{ device_attr(trigger.entity_id, 'name_by_user')
+               or device_attr(trigger.entity_id, 'name')
+               or trigger.entity_id }}
+            is at {{ trigger.to_state.state | round(0) }}% battery.
+          data:
+            tag: "battery_low_{{ trigger.entity_id }}"

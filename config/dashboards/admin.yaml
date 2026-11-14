@@ -65,7 +65,6 @@ views:
               - update.mosquitto_broker_update
               - update.file_editor_update
               - update.terminal_ssh_update
-              - update.hacs_update
               - update.comfortable_environment_card_update
               - update.eufy_robovac_mqtt_update
               - update.surepetcare_update
