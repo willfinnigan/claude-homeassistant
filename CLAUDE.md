@@ -46,7 +46,8 @@ This project uses **two separate exclude files** for different sync operations:
     automations and `script.lighting_button` (all button logic)
   - `packages/lighting_modes.yaml` - special modes: `script.lighting_mode` saves
     the lights and turns on a mode scene from `packages/modes/<mode>.yaml`
-    (e.g. Halloween); `script.lighting_back_to_normal` restores them
+    (e.g. Halloween); `script.lighting_back_to_normal` restores them. Mode
+    buttons go on the Fun view of `dashboards/home.yaml`
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,

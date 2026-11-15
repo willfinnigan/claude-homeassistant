@@ -39,21 +39,7 @@ views:
             icon_tap_action: *downstairs_lamps
             grid_options:
               columns: full
-          - type: tile
-            entity: scene.halloween
-            name: Halloween
-            icon: mdi:halloween
-            color: deep-orange
-            hide_state: true
-            tap_action: &halloween
-              action: perform-action
-              perform_action: script.lighting_mode
-              data:
-                scene: scene.halloween
-            icon_tap_action: *halloween
-            grid_options:
-              columns: full
-          # Shown only while a special mode is on
+          # Shown only while a special mode is on (modes live on the Fun view)
           - type: tile
             entity: script.lighting_back_to_normal
             name: Back to normal
@@ -579,6 +565,49 @@ views:
             name: Soundbar
             grid_options:
               columns: 6
+  # Fun scenes: special lighting modes (packages/modes/<mode>.yaml), turned on
+  # via script.lighting_mode, which saves the lights for "Back to normal".
+  - title: Fun
+    path: fun
+    icon: mdi:party-popper
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Fun scenes
+            icon: mdi:party-popper
+          - type: tile
+            entity: scene.halloween
+            name: Halloween
+            icon: mdi:halloween
+            color: deep-orange
+            hide_state: true
+            tap_action: &halloween
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.halloween
+            icon_tap_action: *halloween
+            grid_options:
+              columns: full
+          - type: tile
+            entity: script.lighting_back_to_normal
+            name: Back to normal
+            icon: mdi:restore
+            color: green
+            hide_state: true
+            tap_action: &fun_back_to_normal
+              action: perform-action
+              perform_action: script.lighting_back_to_normal
+            icon_tap_action: *fun_back_to_normal
+            grid_options:
+              columns: full
+            visibility:
+              - condition: state
+                entity: sensor.lighting_mode
+                state_not: "off"
   - title: Climate
     path: climate
     icon: mdi:thermometer
