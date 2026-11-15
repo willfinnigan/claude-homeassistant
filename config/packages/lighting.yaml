@@ -62,11 +62,27 @@ automation:
         # Command mode sends generic actions (on, brightness_step_up, ...)
         variables:
           action_prefix: "tuya_cmd_"
+      # Family room wall switch (SONOFF MINI Duo) gang 2: L2 is detached so
+      # the hallway bulbs keep power and the rocker only sends toggle_l2.
+      # Toggle: Off if any of the room's lights are on, otherwise On.
+      - trigger: mqtt
+        topic: zigbee2mqtt/Family room wall switch/action
+        payload: toggle_l2
+        id: study_hallway
+        variables:
+          toggle_lights:
+            - light.study_hallway_wall_light_1
+            - light.study_hallway_wall_light_2
     actions:
       - action: script.lighting_button
         data:
           room: "{{ trigger.id }}"
-          button_action: "{{ action_prefix | default('') ~ trigger.payload }}"
+          button_action: >-
+            {% if toggle_lights is defined %}
+              {{ 'off_press' if toggle_lights | select('is_state', 'on') | list | count > 0 else 'on_press' }}
+            {% else %}
+              {{ action_prefix | default('') ~ trigger.payload }}
+            {% endif %}
 
   - id: lighting_power_restored
     alias: Lighting - power restored

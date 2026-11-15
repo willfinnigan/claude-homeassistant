@@ -73,7 +73,7 @@ views:
               - update.bedroom_switch_2
               - update.dining_room_lamp
               - update.family_room_lamp
-              - update.family_room_cabinet_lights
+              - update.family_room_wall_switch
               - update.family_room_switch_1
               - update.hallway_hue_motion
               - update.hallway_hue_motion_2
