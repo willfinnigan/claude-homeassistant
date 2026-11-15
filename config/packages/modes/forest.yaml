@@ -1,0 +1,49 @@
+# Forest mode (package): leafy greens and moss with a warm amber glow, every
+# other light off.
+# Turned on through script.lighting_mode so that "Back to normal" restores
+# the house (packages/lighting_modes.yaml).
+scene:
+  - id: "forest"
+    name: "Forest"
+    icon: mdi:pine-tree-variant
+    entities:
+      # Family room: spots leaf, fern and moss greens, lamp sunbeam
+      light.family_room_main_1: &leaf
+        state: "on"
+        brightness: 160
+        color_mode: xy
+        xy_color: [0.3, 0.6]
+      light.family_room_main_2: &fern
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.2, 0.62]
+      light.family_room_main_3: &moss
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.38, 0.52]
+      light.family_room_main_4: *leaf
+      light.family_room_main_5: *fern
+      light.family_room_main_6: *moss
+      light.family_room_lamp: &sunbeam
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.56, 0.41]
+      # Dining room: lamp moss; the main and wall lights have no colour
+      light.dining_room_lamp: *moss
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *sunbeam
+      light.study_hallway_wall_light_1: *fern
+      light.study_hallway_wall_light_2: *leaf
+      # Bedroom: a dim fern
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 60
+        color_mode: xy
+        xy_color: [0.2, 0.62]

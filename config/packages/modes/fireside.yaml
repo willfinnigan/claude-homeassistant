@@ -1,0 +1,51 @@
+# Fireside mode (package): deep oranges and ember reds, the dining room's plain
+# lights low.
+# Turned on through script.lighting_mode so that "Back to normal" restores
+# the house (packages/lighting_modes.yaml).
+scene:
+  - id: "fireside"
+    name: "Fireside"
+    icon: mdi:fireplace
+    entities:
+      # Family room: spots ember, flame and amber, lamp candle
+      light.family_room_main_1: &ember
+        state: "on"
+        brightness: 130
+        color_mode: xy
+        xy_color: [0.66, 0.33]
+      light.family_room_main_2: &flame
+        state: "on"
+        brightness: 160
+        color_mode: xy
+        xy_color: [0.62, 0.36]
+      light.family_room_main_3: &amber
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.56, 0.41]
+      light.family_room_main_4: *ember
+      light.family_room_main_5: *flame
+      light.family_room_main_6: *amber
+      light.family_room_lamp: &candle
+        state: "on"
+        brightness: 120
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      # Dining room: lamp flame; the main and wall lights (no colour) low
+      light.dining_room_lamp: *flame
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 40
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 70
+      # Study and its hallway
+      light.study_lamp: *candle
+      light.study_hallway_wall_light_1: *ember
+      light.study_hallway_wall_light_2: *amber
+      # Bedroom: a dim ember
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 60
+        color_mode: xy
+        xy_color: [0.66, 0.33]

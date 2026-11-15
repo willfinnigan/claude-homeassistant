@@ -1,0 +1,48 @@
+# Valentine's mode (package): reds and pinks, every other light off.
+# Turned on through script.lighting_mode so that "Back to normal" restores
+# the house (packages/lighting_modes.yaml).
+scene:
+  - id: "valentines"
+    name: "Valentine's"
+    icon: mdi:heart
+    entities:
+      # Family room: spots alternate red and pink, lamp rose
+      light.family_room_main_1: &red
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.68, 0.31]
+      light.family_room_main_2: &pink
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.47, 0.24]
+      light.family_room_main_3: *red
+      light.family_room_main_4: *pink
+      light.family_room_main_5: *red
+      light.family_room_main_6: *pink
+      light.family_room_lamp: &rose
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.55, 0.28]
+      # Dining room: lamp red; the main and wall lights have no colour
+      light.dining_room_lamp: *red
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: &blush
+        state: "on"
+        brightness: 120
+        color_mode: xy
+        xy_color: [0.42, 0.3]
+      light.study_hallway_wall_light_1: *rose
+      light.study_hallway_wall_light_2: *pink
+      # Bedroom: a dim red
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 70
+        color_mode: xy
+        xy_color: [0.68, 0.31]

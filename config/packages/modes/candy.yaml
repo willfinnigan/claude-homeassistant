@@ -1,0 +1,53 @@
+# Candy mode (package): soft pastels: pink, lavender, mint, lemon and baby
+# blue, every other light off.
+# Turned on through script.lighting_mode so that "Back to normal" restores
+# the house (packages/lighting_modes.yaml).
+scene:
+  - id: "candy"
+    name: "Candy"
+    icon: mdi:candy
+    entities:
+      # Family room: spots pink, lavender, mint, lemon and baby blue, lamp lavender
+      light.family_room_main_1: &pink
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.4, 0.3]
+      light.family_room_main_2: &lavender
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.28, 0.24]
+      light.family_room_main_3: &mint
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.27, 0.4]
+      light.family_room_main_4: &lemon
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.4, 0.42]
+      light.family_room_main_5: &baby_blue
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.24, 0.27]
+      light.family_room_main_6: *pink
+      light.family_room_lamp: *lavender
+      # Dining room: lamp mint; the main and wall lights have no colour
+      light.dining_room_lamp: *mint
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *lemon
+      light.study_hallway_wall_light_1: *baby_blue
+      light.study_hallway_wall_light_2: *pink
+      # Bedroom: a dim pink
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 80
+        color_mode: xy
+        xy_color: [0.4, 0.3]

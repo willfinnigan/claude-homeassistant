@@ -1,0 +1,49 @@
+# Galaxy mode (package): deep blues, violet and magenta, every other light
+# off.
+# Turned on through script.lighting_mode so that "Back to normal" restores
+# the house (packages/lighting_modes.yaml).
+scene:
+  - id: "galaxy"
+    name: "Galaxy"
+    icon: mdi:creation
+    entities:
+      # Family room: spots deep blue, violet and magenta, lamp star
+      light.family_room_main_1: &deep_blue
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.14, 0.08]
+      light.family_room_main_2: &violet
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.2, 0.08]
+      light.family_room_main_3: &magenta
+        state: "on"
+        brightness: 130
+        color_mode: xy
+        xy_color: [0.38, 0.16]
+      light.family_room_main_4: *deep_blue
+      light.family_room_main_5: *violet
+      light.family_room_main_6: *magenta
+      light.family_room_lamp: &star
+        state: "on"
+        brightness: 90
+        color_mode: xy
+        xy_color: [0.17, 0.25]
+      # Dining room: lamp violet; the main and wall lights have no colour
+      light.dining_room_lamp: *violet
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *magenta
+      light.study_hallway_wall_light_1: *deep_blue
+      light.study_hallway_wall_light_2: *violet
+      # Bedroom: a dim violet
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 60
+        color_mode: xy
+        xy_color: [0.2, 0.08]

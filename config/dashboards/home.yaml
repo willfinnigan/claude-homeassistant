@@ -649,6 +649,90 @@ views:
             grid_options:
               columns: 6
           - type: tile
+            entity: scene.aurora
+            name: "Aurora"
+            icon: mdi:aurora
+            color: teal
+            hide_state: true
+            tap_action: &aurora
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.aurora
+            icon_tap_action: *aurora
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.fireside
+            name: "Fireside"
+            icon: mdi:fireplace
+            color: deep-orange
+            hide_state: true
+            tap_action: &fireside
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.fireside
+            icon_tap_action: *fireside
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.galaxy
+            name: "Galaxy"
+            icon: mdi:creation
+            color: indigo
+            hide_state: true
+            tap_action: &galaxy
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.galaxy
+            icon_tap_action: *galaxy
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.forest
+            name: "Forest"
+            icon: mdi:pine-tree-variant
+            color: green
+            hide_state: true
+            tap_action: &forest
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.forest
+            icon_tap_action: *forest
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.candy
+            name: "Candy"
+            icon: mdi:candy
+            color: pink
+            hide_state: true
+            tap_action: &candy
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.candy
+            icon_tap_action: *candy
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.valentine_s
+            name: "Valentine's"
+            icon: mdi:heart
+            color: red
+            hide_state: true
+            tap_action: &valentine_s
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.valentine_s
+            icon_tap_action: *valentine_s
+            grid_options:
+              columns: 6
+          - type: tile
             entity: script.lighting_back_to_normal
             name: Back to normal
             icon: mdi:restore
