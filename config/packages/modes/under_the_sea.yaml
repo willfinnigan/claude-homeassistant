@@ -1,0 +1,48 @@
+# Under the sea mode (package): blues, teals and aqua, every other light off.
+# Turned on through script.lighting_mode so that "Back to normal" restores the
+# house (packages/lighting_modes.yaml).
+scene:
+  - id: "under_the_sea"
+    name: Under the sea
+    icon: mdi:fish
+    entities:
+      # Family room: spots in deep blue, teal and aqua, lamp sea green
+      light.family_room_main_1: &deep_blue
+        state: "on"
+        brightness: 140
+        color_mode: xy
+        xy_color: [0.14, 0.08]
+      light.family_room_main_2: &teal
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.16, 0.33]
+      light.family_room_main_3: &aqua
+        state: "on"
+        brightness: 160
+        color_mode: xy
+        xy_color: [0.17, 0.25]
+      light.family_room_main_4: *deep_blue
+      light.family_room_main_5: *teal
+      light.family_room_main_6: *aqua
+      light.family_room_lamp: &sea_green
+        state: "on"
+        brightness: 130
+        color_mode: xy
+        xy_color: [0.2, 0.45]
+      # Dining room: lamp aqua; the main and wall lights have no colour
+      light.dining_room_lamp: *aqua
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *teal
+      light.study_hallway_wall_light_1: *deep_blue
+      light.study_hallway_wall_light_2: *sea_green
+      # Bedroom: a dim deep blue
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 70
+        color_mode: xy
+        xy_color: [0.14, 0.08]

@@ -1,0 +1,46 @@
+# Christmas mode (package): red and green spots, warm gold lamps and the
+# dining room's plain lights low. Turned on through script.lighting_mode so
+# that "Back to normal" restores the house (packages/lighting_modes.yaml).
+scene:
+  - id: "christmas"
+    name: Christmas
+    icon: mdi:pine-tree
+    entities:
+      # Family room: spots alternate red and green, lamp gold
+      light.family_room_main_1: &red
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.68, 0.31]
+      light.family_room_main_2: &green
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.2, 0.65]
+      light.family_room_main_3: *red
+      light.family_room_main_4: *green
+      light.family_room_main_5: *red
+      light.family_room_main_6: *green
+      light.family_room_lamp: &gold
+        state: "on"
+        brightness: 160
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      # Dining room: lamp red; the main and wall lights (no colour) low
+      light.dining_room_lamp: *red
+      light.dining_room_main_lights:
+        state: "on"
+        brightness: 60
+      light.dining_room_wall_lights:
+        state: "on"
+        brightness: 90
+      # Study and its hallway
+      light.study_lamp: *gold
+      light.study_hallway_wall_light_1: *red
+      light.study_hallway_wall_light_2: *green
+      # Bedroom: a soft gold
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 90
+        color_mode: color_temp
+        color_temp_kelvin: 2000

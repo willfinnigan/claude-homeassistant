@@ -1,0 +1,60 @@
+# Party mode (package): every colour light a different bright colour, every
+# other light off. Turned on through script.lighting_mode so that "Back to
+# normal" restores the house (packages/lighting_modes.yaml).
+scene:
+  - id: "party"
+    name: Party
+    icon: mdi:party-popper
+    entities:
+      # Family room: the spots run round the rainbow, lamp magenta
+      light.family_room_main_1: &red
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.68, 0.31]
+      light.family_room_main_2: &orange
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.6, 0.38]
+      light.family_room_main_3: &yellow
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.44, 0.5]
+      light.family_room_main_4: &green
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.18, 0.69]
+      light.family_room_main_5: &blue
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.15, 0.06]
+      light.family_room_main_6: &purple
+        state: "on"
+        brightness: 220
+        color_mode: xy
+        xy_color: [0.25, 0.1]
+      light.family_room_lamp: &magenta
+        state: "on"
+        brightness: 200
+        color_mode: xy
+        xy_color: [0.4, 0.17]
+      # Dining room: lamp cyan; the main and wall lights have no colour
+      light.dining_room_lamp: &cyan
+        state: "on"
+        brightness: 200
+        color_mode: xy
+        xy_color: [0.16, 0.33]
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *orange
+      light.study_hallway_wall_light_1: *magenta
+      light.study_hallway_wall_light_2: *green
+      # Bedroom: purple
+      light.bedroom_lamp: *purple

@@ -591,7 +591,63 @@ views:
                 scene: scene.halloween
             icon_tap_action: *halloween
             grid_options:
-              columns: full
+              columns: 6
+          - type: tile
+            entity: scene.christmas
+            name: Christmas
+            icon: mdi:pine-tree
+            color: red
+            hide_state: true
+            tap_action: &christmas
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.christmas
+            icon_tap_action: *christmas
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.party
+            name: Party
+            icon: mdi:party-popper
+            color: pink
+            hide_state: true
+            tap_action: &party
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.party
+            icon_tap_action: *party
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.under_the_sea
+            name: Under the sea
+            icon: mdi:fish
+            color: blue
+            hide_state: true
+            tap_action: &under_the_sea
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.under_the_sea
+            icon_tap_action: *under_the_sea
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: scene.sunset
+            name: Sunset
+            icon: mdi:weather-sunset
+            color: orange
+            hide_state: true
+            tap_action: &sunset
+              action: perform-action
+              perform_action: script.lighting_mode
+              data:
+                scene: scene.sunset
+            icon_tap_action: *sunset
+            grid_options:
+              columns: 6
           - type: tile
             entity: script.lighting_back_to_normal
             name: Back to normal

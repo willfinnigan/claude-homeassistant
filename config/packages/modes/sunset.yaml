@@ -1,0 +1,48 @@
+# Sunset mode (package): oranges, pinks and purples, every other light off.
+# Turned on through script.lighting_mode so that "Back to normal" restores the
+# house (packages/lighting_modes.yaml).
+scene:
+  - id: "sunset"
+    name: Sunset
+    icon: mdi:weather-sunset
+    entities:
+      # Family room: spots in amber, coral and pink, lamp purple
+      light.family_room_main_1: &amber
+        state: "on"
+        brightness: 170
+        color_mode: xy
+        xy_color: [0.56, 0.41]
+      light.family_room_main_2: &coral
+        state: "on"
+        brightness: 160
+        color_mode: xy
+        xy_color: [0.6, 0.33]
+      light.family_room_main_3: &pink
+        state: "on"
+        brightness: 150
+        color_mode: xy
+        xy_color: [0.47, 0.24]
+      light.family_room_main_4: *amber
+      light.family_room_main_5: *coral
+      light.family_room_main_6: *pink
+      light.family_room_lamp: &purple
+        state: "on"
+        brightness: 130
+        color_mode: xy
+        xy_color: [0.28, 0.12]
+      # Dining room: lamp coral; the main and wall lights have no colour
+      light.dining_room_lamp: *coral
+      light.dining_room_main_lights:
+        state: "off"
+      light.dining_room_wall_lights:
+        state: "off"
+      # Study and its hallway
+      light.study_lamp: *pink
+      light.study_hallway_wall_light_1: *amber
+      light.study_hallway_wall_light_2: *purple
+      # Bedroom: a dim amber
+      light.bedroom_lamp:
+        state: "on"
+        brightness: 80
+        color_mode: xy
+        xy_color: [0.56, 0.41]
