@@ -89,13 +89,6 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Shopping list
-            icon: mdi:cart-outline
-          - type: todo-list
-            entity: todo.shopping_list
-      - type: grid
-        cards:
-          - type: heading
             heading: Family room
             icon: mdi:sofa
             badges:
