@@ -719,17 +719,17 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: scene.valentine_s
+            entity: scene.valentines
             name: "Valentine's"
             icon: mdi:heart
             color: red
             hide_state: true
-            tap_action: &valentine_s
+            tap_action: &valentines
               action: perform-action
               perform_action: script.lighting_mode
               data:
-                scene: scene.valentine_s
-            icon_tap_action: *valentine_s
+                scene: scene.valentines
+            icon_tap_action: *valentines
             grid_options:
               columns: 6
           - type: tile
