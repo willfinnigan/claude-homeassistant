@@ -83,6 +83,7 @@ instances:
     brightness_mode_time_dark: 3600
   Bedroom:
     profile: lamp
+    max_color_temp: 2500   # warmer than the other lamps by day
     lights:
       - light.bedroom_lamp
   Family room:
