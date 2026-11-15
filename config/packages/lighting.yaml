@@ -18,7 +18,8 @@
 # fade_out_pct or below, On leaves its lights off and "Lighting - fade-out
 # lights off" turns them off unless they were set by hand.
 #
-# Sleep mode (very dim and warm) is on from 01:00 to 06:00 in every room.
+# Sleep mode (very dim and warm) is on from 01:00 to 06:00 in every room, and
+# from 22:00 in the bedroom.
 #
 # Room scenes live in packages/rooms/<room>.yaml as scene.<room>_bright and
 # scene.<room>_cozy, assigned to the room's area, and list every light in the
@@ -223,10 +224,16 @@ automation:
     alias: Lighting - sleep mode
     description: >-
       Adaptive Lighting sleep mode (very dim, warm) in every room from 01:00 to
-      06:00. At 06:00 also hands any light left on manual control back to
-      Adaptive Lighting. Later this could follow a sleep prediction instead.
+      06:00, and in the bedroom from 22:00. At 06:00 also hands any light left
+      on manual control back to Adaptive Lighting. Later this could follow a
+      sleep prediction instead.
     mode: queued
     triggers:
+      - trigger: time
+        at: "22:00:00"
+        id: sleep
+        variables:
+          only: switch.adaptive_lighting_bedroom
       - trigger: time
         at: "01:00:00"
         id: sleep
@@ -243,7 +250,8 @@ automation:
         then:
           - action: switch.turn_on
             target:
-              entity_id: "{{ sleep_switches }}"
+              entity_id: >-
+                {{ [only ~ '_sleep_mode'] if only is defined else sleep_switches }}
         else:
           - action: switch.turn_off
             target:
