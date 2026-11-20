@@ -43,6 +43,9 @@ automation:
       stored_traces: 20
     triggers:
       - trigger: mqtt
+        topic: zigbee2mqtt/home_callies_room_switch/action
+        id: callie_s_room
+      - trigger: mqtt
         topic: zigbee2mqtt/Bedroom switch/action
         id: bedroom
       - trigger: mqtt
@@ -100,8 +103,10 @@ automation:
       - trigger: state
         entity_id:
           - light.bedroom_lamp
+          - light.home_callies_room_lamp
           - light.family_room_lamp
           - light.study_lamp
+          - light.home_study_bloom_lamp
           - light.study_hallway_wall_light_1
           - light.study_hallway_wall_light_2
           - light.dining_room_lamp
@@ -139,7 +144,7 @@ automation:
       wall dimmer press) as set by hand. Hand such a light to its fade-out
       instance unless that has dimmed to fade_out_pct or below, when the
       press is taken as wanting light and the level is left as it is. One
-      trigger per fade_out light, with its switch as the id.
+      trigger per light on a wall dimmer, with its switch as the id.
     mode: queued
     triggers:
       - trigger: state
@@ -152,6 +157,11 @@ automation:
         from: "off"
         to: "on"
         id: switch.adaptive_lighting_dining_room_wall_lights
+      - trigger: state
+        entity_id: light.living_room_main_lights
+        from: "off"
+        to: "on"
+        id: switch.adaptive_lighting_living_room
     conditions:
       # Not turned on by a person in HA, a script or an automation
       - condition: template
@@ -165,6 +175,14 @@ automation:
     actions:
       # Let the light report its on level first, so it is not taken as a dim
       - delay: "00:00:02"
+      # A second wall press may have switched it off during the wait. Do not
+      # clear manual control or apply a queued adaptation after that press.
+      - condition: template
+        value_template: >-
+          {{ is_state(trigger.entity_id, 'on')
+             and states[trigger.entity_id].last_changed == trigger.to_state.last_changed
+             and is_state(trigger.id, 'on')
+             and state_attr(trigger.id, 'brightness_pct') | float(0) > 10 }}
       - action: adaptive_lighting.set_manual_control
         data:
           entity_id: "{{ trigger.id }}"
@@ -214,10 +232,12 @@ automation:
           - switch.adaptive_lighting_dining_room_main_lights
           - switch.adaptive_lighting_dining_room_wall_lights
           - switch.adaptive_lighting_bedroom
+          - switch.adaptive_lighting_callie_s_room
           - switch.adaptive_lighting_family_room
           - switch.adaptive_lighting_family_room_main_lights
           - switch.adaptive_lighting_study
           - switch.adaptive_lighting_study_hallway
+          - switch.adaptive_lighting_living_room
         tolerance: 1
 
   - id: lighting_sleep_mode
@@ -300,6 +320,10 @@ template:
             {% endfor %}
             {{ ns.name }}
           {% endif %}
+      - name: "Callie's room lighting"
+        unique_id: callie_s_room_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
       - name: Family room lighting
         unique_id: family_room_lighting
         icon: mdi:lightbulb-group
@@ -316,6 +340,10 @@ template:
         unique_id: dining_room_lighting
         icon: mdi:lightbulb-group
         state: *room_lighting
+      - name: Living room lighting
+        unique_id: living_room_lighting
+        icon: mdi:lightbulb-group
+        state: *room_lighting
 
 script:
   lighting_all_off:
@@ -326,10 +354,12 @@ script:
     variables:
       room_ids:
         - bedroom
+        - callie_s_room
         - family_room
         - study
         - study_hallway
         - dining_room
+        - living_room
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
@@ -359,15 +389,21 @@ script:
     mode: single
     variables:
       lamps:
-        switch.adaptive_lighting_dining_room: light.dining_room_lamp
-        switch.adaptive_lighting_family_room: light.family_room_lamp
-        switch.adaptive_lighting_study: light.study_lamp
+        switch.adaptive_lighting_dining_room:
+          - light.dining_room_lamp
+        switch.adaptive_lighting_family_room:
+          - light.family_room_lamp
+        switch.adaptive_lighting_study:
+          - light.study_lamp
+          - light.home_study_bloom_lamp
       room_ids:
         - bedroom
+        - callie_s_room
         - family_room
         - study
         - study_hallway
         - dining_room
+        - living_room
     sequence:
       # Each room's Off (as its button would send it), without the lamps
       - repeat:
@@ -381,7 +417,7 @@ script:
               response_variable: room_off
             - variables:
                 targets: >-
-                  {{ room_off.targets | reject('in', lamps.values() | list)
+                  {{ room_off.targets | reject('in', lamps.values() | sum(start=[]))
                      | select('is_state', 'on') | list }}
             - if: "{{ targets | count > 0 }}"
               then:
@@ -497,6 +533,11 @@ script:
       # broadcast, all at once. Group commands are rate-limited, so nothing
       # else uses them.
       rooms:
+        callie_s_room:
+          up: scene.callie_s_room_bright
+          down: scene.callie_s_room_cozy
+          adaptive:
+            - switch.adaptive_lighting_callie_s_room
         bedroom:
           up: scene.bedroom_bright
           down: scene.bedroom_cozy
@@ -535,6 +576,12 @@ script:
           fade_out:
             - switch.adaptive_lighting_dining_room_main_lights
             - switch.adaptive_lighting_dining_room_wall_lights
+        # Wall dimmer only (no remote); used by the dashboard
+        living_room:
+          up: scene.living_room_bright
+          down: scene.living_room_cozy
+          adaptive:
+            - switch.adaptive_lighting_living_room
       transition: 0.4
       # A fade-out instance at or below this brightness keeps its lights off
       # (the same threshold is in "Lighting - fade-out lights off")

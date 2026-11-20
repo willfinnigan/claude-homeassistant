@@ -39,6 +39,7 @@ scene:
         state: "off"
       # Study and its hallway
       light.study_lamp: *sunbeam
+      light.home_study_bloom_lamp: *sunbeam
       light.study_hallway_wall_light_1: *fern
       light.study_hallway_wall_light_2: *leaf
       # Bedroom: a dim fern

@@ -12,11 +12,21 @@ scene:
         brightness: 255
         color_mode: color_temp
         color_temp_kelvin: 4000
+      light.home_study_bloom_lamp:
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 4000
   - id: "study_cozy"
     name: Study cozy
     icon: mdi:sofa
     entities:
       light.study_lamp:
+        state: "on"
+        brightness: 153
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      light.home_study_bloom_lamp:
         state: "on"
         brightness: 153
         color_mode: color_temp

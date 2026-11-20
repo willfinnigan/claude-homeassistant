@@ -38,6 +38,7 @@ scene:
         brightness: 120
         color_mode: xy
         xy_color: [0.42, 0.3]
+      light.home_study_bloom_lamp: *blush
       light.study_hallway_wall_light_1: *rose
       light.study_hallway_wall_light_2: *pink
       # Bedroom: a dim red

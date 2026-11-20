@@ -39,6 +39,7 @@ scene:
         state: "off"
       # Study and its hallway
       light.study_lamp: *purple
+      light.home_study_bloom_lamp: *purple
       light.study_hallway_wall_light_1: *green
       light.study_hallway_wall_light_2: *teal
       # Bedroom: a dim teal

@@ -36,6 +36,7 @@ views:
               - sensor.hallway_hue_motion_battery
               - sensor.hallway_hue_motion_2_battery
               - sensor.bedroom_switch_battery
+              - sensor.home_callies_room_switch_battery
               - sensor.bedroom_switch_2_battery
               - sensor.family_room_multi_sensor_battery
               - sensor.eucalyptus_1_battery
@@ -69,6 +70,8 @@ views:
               - update.eufy_robovac_mqtt_update
               - update.surepetcare_update
               - update.bedroom_lamp
+              - update.home_callies_room_lamp
+              - update.home_callies_room_switch
               - update.bedroom_switch
               - update.bedroom_switch_2
               - update.dining_room_lamp
@@ -78,6 +81,7 @@ views:
               - update.hallway_hue_motion
               - update.hallway_hue_motion_2
               - update.study_lamp
+              - update.home_study_bloom_lamp
               - update.study_lamp_switch
               - update.workshop_main_lights
               - update.study_hallway_tap_dial

@@ -106,7 +106,7 @@ automation:
           - sensor.family_room_switch_1_battery
           - sensor.study_lamp_switch_battery
           - sensor.study_hallway_tap_dial_battery
-          - sensor.0x0017880103a51fa4_battery
+          - sensor.home_callies_room_switch_battery
         below: 20
     actions:
       - action: notify.mobile_app_iphone

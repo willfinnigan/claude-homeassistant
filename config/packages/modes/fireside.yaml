@@ -41,6 +41,7 @@ scene:
         brightness: 70
       # Study and its hallway
       light.study_lamp: *candle
+      light.home_study_bloom_lamp: *candle
       light.study_hallway_wall_light_1: *ember
       light.study_hallway_wall_light_2: *amber
       # Bedroom: a dim ember

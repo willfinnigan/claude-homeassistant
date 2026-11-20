@@ -1,0 +1,40 @@
+# Callie's Hue Go: Bright for daytime tasks, Cozy for bedtime and feeding.
+scene:
+- id: callie_s_room_bright
+  name: Callie's room bright
+  icon: mdi:brightness-7
+  entities:
+    light.home_callies_room_lamp:
+      state: 'on'
+      brightness: 255
+      color_mode: color_temp
+      color_temp_kelvin: 4000
+- id: callie_s_room_cozy
+  name: Callie's room cozy
+  icon: mdi:weather-night
+  entities:
+    light.home_callies_room_lamp:
+      state: 'on'
+      brightness: 13
+      color_mode: xy
+      xy_color:
+      - 0.6379
+      - 0.344
+automation:
+- id: callie_s_room_bedtime
+  alias: Callie's room - bedtime lighting
+  description: Use the accepted dim amber setting from 18:00 until 06:00. Changes
+    the adaptive sleep setting without turning an off lamp on. Reconcile after a Home
+    Assistant restart.
+  triggers:
+  - trigger: time
+    at: '18:00:00'
+  - trigger: time
+    at: 06:00:00
+  - trigger: homeassistant
+    event: start
+  actions:
+  - action: '{{ ''switch.turn_on'' if now().hour >= 18 or now().hour < 6 else ''switch.turn_off''
+      }}'
+    target:
+      entity_id: switch.adaptive_lighting_callie_s_room_sleep_mode

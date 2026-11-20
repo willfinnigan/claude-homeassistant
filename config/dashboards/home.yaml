@@ -277,6 +277,88 @@ views:
       - type: grid
         cards:
           - type: heading
+            heading: Living room
+            icon: mdi:sofa-outline
+            badges:
+              - type: entity
+                entity: sensor.living_room_lighting
+                icon: mdi:palette
+          - type: tile
+            entity: script.lighting_button
+            name: "On"
+            icon: mdi:lightbulb-on-outline
+            color: amber
+            vertical: true
+            hide_state: true
+            tap_action: &living_room_on
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: living_room
+                button_action: on_press
+            icon_tap_action: *living_room_on
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Bright
+            icon: mdi:brightness-7
+            color: yellow
+            vertical: true
+            hide_state: true
+            tap_action: &living_room_bright
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: living_room
+                button_action: up_press_release
+            icon_tap_action: *living_room_bright
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Cozy
+            icon: mdi:sofa
+            color: orange
+            vertical: true
+            hide_state: true
+            tap_action: &living_room_cozy
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: living_room
+                button_action: down_press_release
+            icon_tap_action: *living_room_cozy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: "Off"
+            icon: mdi:lightbulb-off-outline
+            color: grey
+            vertical: true
+            hide_state: true
+            tap_action: &living_room_off
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: living_room
+                button_action: off_press
+            icon_tap_action: *living_room_off
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: light.living_room_main_lights
+            name: Main lights
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
             heading: Study
             icon: mdi:desk
             badges:
@@ -354,6 +436,11 @@ views:
           - type: tile
             entity: light.study_lamp
             name: Lamp
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.home_study_bloom_lamp
+            name: Bloom lamp
             grid_options:
               columns: 6
       - type: grid
@@ -527,6 +614,95 @@ views:
             name: Lamp
             grid_options:
               columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Callie's room
+            icon: mdi:bed
+            badges:
+              - type: entity
+                entity: sensor.callie_s_room_lighting
+                icon: mdi:palette
+          - type: tile
+            entity: script.lighting_button
+            name: "On"
+            icon: mdi:lightbulb-on-outline
+            color: amber
+            vertical: true
+            hide_state: true
+            tap_action: &callie_s_room_on
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: callie_s_room
+                button_action: on_press
+            icon_tap_action: *callie_s_room_on
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Bright
+            icon: mdi:brightness-7
+            color: yellow
+            vertical: true
+            hide_state: true
+            tap_action: &callie_s_room_bright
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: callie_s_room
+                button_action: up_press_release
+            icon_tap_action: *callie_s_room_bright
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: Cozy
+            icon: mdi:sofa
+            color: orange
+            vertical: true
+            hide_state: true
+            tap_action: &callie_s_room_cozy
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: callie_s_room
+                button_action: down_press_release
+            icon_tap_action: *callie_s_room_cozy
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: script.lighting_button
+            name: "Off"
+            icon: mdi:lightbulb-off-outline
+            color: grey
+            vertical: true
+            hide_state: true
+            tap_action: &callie_s_room_off
+              action: perform-action
+              perform_action: script.lighting_button
+              data:
+                room: callie_s_room
+                button_action: off_press
+            icon_tap_action: *callie_s_room_off
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: tile
+            entity: light.home_callies_room_lamp
+            name: Lamp
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Mia’s room
+            icon: mdi:bed
+          - type: markdown
+            content: No devices yet.
       - type: grid
         cards:
           - type: heading

@@ -36,6 +36,7 @@ scene:
         brightness: 90
       # Study and its hallway
       light.study_lamp: *gold
+      light.home_study_bloom_lamp: *gold
       light.study_hallway_wall_light_1: *red
       light.study_hallway_wall_light_2: *green
       # Bedroom: a soft gold

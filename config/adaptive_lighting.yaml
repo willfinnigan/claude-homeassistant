@@ -75,6 +75,8 @@ instances:
     brightness_mode_time_dark: 1800
   Dining room wall lights:
     profile: fade_out
+    # Long dimmer fades can continue after a physical Off press.
+    transition: 1
     lights:
       - light.dining_room_wall_lights
     max_brightness: 60
@@ -105,8 +107,21 @@ instances:
     profile: lamp
     lights:
       - light.study_lamp
+      - light.home_study_bloom_lamp
   Study hallway:
     profile: ceiling
     lights:
       - light.study_hallway_wall_light_1
       - light.study_hallway_wall_light_2
+  Living room:
+    # Wall dimmer with dim-to-warm filament bulbs: brightness only
+    profile: ceiling
+    lights:
+      - light.living_room_main_lights
+  Callie's room:
+    profile: lamp
+    lights:
+      - light.home_callies_room_lamp
+    sleep_brightness: 5
+    sleep_rgb_or_color_temp: rgb_color
+    sleep_rgb_color: [255, 103, 30]
