@@ -25,7 +25,7 @@ of up), so:
 | Passage from family room to study | `study_hallway` | none | `light.study_hallway_wall_light_1`, `_2` | Study hallway tap dial (controls the family room spots) | |
 | Study | `study` | 2 windows (SSW) | `light.study_lamp` | Study lamp switch (Hue dimmer gen 2) | |
 | Dining room | `dining_room` | French doors (NNE) | `light.dining_room_lamp`, `light.dining_room_main_lights`, `light.dining_room_wall_lights` (wall dimmers) | Dining room switch (4-button) | |
-| Living room (front, bay) | `living_room` | bay (SSW) | none in HA yet | | Living room multi-sensor |
+| Living room (front, bay) | `living_room` | bay (SSW) | `light.living_room_main_lights` (3 dim-to-warm filament bulbs) | Repenic RD-250ZG wall dimmer (the light entity itself) | Living room multi-sensor |
 | Hallway | `hallway` | window at the back end (NNE); porch at the front | none in HA yet | | Hallway hue motion, Hallway hue motion 2 (both have lux) |
 | Under the stairs (St) | `under_the_stairs` | none | | | Zigbee2MQTT coordinator, multi-sensor |
 | Utility room | `utility` | window (SSW), back door (ESE) | | | Utility room multi-sensor |

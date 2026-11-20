@@ -32,6 +32,9 @@ scene:
         state: "off"
       light.dining_room_wall_lights:
         state: "off"
+      # Living room: the main lights have no colour
+      light.living_room_main_lights:
+        state: "off"
       # Study and its hallway
       light.study_lamp: &blush
         state: "on"
