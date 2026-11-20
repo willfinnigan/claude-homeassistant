@@ -158,10 +158,10 @@ automation:
         to: "on"
         id: switch.adaptive_lighting_dining_room_wall_lights
       - trigger: state
-        entity_id: light.living_room_main_lights
+        entity_id: light.front_room_main_lights
         from: "off"
         to: "on"
-        id: switch.adaptive_lighting_living_room
+        id: switch.adaptive_lighting_front_room
     conditions:
       # Not turned on by a person in HA, a script or an automation
       - condition: template
@@ -237,7 +237,7 @@ automation:
           - switch.adaptive_lighting_family_room_main_lights
           - switch.adaptive_lighting_study
           - switch.adaptive_lighting_study_hallway
-          - switch.adaptive_lighting_living_room
+          - switch.adaptive_lighting_front_room
         tolerance: 1
 
   - id: lighting_sleep_mode
@@ -340,8 +340,8 @@ template:
         unique_id: dining_room_lighting
         icon: mdi:lightbulb-group
         state: *room_lighting
-      - name: Living room lighting
-        unique_id: living_room_lighting
+      - name: Front room lighting
+        unique_id: front_room_lighting
         icon: mdi:lightbulb-group
         state: *room_lighting
 
@@ -359,7 +359,7 @@ script:
         - study
         - study_hallway
         - dining_room
-        - living_room
+        - front_room
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
@@ -403,7 +403,7 @@ script:
         - study
         - study_hallway
         - dining_room
-        - living_room
+        - front_room
     sequence:
       # Each room's Off (as its button would send it), without the lamps
       - repeat:
@@ -577,11 +577,11 @@ script:
             - switch.adaptive_lighting_dining_room_main_lights
             - switch.adaptive_lighting_dining_room_wall_lights
         # Wall dimmer only (no remote); used by the dashboard
-        living_room:
-          up: scene.living_room_bright
-          down: scene.living_room_cozy
+        front_room:
+          up: scene.front_room_bright
+          down: scene.front_room_cozy
           adaptive:
-            - switch.adaptive_lighting_living_room
+            - switch.adaptive_lighting_front_room
       transition: 0.4
       # A fade-out instance at or below this brightness keeps its lights off
       # (the same threshold is in "Lighting - fade-out lights off")

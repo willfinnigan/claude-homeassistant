@@ -22,7 +22,7 @@ automation:
     triggers:
       - trigger: state
         entity_id: &dropout_sensors
-          - sensor.living_room_multi_sensor_battery
+          - sensor.front_room_multi_sensor_battery
           - sensor.bedroom_multi_sensor_battery
           - sensor.kitchen_multi_sensor_battery
           - sensor.under_stairs_cupboard_multi_sensor_battery
@@ -85,7 +85,7 @@ automation:
     triggers:
       - trigger: numeric_state
         entity_id:
-          - sensor.living_room_multi_sensor_battery
+          - sensor.front_room_multi_sensor_battery
           - sensor.bedroom_multi_sensor_battery
           - sensor.kitchen_multi_sensor_battery
           - sensor.under_stairs_cupboard_multi_sensor_battery

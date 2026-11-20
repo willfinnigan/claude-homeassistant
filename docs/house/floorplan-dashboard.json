@@ -759,8 +759,8 @@
          "haArea": "dining_room"
         },
         {
-         "id": "living_room",
-         "name": "Living room",
+         "id": "front_room",
+         "name": "Front room",
          "showName": false,
          "opacity": 0,
          "points": [
@@ -781,7 +781,7 @@
            "y": 1163
           }
          ],
-         "haArea": "living_room"
+         "haArea": "front_room"
         },
         {
          "id": "hallway",
@@ -2183,18 +2183,18 @@
          ]
         },
         {
-         "id": "living_room_multi_sensor",
+         "id": "front_room_multi_sensor",
          "x": 313,
          "y": 1043,
-         "name": "Living room multi-sensor",
-         "entity": "sensor.living_room_multi_sensor_temperature",
+         "name": "Front room multi-sensor",
+         "entity": "sensor.front_room_multi_sensor_temperature",
          "showState": true,
          "showName": true,
          "labelPosition": "auto",
          "badgeContent": "value",
          "readings": [
           {
-           "entity": "sensor.living_room_multi_sensor_humidity"
+           "entity": "sensor.front_room_multi_sensor_humidity"
           }
          ]
         },
@@ -2285,8 +2285,8 @@
          "haArea": "dining_room"
         },
         {
-         "id": "living_room",
-         "name": "Living room",
+         "id": "front_room",
+         "name": "Front room",
          "showName": false,
          "opacity": 0.3,
          "points": [
@@ -2307,8 +2307,8 @@
            "y": 1163
           }
          ],
-         "haArea": "living_room",
-         "entity": "sensor.living_room_multi_sensor_temperature",
+         "haArea": "front_room",
+         "entity": "sensor.front_room_multi_sensor_temperature",
          "stateColor": [
           {
            "color": "#4f8fe6"
@@ -3923,8 +3923,8 @@
          "haArea": "dining_room"
         },
         {
-         "id": "living_room",
-         "name": "Living room",
+         "id": "front_room",
+         "name": "Front room",
          "showName": false,
          "opacity": 0,
          "points": [
@@ -3945,7 +3945,7 @@
            "y": 1163
           }
          ],
-         "haArea": "living_room"
+         "haArea": "front_room"
         },
         {
          "id": "hallway",

@@ -183,10 +183,10 @@
   "x": 0.386,
   "y": 0.2151
  },
- "living_room_multi_sensor": {
-  "entity": "sensor.living_room_multi_sensor_temperature",
+ "front_room_multi_sensor": {
+  "entity": "sensor.front_room_multi_sensor_temperature",
   "kind": "sensor",
-  "name": "Living room multi-sensor",
+  "name": "Front room multi-sensor",
   "note": "",
   "x": 0.0944,
   "y": 0.7862

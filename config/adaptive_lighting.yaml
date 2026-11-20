@@ -117,11 +117,11 @@ instances:
     lights:
       - light.study_hallway_wall_light_1
       - light.study_hallway_wall_light_2
-  Living room:
+  Front room:
     # Wall dimmer with dim-to-warm filament bulbs: brightness only
     profile: ceiling
     lights:
-      - light.living_room_main_lights
+      - light.front_room_main_lights
   Callie's room:
     profile: lamp
     lights:

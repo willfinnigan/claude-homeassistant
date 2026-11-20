@@ -680,11 +680,11 @@
      "showState": true
     },
     {
-     "id": "living_room_multi_sensor",
+     "id": "front_room_multi_sensor",
      "x": 313,
      "y": 1043,
-     "name": "Living room multi-sensor",
-     "entity": "sensor.living_room_multi_sensor_temperature",
+     "name": "Front room multi-sensor",
+     "entity": "sensor.front_room_multi_sensor_temperature",
      "showState": true
     },
     {

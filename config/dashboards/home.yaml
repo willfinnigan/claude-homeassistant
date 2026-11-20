@@ -277,11 +277,11 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Living room
+            heading: Front room
             icon: mdi:sofa-outline
             badges:
               - type: entity
-                entity: sensor.living_room_lighting
+                entity: sensor.front_room_lighting
                 icon: mdi:palette
           - type: tile
             entity: script.lighting_button
@@ -290,13 +290,13 @@ views:
             color: amber
             vertical: true
             hide_state: true
-            tap_action: &living_room_on
+            tap_action: &front_room_on
               action: perform-action
               perform_action: script.lighting_button
               data:
-                room: living_room
+                room: front_room
                 button_action: on_press
-            icon_tap_action: *living_room_on
+            icon_tap_action: *front_room_on
             grid_options:
               columns: 3
               rows: 2
@@ -307,13 +307,13 @@ views:
             color: yellow
             vertical: true
             hide_state: true
-            tap_action: &living_room_bright
+            tap_action: &front_room_bright
               action: perform-action
               perform_action: script.lighting_button
               data:
-                room: living_room
+                room: front_room
                 button_action: up_press_release
-            icon_tap_action: *living_room_bright
+            icon_tap_action: *front_room_bright
             grid_options:
               columns: 3
               rows: 2
@@ -324,13 +324,13 @@ views:
             color: orange
             vertical: true
             hide_state: true
-            tap_action: &living_room_cozy
+            tap_action: &front_room_cozy
               action: perform-action
               perform_action: script.lighting_button
               data:
-                room: living_room
+                room: front_room
                 button_action: down_press_release
-            icon_tap_action: *living_room_cozy
+            icon_tap_action: *front_room_cozy
             grid_options:
               columns: 3
               rows: 2
@@ -341,18 +341,18 @@ views:
             color: grey
             vertical: true
             hide_state: true
-            tap_action: &living_room_off
+            tap_action: &front_room_off
               action: perform-action
               perform_action: script.lighting_button
               data:
-                room: living_room
+                room: front_room
                 button_action: off_press
-            icon_tap_action: *living_room_off
+            icon_tap_action: *front_room_off
             grid_options:
               columns: 3
               rows: 2
           - type: tile
-            entity: light.living_room_main_lights
+            entity: light.front_room_main_lights
             name: Main lights
             grid_options:
               columns: 6
@@ -934,8 +934,8 @@ views:
             features:
               - type: target-temperature
           - type: tile
-            entity: climate.living_room_living_room
-            name: Living room
+            entity: climate.front_room_front_room
+            name: Front room
             features:
               - type: target-temperature
           - type: tile
@@ -961,8 +961,8 @@ views:
             entity: sensor.bedroom_multi_sensor_temperature
             name: Bedroom
           - type: tile
-            entity: sensor.living_room_multi_sensor_temperature
-            name: Living room
+            entity: sensor.front_room_multi_sensor_temperature
+            name: Front room
           - type: tile
             entity: sensor.utility_room_multi_sensor_temperature
             name: Utility

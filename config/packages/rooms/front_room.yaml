@@ -1,20 +1,20 @@
-# Living room (front room) scenes, used by Bright and Cozy in
+# Front room scenes, used by Bright and Cozy in
 # script.lighting_button (packages/lighting.yaml); On is Adaptive Lighting.
 # The main lights are 3 Philips dimmable filament bulbs (2700 K warming to
 # 2200 K as they dim) on a Repenic RD-250ZG wall dimmer, so brightness only:
 # Cozy is just dim, and the bulbs turn warm by themselves.
 scene:
-  - id: "living_room_bright"
-    name: Living room bright
+  - id: "front_room_bright"
+    name: Front room bright
     icon: mdi:brightness-7
     entities:
-      light.living_room_main_lights:
+      light.front_room_main_lights:
         state: "on"
         brightness: 255
-  - id: "living_room_cozy"
-    name: Living room cozy
+  - id: "front_room_cozy"
+    name: Front room cozy
     icon: mdi:sofa
     entities:
-      light.living_room_main_lights:
+      light.front_room_main_lights:
         state: "on"
         brightness: 64

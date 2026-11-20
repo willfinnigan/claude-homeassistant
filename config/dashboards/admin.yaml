@@ -28,7 +28,7 @@ views:
             entities:
               - sensor.thermostat_battery_level
               - sensor.cat_flap_battery_level
-              - sensor.living_room_multi_sensor_battery
+              - sensor.front_room_multi_sensor_battery
               - sensor.bedroom_multi_sensor_battery
               - sensor.kitchen_multi_sensor_battery
               - sensor.under_stairs_cupboard_multi_sensor_battery

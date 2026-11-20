@@ -34,8 +34,8 @@ scene:
       light.dining_room_wall_lights:
         state: "on"
         brightness: 90
-      # Living room: main lights (no colour, warm when dim) low
-      light.living_room_main_lights:
+      # Front room: main lights (no colour, warm when dim) low
+      light.front_room_main_lights:
         state: "on"
         brightness: 60
       # Study and its hallway
