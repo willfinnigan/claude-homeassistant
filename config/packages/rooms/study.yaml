@@ -12,11 +12,12 @@ scene:
         brightness: 255
         color_mode: color_temp
         color_temp_kelvin: 4000
+      # Colour-only bulb: 4000 K as xy
       light.home_study_bloom_lamp:
         state: "on"
         brightness: 255
-        color_mode: color_temp
-        color_temp_kelvin: 4000
+        color_mode: xy
+        xy_color: [0.3805, 0.3768]
   - id: "study_cozy"
     name: Study cozy
     icon: mdi:sofa
@@ -26,8 +27,9 @@ scene:
         brightness: 153
         color_mode: color_temp
         color_temp_kelvin: 2000
+      # Colour-only bulb: 2000 K as xy
       light.home_study_bloom_lamp:
         state: "on"
         brightness: 153
-        color_mode: color_temp
-        color_temp_kelvin: 2000
+        color_mode: xy
+        xy_color: [0.5267, 0.4133]

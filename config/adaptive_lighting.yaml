@@ -108,6 +108,10 @@ instances:
     lights:
       - light.study_lamp
       - light.home_study_bloom_lamp
+    # The Bloom (first generation, 7299760PH) is colour-only: it ignores
+    # colour temperature commands that Zigbee2MQTT still offers, so send
+    # whites as colour.
+    prefer_rgb_color: true
   Study hallway:
     profile: ceiling
     lights:
