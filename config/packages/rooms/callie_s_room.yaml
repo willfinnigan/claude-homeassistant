@@ -15,7 +15,7 @@ scene:
   entities:
     light.home_callies_room_lamp:
       state: 'on'
-      brightness: 13
+      brightness: 38
       color_mode: xy
       xy_color:
       - 0.6379
