@@ -240,6 +240,67 @@ automation:
           - switch.adaptive_lighting_front_room
         tolerance: 1
 
+  - id: lighting_dining_room_late_evening
+    alias: Lighting - dining room late evening
+    description: >-
+      Adaptive Lighting has one brightness ramp per day, so the dining room's
+      second, slow evening dim is a settings swap: at 20:00 the main lights
+      ramp 35% to 25% and the wall lights 60% to 40% by midnight; at 06:00
+      they go back to the settings in adaptive_lighting.yaml. Lights dimmed by
+      hand keep their level (the swap does not clear manual control).
+      Re-applied if Home Assistant starts in the evening. A `make push`
+      between 20:00 and 06:00 resets the swap until the next evening.
+    mode: queued
+    triggers:
+      - trigger: time
+        at: "20:00:00"
+        id: evening
+      - trigger: time
+        at: "06:00:00"
+        id: day
+      - trigger: homeassistant
+        event: start
+        id: start
+    conditions:
+      - condition: or
+        conditions:
+          - condition: trigger
+            id: [evening, day]
+          - condition: time
+            after: "20:00:00"
+            before: "06:00:00"
+    actions:
+      - if: "{{ trigger.id == 'day' }}"
+        then:
+          - action: adaptive_lighting.change_switch_settings
+            data:
+              entity_id: switch.adaptive_lighting_dining_room_main_lights
+              use_defaults: configuration
+          - action: adaptive_lighting.change_switch_settings
+            data:
+              entity_id: switch.adaptive_lighting_dining_room_wall_lights
+              use_defaults: configuration
+        else:
+          # Sunset 22:00 with 2 h either side: the ramp runs 20:00 to 00:00
+          - action: adaptive_lighting.change_switch_settings
+            data:
+              entity_id: switch.adaptive_lighting_dining_room_main_lights
+              use_defaults: configuration
+              max_brightness: 35
+              min_brightness: 25
+              sunset_time: "22:00:00"
+              brightness_mode_time_light: 7200
+              brightness_mode_time_dark: 7200
+          - action: adaptive_lighting.change_switch_settings
+            data:
+              entity_id: switch.adaptive_lighting_dining_room_wall_lights
+              use_defaults: configuration
+              max_brightness: 60
+              min_brightness: 40
+              sunset_time: "22:00:00"
+              brightness_mode_time_light: 7200
+              brightness_mode_time_dark: 7200
+
   - id: lighting_sleep_mode
     alias: Lighting - sleep mode
     description: >-

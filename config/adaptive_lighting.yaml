@@ -82,8 +82,11 @@ instances:
     # Repenic wall dimmer: notice dimming at the wall (see the note above)
     detect_non_ha_changes: true
     manual_control_on_external_turn_on: true
+    # Day 80%, down to the evening 35% from 16:00 to 17:00. From 20:00
+    # "Lighting - dining room late evening" dims them on to 25% by midnight.
     max_brightness: 80
-    sunset_time: "18:30:00"   # 18:00 to 19:00
+    min_brightness: 35
+    sunset_time: "16:30:00"   # 16:00 to 17:00
     brightness_mode_time_light: 1800
     brightness_mode_time_dark: 1800
   Dining room wall lights:
@@ -95,10 +98,10 @@ instances:
     # Repenic wall dimmer: notice dimming at the wall (see the note above)
     detect_non_ha_changes: true
     manual_control_on_external_turn_on: true
+    # 60% all day and evening. From 20:00 "Lighting - dining room late
+    # evening" dims them to 40% by midnight.
     max_brightness: 60
-    sunset_time: "19:00:00"   # 18:00 to 20:00
-    brightness_mode_time_light: 3600
-    brightness_mode_time_dark: 3600
+    min_brightness: 60
   Bedroom:
     profile: lamp
     max_color_temp: 2500   # warmer than the other lamps by day
