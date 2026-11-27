@@ -82,13 +82,15 @@ instances:
     # Repenic wall dimmer: notice dimming at the wall (see the note above)
     detect_non_ha_changes: true
     manual_control_on_external_turn_on: true
-    # Day 80%, down to the evening 35% from 16:00 to 17:00. From 20:00
-    # "Lighting - dining room late evening" dims them on to 25% by midnight.
+    # Day 80%, down to the evening 35% in the hour after sunset (about 16:00
+    # to 17:00 in winter). Sunset counts as 19:00 at the latest so the step is
+    # over before 20:00, when "Lighting - dining room late evening" dims them
+    # on to 25% by midnight.
     max_brightness: 80
     min_brightness: 35
-    sunset_time: "16:30:00"   # 16:00 to 17:00
-    brightness_mode_time_light: 1800
-    brightness_mode_time_dark: 1800
+    max_sunset_time: "19:00:00"
+    brightness_mode_time_light: 0
+    brightness_mode_time_dark: 3600
   Dining room wall lights:
     profile: fade_out
     # Long dimmer fades can continue after a physical Off press.

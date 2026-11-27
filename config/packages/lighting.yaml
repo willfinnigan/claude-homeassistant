@@ -289,6 +289,8 @@ automation:
               max_brightness: 35
               min_brightness: 25
               sunset_time: "22:00:00"
+              # Lift the configured 19:00 cap, which would also cap this sunset
+              max_sunset_time: "22:00:00"
               brightness_mode_time_light: 7200
               brightness_mode_time_dark: 7200
           - action: adaptive_lighting.change_switch_settings
