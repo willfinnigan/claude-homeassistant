@@ -10,6 +10,16 @@
 # uses for the room's On button. Times are HH:MM:SS. Option names and
 # meanings: https://github.com/basnijholt/adaptive-lighting#readme
 
+# Every instance with a light on a Repenic wall dimmer needs
+# detect_non_ha_changes and manual_control_on_external_turn_on set to true.
+# Dimming at the wall happens outside Home Assistant, so without the first
+# Adaptive Lighting puts the level back at its next 90 s update; it then
+# leaves brightness alone once it differs from what it last sent by more than
+# about 10%. The second keeps a press that turns the light on at the wall
+# counted as manual, which "Lighting - dimmers on at the wall" relies on.
+# Sonoff relays need neither: they are switches, which Adaptive Lighting
+# does not control.
+
 defaults:
   sleep_brightness: 10
   sleep_color_temp: 2000
@@ -69,6 +79,9 @@ instances:
     profile: fade_out
     lights:
       - light.dining_room_main_lights
+    # Repenic wall dimmer: notice dimming at the wall (see the note above)
+    detect_non_ha_changes: true
+    manual_control_on_external_turn_on: true
     max_brightness: 80
     sunset_time: "18:30:00"   # 18:00 to 19:00
     brightness_mode_time_light: 1800
@@ -79,6 +92,9 @@ instances:
     transition: 1
     lights:
       - light.dining_room_wall_lights
+    # Repenic wall dimmer: notice dimming at the wall (see the note above)
+    detect_non_ha_changes: true
+    manual_control_on_external_turn_on: true
     max_brightness: 60
     sunset_time: "19:00:00"   # 18:00 to 20:00
     brightness_mode_time_light: 3600
@@ -122,6 +138,9 @@ instances:
     profile: ceiling
     lights:
       - light.front_room_main_lights
+    # Repenic wall dimmer: notice dimming at the wall (see the note above)
+    detect_non_ha_changes: true
+    manual_control_on_external_turn_on: true
   Callie's room:
     profile: lamp
     lights:
