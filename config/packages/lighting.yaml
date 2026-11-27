@@ -411,7 +411,10 @@ template:
 script:
   lighting_all_off:
     alias: Lighting - all off
-    description: Presses Off in every room whose lights are on.
+    description: >-
+      Presses Off in every room whose lights are on, then turns off any other
+      light still on (one outside these rooms or with no area) and the light
+      switches listed in other_switches.
     icon: mdi:lightbulb-group-off
     mode: single
     variables:
@@ -423,6 +426,11 @@ script:
         - study_hallway
         - dining_room
         - front_room
+      # Relays that switch lights. Never add switch.study_hallway_lights_power:
+      # it powers the study hallway's smart bulbs and must stay on.
+      other_switches:
+        - switch.family_room_cabinet_lights
+        - switch.workshop_main_lights
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
@@ -435,6 +443,22 @@ script:
                   data:
                     room: "{{ repeat.item }}"
                     button_action: off_press
+      # Lights the rooms above don't cover. HA light groups are skipped (their
+      # members are covered), and so are room lights, which may still be
+      # fading out from the Off press.
+      - variables:
+          leftover: >-
+            {{ states.light | selectattr('state', 'eq', 'on')
+               | selectattr('attributes.entity_id', 'undefined')
+               | map(attribute='entity_id')
+               | reject('in', room_ids | map('area_entities') | sum(start=[]))
+               | list
+               + other_switches | select('is_state', 'on') | list }}
+      - if: "{{ leftover | count > 0 }}"
+        then:
+          - action: homeassistant.turn_off
+            target:
+              entity_id: "{{ leftover }}"
       # Ends any special mode (packages/lighting_modes.yaml)
       - if: "{{ states('sensor.lighting_mode') not in ['off', 'unknown', 'unavailable'] }}"
         then:
