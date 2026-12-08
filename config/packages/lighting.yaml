@@ -431,6 +431,7 @@ script:
       other_switches:
         - switch.family_room_cabinet_lights
         - switch.workshop_main_lights
+        - switch.outside_back_lights
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
