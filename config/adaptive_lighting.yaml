@@ -124,6 +124,12 @@ instances:
       - light.family_room_main_4
       - light.family_room_main_5
       - light.family_room_main_6
+  Kitchen:
+    # Cabinet-top strips uplighting the vaulted ceiling: warm accent light,
+    # like a lamp. Add the other cabinet strips here as they arrive.
+    profile: lamp
+    lights:
+      - light.kitchen_cabinet_strip_left
   Study:
     profile: lamp
     lights:
