@@ -191,6 +191,14 @@
   "x": 0.3649,
   "y": 0.1856
  },
+ "kitchen_cabinet_strip_right": {
+  "entity": "light.kitchen_cabinet_strip_right",
+  "kind": "light",
+  "name": "Kitchen cabinet strip right",
+  "note": "Hue LightStrip Plus on top of the cabinets right of the hob (top right corner); uplights the vaulted ceiling",
+  "x": 0.503,
+  "y": 0.1856
+ },
  "kitchen_multi_sensor": {
   "entity": "sensor.kitchen_multi_sensor_temperature",
   "kind": "sensor",

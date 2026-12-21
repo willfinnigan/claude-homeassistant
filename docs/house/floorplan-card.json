@@ -762,6 +762,16 @@
      "kind": "light",
      "glow": true,
      "glowRadius": 90
+    },
+    {
+     "id": "kitchen_cabinet_strip_right",
+     "x": 1150,
+     "y": 166,
+     "name": "Kitchen cabinet strip right",
+     "entity": "light.kitchen_cabinet_strip_right",
+     "kind": "light",
+     "glow": true,
+     "glowRadius": 90
     }
    ],
    "texts": [],

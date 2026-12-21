@@ -130,6 +130,7 @@ instances:
     profile: lamp
     lights:
       - light.kitchen_cabinet_strip_left
+      - light.kitchen_cabinet_strip_right
   Study:
     profile: lamp
     lights:

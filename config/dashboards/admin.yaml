@@ -79,6 +79,7 @@ views:
               - update.family_room_wall_switch
               - update.family_room_switch_1
               - update.kitchen_cabinet_strip_left
+              - update.kitchen_cabinet_strip_right
               - update.hallway_hue_motion
               - update.hallway_hue_motion_2
               - update.study_lamp
