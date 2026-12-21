@@ -752,6 +752,16 @@
      "name": "Utility room multi-sensor",
      "entity": "sensor.utility_room_multi_sensor_temperature",
      "showState": true
+    },
+    {
+     "id": "kitchen_cabinet_strip_left",
+     "x": 868,
+     "y": 166,
+     "name": "Kitchen cabinet strip left",
+     "entity": "light.kitchen_cabinet_strip_left",
+     "kind": "light",
+     "glow": true,
+     "glowRadius": 90
     }
    ],
    "texts": [],

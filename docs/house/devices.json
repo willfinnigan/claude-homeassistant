@@ -159,6 +159,14 @@
   "x": 0.5322,
   "y": 0.3898
  },
+ "front_room_multi_sensor": {
+  "entity": "sensor.front_room_multi_sensor_temperature",
+  "kind": "sensor",
+  "name": "Front room multi-sensor",
+  "note": "",
+  "x": 0.0944,
+  "y": 0.7862
+ },
  "hallway_hue_motion": {
   "entity": "binary_sensor.hallway_hue_motion_occupancy",
   "kind": "sensor",
@@ -175,6 +183,14 @@
   "x": 0.3132,
   "y": 0.5534
  },
+ "kitchen_cabinet_strip_left": {
+  "entity": "light.kitchen_cabinet_strip_left",
+  "kind": "light",
+  "name": "Kitchen cabinet strip left",
+  "note": "Hue LightStrip Plus on top of the tall larder cabinets left of the hob; uplights the vaulted ceiling",
+  "x": 0.3649,
+  "y": 0.1856
+ },
  "kitchen_multi_sensor": {
   "entity": "sensor.kitchen_multi_sensor_temperature",
   "kind": "sensor",
@@ -182,14 +198,6 @@
   "note": "",
   "x": 0.386,
   "y": 0.2151
- },
- "front_room_multi_sensor": {
-  "entity": "sensor.front_room_multi_sensor_temperature",
-  "kind": "sensor",
-  "name": "Front room multi-sensor",
-  "note": "",
-  "x": 0.0944,
-  "y": 0.7862
  },
  "study_hallway_tap_dial": {
   "entity": "sensor.study_hallway_tap_dial_battery",

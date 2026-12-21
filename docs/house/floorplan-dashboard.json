@@ -703,6 +703,36 @@
          "icon": "mdi:remote",
          "showState": false,
          "size": 26
+        },
+        {
+         "id": "workshop_main_lights",
+         "x": 215,
+         "y": 850,
+         "name": "Workshop main lights",
+         "entity": "switch.workshop_main_lights",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 140
+        },
+        {
+         "id": "front_room_main_lights",
+         "x": 446,
+         "y": 992,
+         "name": "Front room main lights",
+         "entity": "light.front_room_main_lights",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
+        },
+        {
+         "id": "kitchen_cabinet_strip_left",
+         "x": 868,
+         "y": 166,
+         "name": "Kitchen cabinet strip left",
+         "entity": "light.kitchen_cabinet_strip_left",
+         "kind": "light",
+         "glow": true,
+         "glowRadius": 90
         }
        ],
        "texts": [],
@@ -731,7 +761,8 @@
            "x": 133,
            "y": 1062
           }
-         ]
+         ],
+         "haArea": "workshop"
         },
         {
          "id": "dining_room",
@@ -2136,8 +2167,8 @@
        "items": [
         {
          "id": "hallway_hue_motion",
-         "x": 697,
-         "y": 747,
+         "x": 708,
+         "y": 845,
          "name": "Hallway motion (lux)",
          "entity": "binary_sensor.hallway_hue_motion_occupancy",
          "readings": [
@@ -2148,11 +2179,14 @@
          "showState": true,
          "showName": true,
          "labelPosition": "auto",
-         "display": "iconRipple"
+         "display": "iconRipple",
+         "rippleDirection": 270,
+         "rippleWidth": 100,
+         "rippleSize": 400
         },
         {
          "id": "hallway_hue_motion_2",
-         "x": 761,
+         "x": 735,
          "y": 703,
          "name": "Hallway motion 2 (lux)",
          "entity": "binary_sensor.hallway_hue_motion_2_occupancy",
@@ -2164,7 +2198,10 @@
          "showState": true,
          "showName": true,
          "labelPosition": "auto",
-         "display": "iconRipple"
+         "display": "iconRipple",
+         "rippleDirection": 345,
+         "rippleWidth": 100,
+         "rippleSize": 440
         },
         {
          "id": "kitchen_multi_sensor",
@@ -2229,6 +2266,25 @@
            "entity": "sensor.utility_room_multi_sensor_humidity"
           }
          ]
+        },
+        {
+         "id": "workshop_motion",
+         "x": 185,
+         "y": 1045,
+         "name": "Workshop motion (lux)",
+         "entity": "binary_sensor.workshop_motion_occupancy",
+         "readings": [
+          {
+           "entity": "sensor.workshop_motion_illuminance"
+          }
+         ],
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "display": "iconRipple",
+         "rippleDirection": 0,
+         "rippleWidth": 170,
+         "rippleSize": 740
         }
        ],
        "texts": [],
@@ -2257,7 +2313,8 @@
            "x": 133,
            "y": 1062
           }
-         ]
+         ],
+         "haArea": "workshop"
         },
         {
          "id": "dining_room",
@@ -3241,6 +3298,7 @@
      "type": "custom:easy-floorplan-card",
      "width": 1430,
      "height": 1330,
+     "grid": 20,
      "overlayScale": "plan",
      "north": 30,
      "defaultFloor": "ground",
@@ -3757,8 +3815,8 @@
        "items": [
         {
          "id": "hallway_hue_motion",
-         "x": 697,
-         "y": 747,
+         "x": 708,
+         "y": 845,
          "name": "Hallway motion (lux)",
          "entity": "binary_sensor.hallway_hue_motion_occupancy",
          "readings": [
@@ -3769,11 +3827,14 @@
          "showState": true,
          "showName": true,
          "labelPosition": "auto",
-         "display": "iconRipple"
+         "display": "iconRipple",
+         "rippleDirection": 270,
+         "rippleWidth": 100,
+         "rippleSize": 400
         },
         {
          "id": "hallway_hue_motion_2",
-         "x": 761,
+         "x": 735,
          "y": 703,
          "name": "Hallway motion 2 (lux)",
          "entity": "binary_sensor.hallway_hue_motion_2_occupancy",
@@ -3785,7 +3846,10 @@
          "showState": true,
          "showName": true,
          "labelPosition": "auto",
-         "display": "iconRipple"
+         "display": "iconRipple",
+         "rippleDirection": 345,
+         "rippleWidth": 100,
+         "rippleSize": 440
         },
         {
          "id": "will",
@@ -3806,8 +3870,8 @@
          "showName": true,
          "showState": true,
          "activeColor": "#55b955",
-         "x": 1180,
-         "y": 810
+         "x": 1300,
+         "y": 820
         },
         {
          "id": "rupert",
@@ -3817,8 +3881,8 @@
          "showName": true,
          "showState": true,
          "activeColor": "#55b955",
-         "x": 1180,
-         "y": 870
+         "x": 1300,
+         "y": 880
         },
         {
          "id": "cat_flap_battery",
@@ -3836,8 +3900,8 @@
            "color": "#55b955"
           }
          ],
-         "x": 1232,
-         "y": 760
+         "x": 1220,
+         "y": 800
         },
         {
          "id": "tv",
@@ -3846,8 +3910,8 @@
          "showName": true,
          "showState": true,
          "activeColor": "#8e6bd8",
-         "x": 820,
-         "y": 680
+         "x": 1000,
+         "y": 740
         },
         {
          "id": "soundbar",
@@ -3855,8 +3919,8 @@
          "name": "Soundbar",
          "showName": false,
          "activeColor": "#8e6bd8",
-         "x": 880,
-         "y": 680
+         "x": 1060,
+         "y": 740
         },
         {
          "id": "ps5",
@@ -3865,8 +3929,27 @@
          "icon": "mdi:sony-playstation",
          "showName": false,
          "activeColor": "#8e6bd8",
-         "x": 940,
-         "y": 680
+         "x": 1060,
+         "y": 980
+        },
+        {
+         "id": "workshop_motion",
+         "x": 185,
+         "y": 1045,
+         "name": "Workshop motion (lux)",
+         "entity": "binary_sensor.workshop_motion_occupancy",
+         "readings": [
+          {
+           "entity": "sensor.workshop_motion_illuminance"
+          }
+         ],
+         "showState": true,
+         "showName": true,
+         "labelPosition": "auto",
+         "display": "iconRipple",
+         "rippleDirection": 0,
+         "rippleWidth": 170,
+         "rippleSize": 740
         }
        ],
        "texts": [],
@@ -3895,7 +3978,8 @@
            "x": 133,
            "y": 1062
           }
-         ]
+         ],
+         "haArea": "workshop"
         },
         {
          "id": "dining_room",
@@ -4151,7 +4235,8 @@
          ],
          "haArea": "under_the_stairs"
         }
-       ]
+       ],
+       "roofs": []
       },
       {
        "id": "first",
@@ -4738,7 +4823,8 @@
           }
          ]
         }
-       ]
+       ],
+       "roofs": []
       }
      ],
      "showViewControls": true
