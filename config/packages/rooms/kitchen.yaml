@@ -1,0 +1,15 @@
+# Kitchen (package). No Bright/Cozy scenes or remote yet, so the kitchen is not
+# a room in script.lighting_button; Adaptive Lighting instance "Kitchen"
+# (adaptive_lighting.yaml) adapts the strips.
+
+# The cabinet-top strips as one Home Assistant group for the dashboard tile.
+# It sends one command per strip, and Adaptive Lighting sees changes made
+# through it as set by hand, so it leaves them alone until they are next
+# turned off and on (the wall switch counts). Add new strips here too.
+light:
+  - platform: group
+    unique_id: kitchen_cabinet_strips
+    name: Kitchen cabinet strips
+    entities:
+      - light.kitchen_cabinet_strip_left
+      - light.kitchen_cabinet_strip_right
