@@ -192,21 +192,26 @@ views:
                 entity: sensor.kitchen_multi_sensor_temperature
           # Cabinet-top strips, Adaptive Lighting instance "Kitchen". A plain
           # wall switch cuts their power for now, so they show unavailable
-          # while it is off.
+          # while it is off. The group tile sets them all together.
           - type: tile
-            entity: light.kitchen_cabinet_strip_left
-            name: Cabinet strip left
+            entity: light.kitchen_cabinet_strips
+            name: Cabinet strips
             icon: mdi:led-strip-variant
             features:
               - type: light-brightness
+              - type: light-color-temp
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.kitchen_cabinet_strip_left
+            name: Left
+            icon: mdi:led-strip-variant
             grid_options:
               columns: 6
           - type: tile
             entity: light.kitchen_cabinet_strip_right
-            name: Cabinet strip right
+            name: Right
             icon: mdi:led-strip-variant
-            features:
-              - type: light-brightness
             grid_options:
               columns: 6
       - type: grid
