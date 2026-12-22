@@ -5,7 +5,12 @@
 # The cabinet-top strips as one Home Assistant group for the dashboard tile.
 # It sends one command per strip, and Adaptive Lighting sees changes made
 # through it as set by hand, so it leaves them alone until they are next
-# turned off and on (the wall switch counts). Add new strips here too.
+# turned off and on. Add new strips here too.
+#
+# Their power comes through Kitchen relay 1 L2 (Sonoff MINI-ZB2GS,
+# switch.kitchen_cabinet_strips_power): detached from its wall switch, power-on
+# "on", and never to be turned off (not in script.lighting_all_off). L1 is
+# switch.kitchen_top_strip, a plain strip along the top of the kitchen.
 light:
   - platform: group
     unique_id: kitchen_cabinet_strips

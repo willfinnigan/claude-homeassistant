@@ -772,6 +772,16 @@
      "kind": "light",
      "glow": true,
      "glowRadius": 90
+    },
+    {
+     "id": "kitchen_top_strip",
+     "x": 1005,
+     "y": 140,
+     "name": "Kitchen top strip",
+     "entity": "switch.kitchen_top_strip",
+     "kind": "light",
+     "glow": true,
+     "glowRadius": 120
     }
    ],
    "texts": [],

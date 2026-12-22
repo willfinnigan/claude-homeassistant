@@ -207,6 +207,14 @@
   "x": 0.386,
   "y": 0.2151
  },
+ "kitchen_top_strip": {
+  "entity": "switch.kitchen_top_strip",
+  "kind": "light",
+  "name": "Kitchen top strip",
+  "note": "Plain LED strip along the top of the kitchen; Kitchen relay 1 (Sonoff MINI-ZB2GS) L1, on/off only. L2 powers the Hue cabinet strips (detached, always on)",
+  "x": 0.432,
+  "y": 0.1678
+ },
  "study_hallway_tap_dial": {
   "entity": "sensor.study_hallway_tap_dial_battery",
   "kind": "remote",

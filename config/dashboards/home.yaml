@@ -190,9 +190,10 @@ views:
             badges:
               - type: entity
                 entity: sensor.kitchen_multi_sensor_temperature
-          # Cabinet-top strips, Adaptive Lighting instance "Kitchen". A plain
-          # wall switch cuts their power for now, so they show unavailable
-          # while it is off. The group tile sets them all together.
+          # Cabinet-top strips, Adaptive Lighting instance "Kitchen". They are
+          # powered by Kitchen relay 1 L2 (switch.kitchen_cabinet_strips_power),
+          # which is detached from its wall switch and always on. The group
+          # tile sets them all together.
           - type: tile
             entity: light.kitchen_cabinet_strips
             name: Cabinet strips
@@ -211,6 +212,14 @@ views:
           - type: tile
             entity: light.kitchen_cabinet_strip_right
             name: Right
+            icon: mdi:led-strip-variant
+            grid_options:
+              columns: 6
+          # Plain (non-Hue) strip along the top of the kitchen, on a Sonoff
+          # MINI-ZB2GS relay (Kitchen relay 1, L1): on/off only
+          - type: tile
+            entity: switch.kitchen_top_strip
+            name: Top strip
             icon: mdi:led-strip-variant
             grid_options:
               columns: 6

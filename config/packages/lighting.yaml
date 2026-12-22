@@ -426,10 +426,12 @@ script:
         - study_hallway
         - dining_room
         - front_room
-      # Relays that switch lights. Never add switch.study_hallway_lights_power:
-      # it powers the study hallway's smart bulbs and must stay on.
+      # Relays that switch lights. Never add switch.study_hallway_lights_power
+      # or switch.kitchen_cabinet_strips_power: they power smart bulbs and
+      # strips and must stay on.
       other_switches:
         - switch.family_room_cabinet_lights
+        - switch.kitchen_top_strip
         - switch.workshop_main_lights
         - switch.outside_back_lights
     sequence:
