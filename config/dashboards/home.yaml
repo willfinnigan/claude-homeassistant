@@ -12,22 +12,21 @@ views:
     path: home
     icon: mdi:home
     type: sections
-    max_columns: 4
+    max_columns: 3
     badges:
-      - type: entity
-        entity: person.will
-      - type: entity
-        entity: binary_sensor.rupert
-      - type: entity
-        entity: binary_sensor.pearl
       - type: entity
         entity: weather.forecast_home
     sections:
+      # Lighting: quick actions, then a tile for each room that is lit right
+      # now (sensor.<room>_lighting; tap for the Lights tab)
       - type: grid
         cards:
           - type: heading
-            heading: House
-            icon: mdi:home-outline
+            heading: Lighting
+            icon: mdi:lightbulb-group
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/lights
           - type: tile
             entity: script.lighting_downstairs_lamps
             name: Downstairs lamps
@@ -39,36 +38,7 @@ views:
               perform_action: script.lighting_downstairs_lamps
             icon_tap_action: *downstairs_lamps
             grid_options:
-              columns: full
-          # Shown only while a special mode is on (modes live on the Fun view)
-          - type: tile
-            entity: script.lighting_back_to_normal
-            name: Back to normal
-            icon: mdi:restore
-            color: green
-            hide_state: true
-            tap_action: &back_to_normal
-              action: perform-action
-              perform_action: script.lighting_back_to_normal
-            icon_tap_action: *back_to_normal
-            grid_options:
-              columns: full
-            visibility:
-              - condition: state
-                entity: sensor.lighting_mode
-                state_not: "off"
-          # Opens the Fun subview (special lighting modes); shows the active mode
-          - type: tile
-            entity: sensor.lighting_mode
-            name: Fun modes
-            icon: mdi:party-popper
-            color: purple
-            tap_action: &open_fun
-              action: navigate
-              navigation_path: /home-main/fun
-            icon_tap_action: *open_fun
-            grid_options:
-              columns: full
+              columns: 6
           - type: tile
             entity: script.lighting_all_off
             name: All lights off
@@ -80,15 +50,236 @@ views:
               perform_action: script.lighting_all_off
             icon_tap_action: *all_off
             grid_options:
-              columns: full
+              columns: 6
+          # Opens the Fun subview (special lighting modes); shows the active mode
+          - type: tile
+            entity: sensor.lighting_mode
+            name: Fun modes
+            icon: mdi:party-popper
+            color: purple
+            tap_action: &open_fun
+              action: navigate
+              navigation_path: /home-main/fun
+            icon_tap_action: *open_fun
+            grid_options:
+              columns: 6
+          # Shown only while a special mode is on
+          - type: tile
+            entity: script.lighting_back_to_normal
+            name: Back to normal
+            icon: mdi:restore
+            color: green
+            hide_state: true
+            tap_action: &back_to_normal
+              action: perform-action
+              perform_action: script.lighting_back_to_normal
+            icon_tap_action: *back_to_normal
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.lighting_mode
+                state_not: "off"
+          - type: markdown
+            content: All lights are off.
+            text_only: true
+            visibility:
+              - condition: state
+                entity: sensor.family_room_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.dining_room_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.front_room_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.study_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.study_hallway_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.bedroom_lighting
+                state: "Off"
+              - condition: state
+                entity: sensor.callie_s_room_lighting
+                state: "Off"
+          - type: tile
+            entity: sensor.family_room_lighting
+            name: Family room
+            icon: mdi:sofa
+            color: amber
+            tap_action: &to_lights
+              action: navigate
+              navigation_path: /home-main/lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.family_room_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.dining_room_lighting
+            name: Dining room
+            icon: mdi:silverware-fork-knife
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.dining_room_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.front_room_lighting
+            name: Front room
+            icon: mdi:sofa-outline
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.front_room_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.study_lighting
+            name: Study
+            icon: mdi:desk
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.study_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.study_hallway_lighting
+            name: Study hallway
+            icon: mdi:wall-sconce-flat
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.study_hallway_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.bedroom_lighting
+            name: Bedroom
+            icon: mdi:bed
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.bedroom_lighting
+                state_not: "Off"
+          - type: tile
+            entity: sensor.callie_s_room_lighting
+            name: Callie's room
+            icon: mdi:bed
+            color: amber
+            tap_action: *to_lights
+            icon_tap_action: *to_lights
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: sensor.callie_s_room_lighting
+                state_not: "Off"
+      # Heating: the Hive thermostat and the Heatmiser rooms
+      - type: grid
+        cards:
+          # The badge shows while either system calls for heat
+          # (binary_sensor.heating_on, packages/heating.yaml)
+          - type: heading
+            heading: Heating
+            icon: mdi:radiator
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/climate
+            badges:
+              - type: entity
+                entity: binary_sensor.heating_on
+                show_state: true
+                color: orange
+                visibility:
+                  - condition: state
+                    entity: binary_sensor.heating_on
+                    state: "on"
           - type: tile
             entity: climate.thermostat
-            name: Heating
+            name: "Hive: upstairs and the rest of downstairs"
             features_position: bottom
             features:
               - type: target-temperature
             grid_options:
               columns: full
+          - type: heading
+            heading: Underfloor (NeoHub)
+            heading_style: subtitle
+          - type: tile
+            entity: climate.front_room_front_room
+            name: Front room
+            state_content: current_temperature
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: climate.study_study
+            name: Study
+            state_content: current_temperature
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: climate.utility_room_utility_room
+            name: Utility room
+            state_content: current_temperature
+            grid_options:
+              columns: 6
+      # Presence: people and the cats (cat flap), and recent motion
+      - type: grid
+        cards:
+          - type: heading
+            heading: Presence
+            icon: mdi:account-group
+          - type: tile
+            entity: person.will
+            name: Will
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: binary_sensor.rupert
+            name: Rupert
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: binary_sensor.pearl
+            name: Pearl
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: binary_sensor.hallway_motion
+            name: Hallway motion
+            state_content: last_changed
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.workshop_motion_occupancy
+            name: Workshop motion
+            state_content: last_changed
+            grid_options:
+              columns: 6
   # Lights: every room's lights and its On / Bright / Cozy / Off buttons
   - title: Lights
     path: lights

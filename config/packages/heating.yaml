@@ -1,0 +1,25 @@
+# Heating: two systems.
+# - Hive (climate.thermostat): upstairs and the rest of downstairs (radiators)
+# - Heatmiser NeoHub underfloor zones: Study, Front room, Utility room
+#
+# binary_sensor.heating_on is on while either system is calling for heat;
+# the `zones` attribute lists which ones (shown on the Home dashboard).
+template:
+  - binary_sensor:
+      - name: Heating on
+        unique_id: heating_on
+        device_class: heat
+        icon: mdi:radiator
+        state: >-
+          {{ expand('climate.thermostat', 'climate.front_room_front_room',
+                    'climate.study_study', 'climate.utility_room_utility_room')
+             | selectattr('attributes.hvac_action', 'defined')
+             | selectattr('attributes.hvac_action', 'eq', 'heating')
+             | list | count > 0 }}
+        attributes:
+          zones: >-
+            {{ expand('climate.thermostat', 'climate.front_room_front_room',
+                      'climate.study_study', 'climate.utility_room_utility_room')
+               | selectattr('attributes.hvac_action', 'defined')
+               | selectattr('attributes.hvac_action', 'eq', 'heating')
+               | map(attribute='name') | list }}
