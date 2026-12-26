@@ -2,54 +2,82 @@
 # power (W) and energy (kWh) for lights that don't measure it themselves.
 #
 # Configured here, not through discovery: discovery is off so the UI doesn't
-# offer every device. Hue lights need only their entity_id (Powercalc's
-# library has a measured profile per model); other lights need a fixed or
-# linear estimate; lights that measure their own power (the Repenic wall
-# dimmers) are added with power_sensor_id/energy_sensor_id. Each estimated
-# light gets sensor.<light>_power and sensor.<light>_energy, and the "All
-# lights" group adds everything up (sensor.all_lights_power /
-# sensor.all_lights_energy).
+# offer every device.
 #
-# Not here: the dehumidifier (its plug measures power), the Zigbee group
-# light.family_room_main_lights (the six spots are listed one by one) and
-# lights whose wattage isn't known yet (kitchen pendants and top strip,
-# workshop, outside back lights, family room cabinet LEDs).
+# 1. One estimate per light. Hue lights need only their entity_id
+#    (Powercalc's library has a measured profile per model); others need a
+#    fixed or linear estimate. Each gets sensor.<light>_power / _energy,
+#    attached to the light's device, so it is in the light's area. The
+#    Repenic wall dimmers (dining room, front room) measure their own power,
+#    so they are not listed.
+# 2. Room totals from the HA areas: each "<Room> lights" group includes every
+#    power sensor in that area (sensor.<room>_lights_power / _energy), so a
+#    light added to a room counts once it has an estimate here (or its own
+#    meter). Any other power meter put in one of these areas (e.g. a smart
+#    plug) would count too: give it its own group then.
+# 3. "All lights" adds up the rooms (sensor.all_lights_power / _energy).
+#    Lights with no area aren't counted.
+#
+# The Power tab of the Home dashboard shows these. Not estimated yet (wattage
+# unknown): kitchen pendants and top strip, workshop, outside back lights,
+# family room cabinet LEDs. The dehumidifier's plug measures its own power
+# and is in Under the stairs, which has no group.
 powercalc:
   discovery:
     enabled: false
+  # An offline light counts as 0 W instead of making its room's and the All
+  # lights totals unavailable
+  ignore_unavailable_state: true
   sensors:
+    # 1. Estimates
+    - entity_id: light.family_room_lamp
+    - entity_id: light.family_room_main_1
+    - entity_id: light.family_room_main_2
+    - entity_id: light.family_room_main_3
+    - entity_id: light.family_room_main_4
+    - entity_id: light.family_room_main_5
+    - entity_id: light.family_room_main_6
+    - entity_id: light.study_hallway_wall_light_1
+    - entity_id: light.study_hallway_wall_light_2
+    - entity_id: light.kitchen_cabinet_strip_left
+    - entity_id: light.kitchen_cabinet_strip_right
+    - entity_id: light.dining_room_lamp
+    - entity_id: light.study_lamp
+    - entity_id: light.home_study_bloom_lamp
+    - entity_id: light.bedroom_lamp
+    - entity_id: light.home_callies_room_lamp
+    # Hue Iris: not in any room at the moment, so in no total yet
+    - entity_id: light.home_mias_room_iris
+
+    # 2 and 3. Room totals by area, and All lights
     - create_group: All lights
+      unique_id: powercalc_all_lights
       entities:
-        # Family room (incl. the wall lights by the study corridor)
-        - entity_id: light.family_room_lamp
-        - entity_id: light.family_room_main_1
-        - entity_id: light.family_room_main_2
-        - entity_id: light.family_room_main_3
-        - entity_id: light.family_room_main_4
-        - entity_id: light.family_room_main_5
-        - entity_id: light.family_room_main_6
-        - entity_id: light.study_hallway_wall_light_1
-        - entity_id: light.study_hallway_wall_light_2
-        # Kitchen
-        - entity_id: light.kitchen_cabinet_strip_left
-        - entity_id: light.kitchen_cabinet_strip_right
-        # Dining room. The Repenic wall dimmers measure their own power and
-        # energy over Zigbee, so the group uses their real sensors.
-        - entity_id: light.dining_room_lamp
-        - entity_id: light.dining_room_main_lights
-          power_sensor_id: sensor.dining_room_main_lights_power
-          energy_sensor_id: sensor.dining_room_main_lights_energy
-        - entity_id: light.dining_room_wall_lights
-          power_sensor_id: sensor.dining_room_wall_lights_power
-          energy_sensor_id: sensor.dining_room_wall_lights_energy
-        # Front room (Repenic wall dimmer, measured)
-        - entity_id: light.front_room_main_lights
-          power_sensor_id: sensor.front_room_main_lights_power
-          energy_sensor_id: sensor.front_room_main_lights_energy
-        # Study
-        - entity_id: light.study_lamp
-        - entity_id: light.home_study_bloom_lamp
-        # Bedrooms
-        - entity_id: light.bedroom_lamp
-        - entity_id: light.home_callies_room_lamp
-        - entity_id: light.home_mias_room_iris
+        - create_group: Family room lights
+          unique_id: powercalc_family_room_lights
+          include:
+            area: family_room
+        - create_group: Kitchen lights
+          unique_id: powercalc_kitchen_lights
+          include:
+            area: kitchen
+        - create_group: Dining room lights
+          unique_id: powercalc_dining_room_lights
+          include:
+            area: dining_room
+        - create_group: Front room lights
+          unique_id: powercalc_front_room_lights
+          include:
+            area: front_room
+        - create_group: Study lights
+          unique_id: powercalc_study_lights
+          include:
+            area: study
+        - create_group: Bedroom lights
+          unique_id: powercalc_bedroom_lights
+          include:
+            area: bedroom
+        - create_group: "Callie's room lights"
+          unique_id: powercalc_callie_s_room_lights
+          include:
+            area: callie_s_room

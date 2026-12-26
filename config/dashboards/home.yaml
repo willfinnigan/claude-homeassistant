@@ -1481,3 +1481,315 @@ views:
             entity: camera.robovac_2_map
             name: Map
             camera_view: auto
+  # Power: what's using electricity now and today. Lights are estimated by
+  # Powercalc (packages/powercalc.yaml) except the Repenic dimmers, which
+  # measure; tap All lights for the per-room / per-light breakdown.
+  - title: Power
+    path: power
+    icon: mdi:lightning-bolt
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Right now
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.all_lights_power
+            name: All lights
+            icon: mdi:lightbulb-group
+            color: amber
+            tap_action: &to_lights_power
+              action: navigate
+              navigation_path: /home-main/lights-power
+            icon_tap_action: *to_lights_power
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.under_stairs_cupboard_dehumidifier_power
+            name: Dehumidifier
+            icon: mdi:air-humidifier
+            grid_options:
+              columns: 6
+          - type: history-graph
+            title: Last 24 hours
+            hours_to_show: 24
+            entities:
+              - entity: sensor.all_lights_power
+                name: All lights
+              - entity: sensor.under_stairs_cupboard_dehumidifier_power
+                name: Dehumidifier
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy
+            icon: mdi:counter
+          - type: statistic
+            entity: sensor.all_lights_energy
+            name: Lights today
+            icon: mdi:lightbulb-group
+            stat_type: change
+            period:
+              calendar:
+                period: day
+            grid_options:
+              columns: 6
+          - type: statistic
+            entity: sensor.under_stairs_cupboard_dehumidifier_energy
+            name: Dehumidifier today
+            icon: mdi:air-humidifier
+            stat_type: change
+            period:
+              calendar:
+                period: day
+            grid_options:
+              columns: 6
+          - type: statistics-graph
+            title: Last 7 days (kWh per day)
+            chart_type: bar
+            period: day
+            days_to_show: 7
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.all_lights_energy
+                name: All lights
+              - entity: sensor.under_stairs_cupboard_dehumidifier_energy
+                name: Dehumidifier
+            grid_options:
+              columns: full
+  # Lights power: the breakdown behind the All lights tile (subview, no tab)
+  - title: Lights power
+    path: lights-power
+    icon: mdi:lightbulb-group
+    subview: true
+    back_path: /home-main/power
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: By room
+            icon: mdi:floor-plan
+          - type: tile
+            entity: sensor.all_lights_power
+            name: All lights
+            icon: mdi:lightbulb-group
+            color: amber
+            grid_options:
+              columns: full
+          # Proportional bar of each room's share right now
+          - type: distribution
+            entities:
+              - entity: sensor.family_room_lights_power
+                name: Family room
+              - entity: sensor.kitchen_lights_power
+                name: Kitchen
+              - entity: sensor.dining_room_lights_power
+                name: Dining room
+              - entity: sensor.front_room_lights_power
+                name: Front room
+              - entity: sensor.study_lights_power
+                name: Study
+              - entity: sensor.bedroom_lights_power
+                name: Bedroom
+              - entity: sensor.callie_s_room_lights_power
+                name: "Callie's room"
+          - type: tile
+            entity: sensor.family_room_lights_power
+            name: Family room
+            icon: mdi:sofa
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kitchen_lights_power
+            name: Kitchen
+            icon: mdi:countertop
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.dining_room_lights_power
+            name: Dining room
+            icon: mdi:silverware-fork-knife
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.front_room_lights_power
+            name: Front room
+            icon: mdi:sofa-outline
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.study_lights_power
+            name: Study
+            icon: mdi:desk
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.bedroom_lights_power
+            name: Bedroom
+            icon: mdi:bed
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.callie_s_room_lights_power
+            name: "Callie's room"
+            icon: mdi:bed
+            grid_options:
+              columns: 6
+          - type: statistics-graph
+            title: Last 7 days by room (kWh per day)
+            chart_type: bar
+            period: day
+            days_to_show: 7
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.family_room_lights_energy
+                name: Family room
+              - entity: sensor.kitchen_lights_energy
+                name: Kitchen
+              - entity: sensor.dining_room_lights_energy
+                name: Dining room
+              - entity: sensor.front_room_lights_energy
+                name: Front room
+              - entity: sensor.study_lights_energy
+                name: Study
+              - entity: sensor.bedroom_lights_energy
+                name: Bedroom
+              - entity: sensor.callie_s_room_lights_energy
+                name: "Callie's room"
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: By light
+            icon: mdi:lightbulb-outline
+          - type: heading
+            heading: Family room
+            heading_style: subtitle
+            icon: mdi:sofa
+          - type: tile
+            entity: sensor.family_room_lamp_power
+            name: Lamp
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_1_power
+            name: Spot 1
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_2_power
+            name: Spot 2
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_3_power
+            name: Spot 3
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_4_power
+            name: Spot 4
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_5_power
+            name: Spot 5
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_main_6_power
+            name: Spot 6
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.study_hallway_wall_light_1_power
+            name: Wall light 1
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.study_hallway_wall_light_2_power
+            name: Wall light 2
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Kitchen
+            heading_style: subtitle
+            icon: mdi:countertop
+          - type: tile
+            entity: sensor.kitchen_cabinet_strip_left_power
+            name: Cabinet strip left
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kitchen_cabinet_strip_right_power
+            name: Cabinet strip right
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Dining room
+            heading_style: subtitle
+            icon: mdi:silverware-fork-knife
+          - type: tile
+            entity: sensor.dining_room_lamp_power
+            name: Lamp
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.dining_room_main_lights_power
+            name: Main lights (measured)
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.dining_room_wall_lights_power
+            name: Wall lights (measured)
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Front room
+            heading_style: subtitle
+            icon: mdi:sofa-outline
+          - type: tile
+            entity: sensor.front_room_main_lights_power
+            name: Main lights (measured)
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Study
+            heading_style: subtitle
+            icon: mdi:desk
+          - type: tile
+            entity: sensor.study_lamp_power
+            name: Lamp
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.home_study_bloom_lamp_power
+            name: Bloom lamp
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Bedroom
+            heading_style: subtitle
+            icon: mdi:bed
+          - type: tile
+            entity: sensor.bedroom_lamp_power
+            name: Lamp
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: "Callie's room"
+            heading_style: subtitle
+            icon: mdi:bed
+          - type: tile
+            entity: sensor.home_callies_room_lamp_power
+            name: Hue Go
+            grid_options:
+              columns: 6

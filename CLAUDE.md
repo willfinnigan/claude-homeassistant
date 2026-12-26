@@ -51,6 +51,11 @@ This project uses **two separate exclude files** for different sync operations:
   - `packages/heating.yaml` - `binary_sensor.heating_on`: on while either heating
     system calls for heat (Hive `climate.thermostat` = upstairs and the rest of
     downstairs; NeoHub underfloor = Family room, Study, Utility room)
+  - `packages/powercalc.yaml` - Powercalc (Marketplace) power/energy estimates per
+    light; room totals `sensor.<room>_lights_power/_energy` built from HA areas
+    (`include: area:`), summed into `sensor.all_lights_power/_energy` (Power tab).
+    New YAML groups need a `unique_id` or the reference validator can't see them;
+    reload with `powercalc.reload` (a brand-new `powercalc:` section needs a restart)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
