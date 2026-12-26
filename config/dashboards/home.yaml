@@ -1491,11 +1491,94 @@ views:
     max_columns: 3
     sections:
       # Estimates from Powercalc (packages/powercalc.yaml) unless a device
-      # measures itself (the dehumidifier's plug, the dimmers)
+      # measures itself (the dehumidifier's plug, the dimmers). The six
+      # segments don't overlap and add up to the total; Background (below)
+      # cuts across them.
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Overview
+            icon: mdi:home-lightning-bolt
+          - type: tile
+            entity: sensor.total_power
+            name: Total now
+            icon: mdi:home-lightning-bolt
+            color: amber
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.total_last_24_hours
+            name: Last 24 hours
+            icon: mdi:history
+            color: amber
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Now
+            heading_style: subtitle
+          - type: distribution
+            entities:
+              - entity: sensor.all_lights_power
+                name: Lights
+              - entity: sensor.entertainment_power
+                name: TV and games
+              - entity: sensor.vacuums_power
+                name: Vacuums
+              - entity: sensor.under_stairs_cupboard_dehumidifier_power
+                name: Dehumidifier
+              - entity: sensor.smart_modules_power
+                name: Wall modules
+              - entity: sensor.always_on_power
+                name: Router, hubs and HA
+          - type: heading
+            heading: Last 24 hours
+            heading_style: subtitle
+          - type: distribution
+            entities:
+              - entity: sensor.lights_last_24_hours
+                name: Lights
+              - entity: sensor.tv_and_games_last_24_hours
+                name: TV and games
+              - entity: sensor.vacuums_last_24_hours
+                name: Vacuums
+              - entity: sensor.dehumidifier_last_24_hours
+                name: Dehumidifier
+              - entity: sensor.wall_modules_last_24_hours
+                name: Wall modules
+              - entity: sensor.always_on_last_24_hours
+                name: Router, hubs and HA
+          - type: statistics-graph
+            title: Last 24 hours by hour (kWh)
+            chart_type: bar
+            period: hour
+            days_to_show: 1
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.all_lights_energy
+                name: Lights
+              - entity: sensor.entertainment_energy
+                name: TV and games
+              - entity: sensor.vacuums_energy
+                name: Vacuums
+              - entity: sensor.under_stairs_cupboard_dehumidifier_energy
+                name: Dehumidifier
+              - entity: sensor.smart_modules_energy
+                name: Wall modules
+              - entity: sensor.always_on_energy
+                name: Router, hubs and HA
+            grid_options:
+              columns: full
+          - type: markdown
+            text_only: true
+            content: >-
+              Only what Home Assistant tracks: not the fridge, cooker, washing
+              machine and so on. Mostly estimates (packages/powercalc.yaml).
       - type: grid
         cards:
           - type: heading
-            heading: Right now
+            heading: By segment
             icon: mdi:flash
           - type: tile
             entity: sensor.all_lights_power

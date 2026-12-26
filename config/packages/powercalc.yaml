@@ -276,6 +276,35 @@ powercalc:
 # sensors as members; its energy comes from the integration sensor below.
 template:
   - sensor:
+      # 8. Total: the six segments, which don't overlap (each device's standby
+      # is in its own segment; Background cuts across them). Only what's
+      # tracked here: not the fridge, oven, washing machine etc.
+      - name: Total power
+        unique_id: total_power
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: W
+        icon: mdi:home-lightning-bolt
+        state: >-
+          {{ (states('sensor.all_lights_power') | float(0)
+              + states('sensor.entertainment_power') | float(0)
+              + states('sensor.vacuums_power') | float(0)
+              + states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0)
+              + states('sensor.smart_modules_power') | float(0)
+              + states('sensor.always_on_power') | float(0)) | round(1) }}
+        availability: "{{ has_value('sensor.all_lights_power') }}"
+      - name: Total last 24 hours
+        unique_id: total_energy_last_24_hours
+        device_class: energy
+        unit_of_measurement: kWh
+        icon: mdi:home-lightning-bolt
+        state: >-
+          {{ (states('sensor.lights_last_24_hours') | float(0)
+              + states('sensor.tv_and_games_last_24_hours') | float(0)
+              + states('sensor.vacuums_last_24_hours') | float(0)
+              + states('sensor.dehumidifier_last_24_hours') | float(0)
+              + states('sensor.wall_modules_last_24_hours') | float(0)
+              + states('sensor.always_on_last_24_hours') | float(0)) | round(2) }}
       - name: Background power
         unique_id: background_power
         device_class: power
@@ -291,9 +320,67 @@ template:
 
 sensor:
   - platform: integration
+    name: Total energy
+    unique_id: total_energy
+    source: sensor.total_power
+    unit_prefix: k
+    method: left
+    round: 3
+  - platform: integration
     name: Background energy
     unique_id: background_energy
     source: sensor.background_power
     unit_prefix: k
     method: left
     round: 3
+
+  # Rolling last 24 hours per segment (kWh): the change in each energy total
+  # over the last 24 h (filled from the recorder at start-up)
+  - platform: statistics
+    name: Lights last 24 hours
+    unique_id: all_lights_energy_last_24_hours
+    entity_id: sensor.all_lights_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: TV and games last 24 hours
+    unique_id: entertainment_energy_last_24_hours
+    entity_id: sensor.entertainment_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: Vacuums last 24 hours
+    unique_id: vacuums_energy_last_24_hours
+    entity_id: sensor.vacuums_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: Dehumidifier last 24 hours
+    unique_id: under_stairs_cupboard_dehumidifier_energy_last_24_hours
+    entity_id: sensor.under_stairs_cupboard_dehumidifier_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: Wall modules last 24 hours
+    unique_id: smart_modules_energy_last_24_hours
+    entity_id: sensor.smart_modules_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: Always on last 24 hours
+    unique_id: always_on_energy_last_24_hours
+    entity_id: sensor.always_on_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2

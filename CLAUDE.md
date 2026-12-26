@@ -58,6 +58,9 @@ This project uses **two separate exclude files** for different sync operations:
     Always on groups; `sensor.background_power` = all standby + wall modules +
     always on (Power tab, Background power subview). Off/unavailable states
     count as standby; don't set `unavailable_power` (it bypasses that).
+    `sensor.total_power` = the six non-overlapping segments (lights, TV and
+    games, vacuums, dehumidifier, wall modules, always on), with rolling
+    `sensor.<segment>_last_24_hours` statistics sensors for the Overview.
     New YAML groups need a `unique_id` or the reference validator can't see them;
     reload with `powercalc.reload` (a brand-new `powercalc:` section needs a restart)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
