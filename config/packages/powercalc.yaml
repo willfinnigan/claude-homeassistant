@@ -4,15 +4,16 @@
 # Configured here, not through discovery: discovery is off so the UI doesn't
 # offer every device. Hue lights need only their entity_id (Powercalc's
 # library has a measured profile per model); other lights need a fixed or
-# linear estimate. Each light gets sensor.<light>_power and
-# sensor.<light>_energy, and the "All lights" group adds them up
-# (sensor.all_lights_power / sensor.all_lights_energy).
+# linear estimate; lights that measure their own power (the Repenic wall
+# dimmers) are added with power_sensor_id/energy_sensor_id. Each estimated
+# light gets sensor.<light>_power and sensor.<light>_energy, and the "All
+# lights" group adds everything up (sensor.all_lights_power /
+# sensor.all_lights_energy).
 #
 # Not here: the dehumidifier (its plug measures power), the Zigbee group
 # light.family_room_main_lights (the six spots are listed one by one) and
-# lights whose wattage isn't known yet (dining room dimmers, kitchen
-# pendants and top strip, workshop, outside back lights, family room
-# cabinet LEDs).
+# lights whose wattage isn't known yet (kitchen pendants and top strip,
+# workshop, outside back lights, family room cabinet LEDs).
 powercalc:
   discovery:
     enabled: false
@@ -32,14 +33,19 @@ powercalc:
         # Kitchen
         - entity_id: light.kitchen_cabinet_strip_left
         - entity_id: light.kitchen_cabinet_strip_right
-        # Dining room
+        # Dining room. The Repenic wall dimmers measure their own power and
+        # energy over Zigbee, so the group uses their real sensors.
         - entity_id: light.dining_room_lamp
-        # Front room: Repenic wall dimmer with 3 x 4.5 W dim-to-warm
-        # filament bulbs, so roughly linear from ~0.5 W to 13.5 W
+        - entity_id: light.dining_room_main_lights
+          power_sensor_id: sensor.dining_room_main_lights_power
+          energy_sensor_id: sensor.dining_room_main_lights_energy
+        - entity_id: light.dining_room_wall_lights
+          power_sensor_id: sensor.dining_room_wall_lights_power
+          energy_sensor_id: sensor.dining_room_wall_lights_energy
+        # Front room (Repenic wall dimmer, measured)
         - entity_id: light.front_room_main_lights
-          linear:
-            min_power: 0.5
-            max_power: 13.5
+          power_sensor_id: sensor.front_room_main_lights_power
+          energy_sensor_id: sensor.front_room_main_lights_energy
         # Study
         - entity_id: light.study_lamp
         - entity_id: light.home_study_bloom_lamp
