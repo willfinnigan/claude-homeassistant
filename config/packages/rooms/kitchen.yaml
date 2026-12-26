@@ -11,6 +11,12 @@
 # switch.kitchen_cabinet_strips_power): detached from its wall switch, power-on
 # "on", and never to be turned off (not in script.lighting_all_off). L1 is
 # switch.kitchen_top_strip, a plain strip along the top of the kitchen.
+#
+# Kitchen relay 2 (Sonoff MINI-ZB2GS): L2 is switch.kitchen_pendant_lights, the
+# pendants over the island (a normal relay, so the S2 rocker switches them).
+# L1 is switch.family_room_main_lights_power (area Family room): detached,
+# power-on "on", powers the family room Hue spots and must stay on; its S1
+# rocker toggles them via "Lighting - remotes" (packages/lighting.yaml).
 automation:
   # The L2 rocker is detached, so it only sends toggle_l2. Off if any strip is
   # on, otherwise a bare On so Adaptive Lighting sets brightness and colour.

@@ -81,6 +81,7 @@ views:
               - update.kitchen_cabinet_strip_left
               - update.kitchen_cabinet_strip_right
               - update.kitchen_relay_1
+              - update.kitchen_relay_2
               - update.hallway_hue_motion
               - update.hallway_hue_motion_2
               - update.study_lamp

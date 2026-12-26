@@ -77,6 +77,20 @@ automation:
           toggle_lights:
             - light.study_hallway_wall_light_1
             - light.study_hallway_wall_light_2
+      # Kitchen relay 2 (SONOFF MINI Duo) gang 1: L1 is detached so the
+      # family room spots keep power and the S1 rocker only sends toggle_l1.
+      - trigger: mqtt
+        topic: zigbee2mqtt/Kitchen relay 2/action
+        payload: toggle_l1
+        id: family_room_main
+        variables:
+          toggle_lights:
+            - light.family_room_main_1
+            - light.family_room_main_2
+            - light.family_room_main_3
+            - light.family_room_main_4
+            - light.family_room_main_5
+            - light.family_room_main_6
     actions:
       - action: script.lighting_button
         data:
@@ -426,12 +440,14 @@ script:
         - study_hallway
         - dining_room
         - front_room
-      # Relays that switch lights. Never add switch.study_hallway_lights_power
-      # or switch.kitchen_cabinet_strips_power: they power smart bulbs and
+      # Relays that switch lights. Never add switch.study_hallway_lights_power,
+      # switch.kitchen_cabinet_strips_power or
+      # switch.family_room_main_lights_power: they power smart bulbs and
       # strips and must stay on.
       other_switches:
         - switch.family_room_cabinet_lights
         - switch.kitchen_top_strip
+        - switch.kitchen_pendant_lights
         - switch.workshop_main_lights
         - switch.outside_back_lights
     sequence:
