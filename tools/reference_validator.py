@@ -105,6 +105,9 @@ class ReferenceValidator:
     BUILTIN_ENTITIES = {
         "sun.sun",
         "zone.home",
+        # Powercalc's placeholder source for sensors not tied to an entity
+        # (packages/powercalc.yaml); it never exists as a real entity
+        "sensor.dummy",
     }
 
     # No domain-wide skips - we validate all entity references

@@ -18,6 +18,12 @@
 # 3. "All lights" adds up the rooms (sensor.all_lights_power / _energy).
 #    Lights with no area aren't counted.
 #
+# 4. Smart modules: what the wall relays and dimmers draw themselves, as
+#    constant estimates on sensor.dummy (so they belong to no device or area
+#    and stay out of the room totals). "Background" adds them to Powercalc's
+#    own sensor.all_standby_power (smart bulbs that are off, from their
+#    profiles): roughly what the smart lighting costs when nothing is lit.
+#
 # The Power tab of the Home dashboard shows these. Not estimated yet (wattage
 # unknown): kitchen pendants and top strip, workshop, outside back lights,
 # family room cabinet LEDs. The dehumidifier's plug measures its own power
@@ -81,3 +87,69 @@ powercalc:
           unique_id: powercalc_callie_s_room_lights
           include:
             area: callie_s_room
+
+    # 4. Smart modules (constant, W). ZBMINIR2: measured idle draw from
+    # Powercalc's library (0.14 W; 0.53 W while the relay is on, which these
+    # rarely are). MINI-ZB2GS dual relays: ESTIMATE ~0.4 W each plus ~0.2 W
+    # for the channel each keeps on (Powercalc has no profile; the similar
+    # ZBMINI measures 0.33-0.49 W). Repenic RD-250ZG dimmers: ESTIMATE
+    # ~0.5 W each (their meters measure only the bulbs).
+    - create_group: Smart modules
+      unique_id: powercalc_smart_modules
+      entities:
+        - entity_id: sensor.dummy
+          name: Workshop relay module
+          unique_id: powercalc_module_workshop_relay
+          fixed:
+            power: 0.14
+        - entity_id: sensor.dummy
+          name: Outside back lights relay module
+          unique_id: powercalc_module_outside_back_lights_relay
+          fixed:
+            power: 0.14
+        - entity_id: sensor.dummy
+          name: Kitchen relay 1 module
+          unique_id: powercalc_module_kitchen_relay_1
+          fixed:
+            power: 0.6
+        - entity_id: sensor.dummy
+          name: Kitchen relay 2 module
+          unique_id: powercalc_module_kitchen_relay_2
+          fixed:
+            power: 0.6
+        - entity_id: sensor.dummy
+          name: Family room wall switch module
+          unique_id: powercalc_module_family_room_wall_switch
+          fixed:
+            power: 0.6
+        - entity_id: sensor.dummy
+          name: Dining room main dimmer module
+          unique_id: powercalc_module_dining_room_main_dimmer
+          fixed:
+            power: 0.5
+        - entity_id: sensor.dummy
+          name: Dining room wall dimmer module
+          unique_id: powercalc_module_dining_room_wall_dimmer
+          fixed:
+            power: 0.5
+        - entity_id: sensor.dummy
+          name: Front room dimmer module
+          unique_id: powercalc_module_front_room_dimmer
+          fixed:
+            power: 0.5
+
+# Background: smart bulbs on standby + smart modules (W). A template sensor,
+# because a Powercalc YAML group can't take existing sensors as members.
+template:
+  - sensor:
+      - name: Background power
+        unique_id: background_power
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: W
+        icon: mdi:power-sleep
+        state: >-
+          {{ (states('sensor.all_standby_power') | float(0)
+              + states('sensor.smart_modules_power') | float(0)) | round(2) }}
+        availability: >-
+          {{ has_value('sensor.all_standby_power') or has_value('sensor.smart_modules_power') }}
