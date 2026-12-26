@@ -20,7 +20,8 @@
 #
 # 4. Smart modules: what the wall relays and dimmers draw themselves, as
 #    constant estimates on sensor.dummy (so they belong to no device or area
-#    and stay out of the room totals).
+#    and stay out of the room totals). Shown as "Wall switches and modules":
+#    the Sonoff relays and the Repenic dimmers.
 # 5. Entertainment (TV, soundbar, PS5) and vacuums, by state.
 # 6. Always on: router, HA host, hubs and thermostats, as constants.
 # 7. Background = Powercalc's sensor.all_standby_power (everything that's off
@@ -116,7 +117,7 @@ powercalc:
     #   built-in meters read 0 W with the light off, so they almost certainly
     #   don't include the dimmer's own draw.
     # A plug-in power meter would settle the estimates.
-    - create_group: Smart modules
+    - create_group: Wall switches and modules
       unique_id: powercalc_smart_modules
       entities:
         - entity_id: sensor.dummy
@@ -369,7 +370,7 @@ sensor:
       hours: 24
     precision: 2
   - platform: statistics
-    name: Wall modules last 24 hours
+    name: Wall switches and modules last 24 hours
     unique_id: smart_modules_energy_last_24_hours
     entity_id: sensor.smart_modules_energy
     state_characteristic: change

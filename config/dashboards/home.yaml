@@ -1528,7 +1528,7 @@ views:
               - entity: sensor.under_stairs_cupboard_dehumidifier_power
                 name: Dehumidifier
               - entity: sensor.smart_modules_power
-                name: Wall modules
+                name: Wall switches and modules
               - entity: sensor.always_on_power
                 name: Router, hubs and HA
           - type: heading
@@ -1545,7 +1545,7 @@ views:
               - entity: sensor.dehumidifier_last_24_hours
                 name: Dehumidifier
               - entity: sensor.wall_modules_last_24_hours
-                name: Wall modules
+                name: Wall switches and modules
               - entity: sensor.always_on_last_24_hours
                 name: Router, hubs and HA
           - type: statistics-graph
@@ -1565,7 +1565,7 @@ views:
               - entity: sensor.under_stairs_cupboard_dehumidifier_energy
                 name: Dehumidifier
               - entity: sensor.smart_modules_energy
-                name: Wall modules
+                name: Wall switches and modules
               - entity: sensor.always_on_energy
                 name: Router, hubs and HA
             grid_options:
@@ -2005,7 +2005,7 @@ views:
               - entity: sensor.all_standby_power
                 name: Off but plugged in
               - entity: sensor.smart_modules_power
-                name: Wall modules
+                name: Wall switches and modules
           - type: tile
             entity: sensor.always_on_power
             name: Router, hubs and HA
@@ -2020,7 +2020,7 @@ views:
               columns: 6
           - type: tile
             entity: sensor.smart_modules_power
-            name: Wall modules
+            name: Wall switches and modules
             icon: mdi:light-switch
             grid_options:
               columns: 6
@@ -2066,7 +2066,7 @@ views:
             grid_options:
               columns: 6
           - type: heading
-            heading: Wall modules
+            heading: Wall switches and modules
             heading_style: subtitle
           - type: tile
             entity: sensor.workshop_relay_module_power
