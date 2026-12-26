@@ -1072,24 +1072,55 @@ views:
     sections:
       - type: grid
         cards:
+          # Same layout as the Heating section on Overview: the Hive system,
+          # then the NeoHub underfloor zones (with their +/- controls here)
           - type: heading
             heading: Heating
             icon: mdi:radiator
+            badges:
+              - type: entity
+                entity: binary_sensor.heating_on
+                show_state: true
+                color: orange
+                visibility:
+                  - condition: state
+                    entity: binary_sensor.heating_on
+                    state: "on"
           - type: tile
-            entity: climate.study_study
-            name: Study
+            entity: climate.thermostat
+            name: "Hive: upstairs and the rest of downstairs"
+            features_position: bottom
             features:
               - type: target-temperature
+            grid_options:
+              columns: full
+          - type: heading
+            heading: Underfloor (NeoHub)
+            heading_style: subtitle
           - type: tile
             entity: climate.family_room_family_room
             name: Family room
+            features_position: bottom
             features:
               - type: target-temperature
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: climate.study_study
+            name: Study
+            features_position: bottom
+            features:
+              - type: target-temperature
+            grid_options:
+              columns: 6
           - type: tile
             entity: climate.utility_room_utility_room
-            name: Utility
+            name: Utility room
+            features_position: bottom
             features:
               - type: target-temperature
+            grid_options:
+              columns: 6
       - type: grid
         cards:
           - type: heading
