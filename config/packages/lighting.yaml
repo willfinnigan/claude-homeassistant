@@ -67,12 +67,12 @@ automation:
         variables:
           action_prefix: "tuya_cmd_"
       # Family room wall switch (SONOFF MINI Duo) gang 2: L2 is detached so
-      # the hallway bulbs keep power and the rocker only sends toggle_l2.
-      # Toggle: Off if any of the room's lights are on, otherwise On.
+      # the wall light bulbs keep power and the rocker only sends toggle_l2.
+      # Toggle: Off if any of the wall lights are on, otherwise On.
       - trigger: mqtt
         topic: zigbee2mqtt/Family room wall switch/action
         payload: toggle_l2
-        id: study_hallway
+        id: family_room_wall_lights
         variables:
           toggle_lights:
             - light.study_hallway_wall_light_1
@@ -250,7 +250,7 @@ automation:
           - switch.adaptive_lighting_family_room
           - switch.adaptive_lighting_family_room_main_lights
           - switch.adaptive_lighting_study
-          - switch.adaptive_lighting_study_hallway
+          - switch.adaptive_lighting_family_room_wall_lights
           - switch.adaptive_lighting_front_room
         tolerance: 1
 
@@ -409,10 +409,6 @@ template:
         unique_id: study_lighting
         icon: mdi:lightbulb-group
         state: *room_lighting
-      - name: Study hallway lighting
-        unique_id: study_hallway_lighting
-        icon: mdi:lightbulb-group
-        state: *room_lighting
       - name: Dining room lighting
         unique_id: dining_room_lighting
         icon: mdi:lightbulb-group
@@ -437,7 +433,6 @@ script:
         - callie_s_room
         - family_room
         - study
-        - study_hallway
         - dining_room
         - front_room
       # Relays that switch lights. Never add switch.study_hallway_lights_power,
@@ -507,7 +502,6 @@ script:
         - callie_s_room
         - family_room
         - study
-        - study_hallway
         - dining_room
         - front_room
     sequence:
@@ -655,6 +649,7 @@ script:
           adaptive:
             - switch.adaptive_lighting_family_room
             - switch.adaptive_lighting_family_room_main_lights
+            - switch.adaptive_lighting_family_room_wall_lights
           off_groups: &family_room_main_groups
             - light.family_room_main_lights
         # Part of a room: the family room main lights alone (tap dial)
@@ -669,11 +664,12 @@ script:
           down: scene.study_cozy
           adaptive:
             - switch.adaptive_lighting_study
-        study_hallway:
-          up: scene.study_hallway_bright
-          down: scene.study_hallway_cozy
+        # Part of a room: the family room wall lights alone (wall switch L2)
+        family_room_wall_lights:
+          up: scene.family_room_wall_lights_bright
+          down: scene.family_room_wall_lights_cozy
           adaptive:
-            - switch.adaptive_lighting_study_hallway
+            - switch.adaptive_lighting_family_room_wall_lights
         dining_room:
           up: scene.dining_room_bright
           down: scene.dining_room_cozy

@@ -4,6 +4,8 @@
 # and list every light in the room. The 6 main spots are listed one by one,
 # not as their Zigbee group: group commands are broadcasts, which the
 # coordinator only allows a few of every few seconds (only Off uses the group).
+# The two wall lights (light.study_hallway_wall_light_1/2) are on the wall
+# between the family room and the study corridor, which is part of this room.
 scene:
   - id: "family_room_bright"
     name: Family room bright
@@ -24,6 +26,12 @@ scene:
       light.family_room_main_4: *main_bright
       light.family_room_main_5: *main_bright
       light.family_room_main_6: *main_bright
+      light.study_hallway_wall_light_1: &wall_bright
+        state: "on"
+        brightness: 255
+        color_mode: color_temp
+        color_temp_kelvin: 4000
+      light.study_hallway_wall_light_2: *wall_bright
   - id: "family_room_cozy"
     name: Family room cozy
     icon: mdi:sofa
@@ -40,6 +48,12 @@ scene:
       light.family_room_main_4: *main_off
       light.family_room_main_5: *main_off
       light.family_room_main_6: *main_off
+      light.study_hallway_wall_light_1: &wall_cozy
+        state: "on"
+        brightness: 102
+        color_mode: color_temp
+        color_temp_kelvin: 2000
+      light.study_hallway_wall_light_2: *wall_cozy
   # The main lights alone, for the tap dial (room family_room_main): Up is
   # full, Down is warm and dim
   - id: "family_room_main_bright"
@@ -66,6 +80,20 @@ scene:
       light.family_room_main_4: *main_cozy
       light.family_room_main_5: *main_cozy
       light.family_room_main_6: *main_cozy
+  # The wall lights alone, for the L2 rocker on the family room wall switch
+  # (room family_room_wall_lights)
+  - id: "family_room_wall_lights_bright"
+    name: Family room wall lights bright
+    icon: mdi:brightness-7
+    entities:
+      light.study_hallway_wall_light_1: *wall_bright
+      light.study_hallway_wall_light_2: *wall_bright
+  - id: "family_room_wall_lights_cozy"
+    name: Family room wall lights cozy
+    icon: mdi:sofa
+    entities:
+      light.study_hallway_wall_light_1: *wall_cozy
+      light.study_hallway_wall_light_2: *wall_cozy
 
 # The 6 main spots as a Home Assistant group for the dashboard tile. It sends
 # one command per spot (not a broadcast), and Adaptive Lighting sees changes

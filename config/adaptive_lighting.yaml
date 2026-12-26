@@ -140,7 +140,8 @@ instances:
     # colour temperature commands that Zigbee2MQTT still offers, so send
     # whites as colour.
     prefer_rgb_color: true
-  Study hallway:
+  # The two wall lights by the study corridor
+  Family room wall lights:
     profile: ceiling
     lights:
       - light.study_hallway_wall_light_1

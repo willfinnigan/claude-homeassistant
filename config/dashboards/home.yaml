@@ -97,9 +97,6 @@ views:
                 entity: sensor.study_lighting
                 state: "Off"
               - condition: state
-                entity: sensor.study_hallway_lighting
-                state: "Off"
-              - condition: state
                 entity: sensor.bedroom_lighting
                 state: "Off"
               - condition: state
@@ -158,19 +155,6 @@ views:
             visibility:
               - condition: state
                 entity: sensor.study_lighting
-                state_not: "Off"
-          - type: tile
-            entity: sensor.study_hallway_lighting
-            name: Study hallway
-            icon: mdi:wall-sconce-flat
-            color: amber
-            tap_action: *to_lights
-            icon_tap_action: *to_lights
-            grid_options:
-              columns: 6
-            visibility:
-              - condition: state
-                entity: sensor.study_hallway_lighting
                 state_not: "Off"
           - type: tile
             entity: sensor.bedroom_lighting
@@ -381,6 +365,16 @@ views:
             entity: switch.family_room_cabinet_lights
             name: Cabinet lights
             icon: mdi:wall-sconce-flat
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_hallway_wall_light_1
+            name: Wall light 1
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.study_hallway_wall_light_2
+            name: Wall light 2
             grid_options:
               columns: 6
       - type: grid
@@ -691,93 +685,6 @@ views:
           - type: tile
             entity: light.home_study_bloom_lamp
             name: Bloom lamp
-            grid_options:
-              columns: 6
-      - type: grid
-        cards:
-          - type: heading
-            heading: Study hallway
-            icon: mdi:wall-sconce-flat
-            badges:
-              - type: entity
-                entity: sensor.study_hallway_lighting
-                icon: mdi:palette
-          - type: tile
-            entity: script.lighting_button
-            name: "On"
-            icon: mdi:lightbulb-on-outline
-            color: amber
-            vertical: true
-            hide_state: true
-            tap_action: &study_hallway_on
-              action: perform-action
-              perform_action: script.lighting_button
-              data:
-                room: study_hallway
-                button_action: on_press
-            icon_tap_action: *study_hallway_on
-            grid_options:
-              columns: 3
-              rows: 2
-          - type: tile
-            entity: script.lighting_button
-            name: Bright
-            icon: mdi:brightness-7
-            color: yellow
-            vertical: true
-            hide_state: true
-            tap_action: &study_hallway_bright
-              action: perform-action
-              perform_action: script.lighting_button
-              data:
-                room: study_hallway
-                button_action: up_press_release
-            icon_tap_action: *study_hallway_bright
-            grid_options:
-              columns: 3
-              rows: 2
-          - type: tile
-            entity: script.lighting_button
-            name: Cozy
-            icon: mdi:sofa
-            color: orange
-            vertical: true
-            hide_state: true
-            tap_action: &study_hallway_cozy
-              action: perform-action
-              perform_action: script.lighting_button
-              data:
-                room: study_hallway
-                button_action: down_press_release
-            icon_tap_action: *study_hallway_cozy
-            grid_options:
-              columns: 3
-              rows: 2
-          - type: tile
-            entity: script.lighting_button
-            name: "Off"
-            icon: mdi:lightbulb-off-outline
-            color: grey
-            vertical: true
-            hide_state: true
-            tap_action: &study_hallway_off
-              action: perform-action
-              perform_action: script.lighting_button
-              data:
-                room: study_hallway
-                button_action: off_press
-            icon_tap_action: *study_hallway_off
-            grid_options:
-              columns: 3
-              rows: 2
-          - type: tile
-            entity: light.study_hallway_wall_light_1
-            name: Wall light 1
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: light.study_hallway_wall_light_2
-            name: Wall light 2
             grid_options:
               columns: 6
       - type: grid
