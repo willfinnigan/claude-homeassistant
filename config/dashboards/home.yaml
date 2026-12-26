@@ -1490,6 +1490,8 @@ views:
     type: sections
     max_columns: 3
     sections:
+      # Estimates from Powercalc (packages/powercalc.yaml) unless a device
+      # measures itself (the dehumidifier's plug, the dimmers)
       - type: grid
         cards:
           - type: heading
@@ -1507,17 +1509,33 @@ views:
             grid_options:
               columns: 6
           - type: tile
+            entity: sensor.entertainment_power
+            name: TV and games
+            icon: mdi:television-classic
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.vacuums_power
+            name: Vacuums
+            icon: mdi:robot-vacuum
+            grid_options:
+              columns: 6
+          - type: tile
             entity: sensor.under_stairs_cupboard_dehumidifier_power
             name: Dehumidifier
             icon: mdi:air-humidifier
             grid_options:
               columns: 6
-          # What the smart lighting draws with nothing lit: bulbs on standby
-          # + wall modules (sensor.background_power, packages/powercalc.yaml)
+          # What the house draws with nothing in use: everything off but
+          # plugged in + wall modules + router, hubs and HA (sensor.background_power)
           - type: tile
             entity: sensor.background_power
             name: Background
             icon: mdi:power-sleep
+            tap_action: &to_background_power
+              action: navigate
+              navigation_path: /home-main/background-power
+            icon_tap_action: *to_background_power
             grid_options:
               columns: 6
           - type: history-graph
@@ -1526,77 +1544,59 @@ views:
             entities:
               - entity: sensor.all_lights_power
                 name: All lights
+              - entity: sensor.entertainment_power
+                name: TV and games
+              - entity: sensor.vacuums_power
+                name: Vacuums
               - entity: sensor.under_stairs_cupboard_dehumidifier_power
                 name: Dehumidifier
+              - entity: sensor.background_power
+                name: Background
             grid_options:
               columns: full
-      # Background: smart bulbs that are off (Powercalc profiles) and what the
-      # wall relays and dimmers draw themselves (constant; most are estimates)
       - type: grid
         cards:
           - type: heading
-            heading: Background
-            icon: mdi:power-sleep
+            heading: TV and games
+            icon: mdi:television-classic
           - type: tile
-            entity: sensor.all_standby_power
-            name: Bulbs on standby
-            icon: mdi:lightbulb-outline
+            entity: sensor.tv_power
+            name: TV
+            icon: mdi:television
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.smart_modules_power
-            name: Wall modules
-            icon: mdi:light-switch
+            entity: sensor.soundbar_power
+            name: Soundbar
+            icon: mdi:soundbar
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.ps5_power
+            name: PS5
+            icon: mdi:sony-playstation
             grid_options:
               columns: 6
           - type: heading
-            heading: Wall modules
+            heading: Vacuums
             heading_style: subtitle
+          - type: tile
+            entity: sensor.eufy_s1_power
+            name: eufy S1
+            icon: mdi:robot-vacuum
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.robovac_power
+            name: RoboVac
+            icon: mdi:robot-vacuum
+            grid_options:
+              columns: 6
           - type: markdown
             text_only: true
             content: >-
-              The two relays are measured figures; the dual relays and dimmers
-              are estimates (packages/powercalc.yaml).
-          - type: tile
-            entity: sensor.workshop_relay_module_power
-            name: Workshop relay
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.outside_back_lights_relay_module_power
-            name: Outside relay
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.kitchen_relay_1_module_power
-            name: Kitchen relay 1
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.kitchen_relay_2_module_power
-            name: Kitchen relay 2
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.family_room_wall_switch_module_power
-            name: Family room switch
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.dining_room_main_dimmer_module_power
-            name: Dining main dimmer
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.dining_room_wall_dimmer_module_power
-            name: Dining wall dimmer
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.front_room_dimmer_module_power
-            name: Front room dimmer
-            grid_options:
-              columns: 6
+              Estimated from what each device is doing (PS5: rest mode, menus or
+              playing; eufy S1: drying the mop, emptying, charging).
       - type: grid
         cards:
           - type: heading
@@ -1613,8 +1613,18 @@ views:
             grid_options:
               columns: 6
           - type: statistic
-            entity: sensor.all_standby_energy
-            name: Bulb standby today
+            entity: sensor.entertainment_energy
+            name: TV and games today
+            icon: mdi:television-classic
+            stat_type: change
+            period:
+              calendar:
+                period: day
+            grid_options:
+              columns: 6
+          - type: statistic
+            entity: sensor.background_energy
+            name: Background today
             icon: mdi:power-sleep
             stat_type: change
             period:
@@ -1642,6 +1652,12 @@ views:
             entities:
               - entity: sensor.all_lights_energy
                 name: All lights
+              - entity: sensor.entertainment_energy
+                name: TV and games
+              - entity: sensor.vacuums_energy
+                name: Vacuums
+              - entity: sensor.background_energy
+                name: Background
               - entity: sensor.under_stairs_cupboard_dehumidifier_energy
                 name: Dehumidifier
             grid_options:
@@ -1878,3 +1894,146 @@ views:
             name: Hue Go
             grid_options:
               columns: 6
+  # Background power: the breakdown behind the Background tile (subview)
+  - title: Background power
+    path: background-power
+    icon: mdi:power-sleep
+    subview: true
+    back_path: /home-main/power
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: What the house draws with nothing in use
+            icon: mdi:power-sleep
+          - type: tile
+            entity: sensor.background_power
+            name: Background
+            icon: mdi:power-sleep
+            color: amber
+            grid_options:
+              columns: 6
+          - type: distribution
+            entities:
+              - entity: sensor.always_on_power
+                name: Router, hubs and HA
+              - entity: sensor.all_standby_power
+                name: Off but plugged in
+              - entity: sensor.smart_modules_power
+                name: Wall modules
+          - type: tile
+            entity: sensor.always_on_power
+            name: Router, hubs and HA
+            icon: mdi:router-wireless
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.all_standby_power
+            name: Off but plugged in
+            icon: mdi:power-plug-outline
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.smart_modules_power
+            name: Wall modules
+            icon: mdi:light-switch
+            grid_options:
+              columns: 6
+          - type: markdown
+            text_only: true
+            content: >-
+              "Off but plugged in" is bulbs that are off, the TV and soundbar on
+              standby, the PS5 in rest mode and the vacuum docks when idle (their own tiles are on the Power tab). Mostly estimates:
+              see packages/powercalc.yaml for the sources.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Router, hubs and HA
+            icon: mdi:router-wireless
+          - type: tile
+            entity: sensor.router_power
+            name: Router
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.home_assistant_power
+            name: Home Assistant
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.hive_hub_power
+            name: Hive hub
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.neohub_power
+            name: NeoHub
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.neostat_thermostats_power
+            name: Underfloor thermostats
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.cat_flap_hub_power
+            name: Cat flap hub
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Wall modules
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.workshop_relay_module_power
+            name: Workshop relay
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.outside_back_lights_relay_module_power
+            name: Outside relay
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kitchen_relay_1_module_power
+            name: Kitchen relay 1
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kitchen_relay_2_module_power
+            name: Kitchen relay 2
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.family_room_wall_switch_module_power
+            name: Family room switch
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.dining_room_main_dimmer_module_power
+            name: Dining main dimmer
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.dining_room_wall_dimmer_module_power
+            name: Dining wall dimmer
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.front_room_dimmer_module_power
+            name: Front room dimmer
+            grid_options:
+              columns: 6
+          - type: statistics-graph
+            title: Last 7 days (kWh per day)
+            chart_type: bar
+            period: day
+            days_to_show: 7
+            stat_types:
+              - change
+            entities:
+              - entity: sensor.background_energy
+                name: Background
+            grid_options:
+              columns: full

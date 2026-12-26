@@ -53,7 +53,11 @@ This project uses **two separate exclude files** for different sync operations:
     downstairs; NeoHub underfloor = Family room, Study, Utility room)
   - `packages/powercalc.yaml` - Powercalc (Marketplace) power/energy estimates per
     light; room totals `sensor.<room>_lights_power/_energy` built from HA areas
-    (`include: area:`), summed into `sensor.all_lights_power/_energy` (Power tab).
+    (`include: area:`, filtered to lights and the dimmers' meters), summed into
+    `sensor.all_lights_power/_energy`; Entertainment, Vacuums (by state) and
+    Always on groups; `sensor.background_power` = all standby + wall modules +
+    always on (Power tab, Background power subview). Off/unavailable states
+    count as standby; don't set `unavailable_power` (it bypasses that).
     New YAML groups need a `unique_id` or the reference validator can't see them;
     reload with `powercalc.reload` (a brand-new `powercalc:` section needs a restart)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named

@@ -13,16 +13,21 @@
 # 2. Room totals from the HA areas: each "<Room> lights" group includes every
 #    power sensor in that area (sensor.<room>_lights_power / _energy), so a
 #    light added to a room counts once it has an estimate here (or its own
-#    meter). Any other power meter put in one of these areas (e.g. a smart
-#    plug) would count too: give it its own group then.
+#    meter). The filter keeps them to lights and the dimmers' own meters
+#    (sensor.*_lights_power), so the TV etc. in the same area don't count.
 # 3. "All lights" adds up the rooms (sensor.all_lights_power / _energy).
 #    Lights with no area aren't counted.
 #
 # 4. Smart modules: what the wall relays and dimmers draw themselves, as
 #    constant estimates on sensor.dummy (so they belong to no device or area
-#    and stay out of the room totals). "Background" adds them to Powercalc's
-#    own sensor.all_standby_power (smart bulbs that are off, from their
-#    profiles): roughly what the smart lighting costs when nothing is lit.
+#    and stay out of the room totals).
+# 5. Entertainment (TV, soundbar, PS5) and vacuums, by state.
+# 6. Always on: router, HA host, hubs and thermostats, as constants.
+# 7. Background = Powercalc's sensor.all_standby_power (everything that's off
+#    but plugged in: bulbs, the TV and soundbar in standby, the PS5 in rest
+#    mode, idle vacuum docks) + smart modules + always on: what the house
+#    draws with nothing in use. The figures for 4-6 come from research
+#    (2026-12-26); "ESTIMATE" marks ones nobody has measured.
 #
 # The Power tab of the Home dashboard shows these. Not estimated yet (wattage
 # unknown): kitchen pendants and top strip, workshop, outside back lights,
@@ -63,30 +68,40 @@ powercalc:
           unique_id: powercalc_family_room_lights
           include:
             area: family_room
+            filter: &lights_only
+              or:
+                - domain: light
+                - wildcard: "sensor.*_lights_power"
         - create_group: Kitchen lights
           unique_id: powercalc_kitchen_lights
           include:
             area: kitchen
+            filter: *lights_only
         - create_group: Dining room lights
           unique_id: powercalc_dining_room_lights
           include:
             area: dining_room
+            filter: *lights_only
         - create_group: Front room lights
           unique_id: powercalc_front_room_lights
           include:
             area: front_room
+            filter: *lights_only
         - create_group: Study lights
           unique_id: powercalc_study_lights
           include:
             area: study
+            filter: *lights_only
         - create_group: Bedroom lights
           unique_id: powercalc_bedroom_lights
           include:
             area: bedroom
+            filter: *lights_only
         - create_group: "Callie's room lights"
           unique_id: powercalc_callie_s_room_lights
           include:
             area: callie_s_room
+            filter: *lights_only
 
     # 4. Smart modules (constant, W), checked 2026-12-26:
     # - ZBMINIR2 (workshop, outside): MEASURED 0.14 W idle, 0.53 W relay on
@@ -145,8 +160,120 @@ powercalc:
           fixed:
             power: 0.5
 
-# Background: smart bulbs on standby + smart modules (W). A template sensor,
-# because a Powercalc YAML group can't take existing sensors as members.
+    # 5. Entertainment. Off/unavailable = standby_power (counted in All
+    # standby; don't set unavailable_power, which bypasses that).
+    - create_group: Entertainment
+      unique_id: powercalc_entertainment
+      entities:
+        # LG OLED55C54LA: EU energy label 77.4 W on (SDR, default picture;
+        # HDR up to 191 W), 2.0 W networked standby (woken over the network)
+        - entity_id: media_player.lg_webos_tv_oled55c54la_dekqljp
+          name: TV
+          unique_id: powercalc_tv
+          fixed:
+            power: 80
+          standby_power: 2.0
+        # LG SC9S: rated 75 W (bar + sub) is a maximum; ESTIMATE 30 W at TV
+        # volume. Standby 2.0 W networked (bar) + 0.5 W (sub)
+        - entity_id: media_player.192_168_1_190
+          name: Soundbar
+          unique_id: powercalc_soundbar
+          fixed:
+            power: 30
+          standby_power: 2.5
+        # PS5 (PlayStation Network: off = rest mode or off, on = menus,
+        # playing = in a game or app). Sony's EU ecodesign figures: rest mode
+        # with internet + USB power 3.2-4.7 W, menu 43-47 W, gaming 197-218 W
+        # (Pro ~230 W)
+        - entity_id: media_player.playstation_5
+          name: PS5
+          unique_id: powercalc_ps5
+          fixed:
+            states_power:
+              "on": 45
+              playing: 200
+          standby_power: 4.5
+
+    # Vacuums: idle = standby_power (counted in All standby).
+    - create_group: Vacuums
+      unique_id: powercalc_vacuums
+      entities:
+        # eufy S1 (T2071) and its All-in-One Station. ESTIMATES: station idle
+        # 3 W (eufy: 2-5 W docked); hot-air mop drying ~100 W (eufy: about
+        # 0.3 kWh per dry, 2-4 h); emptying dust ~600 W (seconds); washing and
+        # water ~30 W; robot charging ~35 W (docked below 100 %)
+        - entity_id: vacuum.robovac_2
+          name: eufy S1
+          unique_id: powercalc_eufy_s1
+          calculation_enabled_condition: >-
+            {{ not is_state('sensor.robovac_2_dock_status', 'Idle')
+               or (is_state('vacuum.robovac_2', 'docked')
+                   and states('sensor.robovac_2_battery') | int(100) < 100) }}
+          fixed:
+            power: >-
+              {% set dock = states('sensor.robovac_2_dock_status') %}
+              {% if dock == 'Drying' %}100
+              {% elif dock == 'Emptying dust' %}600
+              {% elif dock != 'Idle' %}30
+              {% else %}35{% endif %}
+          standby_power: 3
+        # eufy RoboVac X8 (T2262), plain charging dock: 0.44 W idle (charger
+        # efficiency test record); ESTIMATE ~25 W while charging
+        - entity_id: vacuum.robovac
+          name: RoboVac
+          unique_id: powercalc_robovac
+          calculation_enabled_condition: >-
+            {{ is_state('sensor.robovac_task_status', 'Charging') }}
+          fixed:
+            power: 25
+          standby_power: 0.5
+
+    # 6. Always on (constant, W)
+    - create_group: Always on
+      unique_id: powercalc_always_on
+      entities:
+        # brsk hub (Sagemcom F@st 5598): Sagemcom's EU figure with Wi-Fi on
+        # and ports connected (6.1 W when idle a while)
+        - entity_id: sensor.dummy
+          name: Router
+          unique_id: powercalc_router
+          fixed:
+            power: 7.5
+        # ODROID-N2+ (1.6-2.2 W idle) + 12 V PSU losses + Zigbee dongle
+        - entity_id: sensor.dummy
+          name: Home Assistant
+          unique_id: powercalc_home_assistant_host
+          fixed:
+            power: 3.0
+        # One measured reading: 1.9 W
+        - entity_id: sensor.dummy
+          name: Hive hub
+          unique_id: powercalc_hive_hub
+          fixed:
+            power: 2.0
+        # ESTIMATE: no published figure
+        - entity_id: sensor.dummy
+          name: NeoHub
+          unique_id: powercalc_neohub
+          fixed:
+            power: 2.0
+        # ESTIMATE: mains thermostats ~0.5-1 W each; Family room, Study,
+        # Utility room
+        - entity_id: sensor.dummy
+          name: NeoStat thermostats
+          unique_id: powercalc_neostats
+          fixed:
+            power: 2.1
+        # ESTIMATE: no published figure
+        - entity_id: sensor.dummy
+          name: Cat flap hub
+          unique_id: powercalc_surepet_hub
+          fixed:
+            power: 1.0
+
+# 7. Background (W): everything off but plugged in + smart modules + always
+# on. A template sensor, because a Powercalc YAML group can't take existing
+# sensors as members; its energy comes from the integration sensor below.
 template:
   - sensor:
       - name: Background power
@@ -157,6 +284,16 @@ template:
         icon: mdi:power-sleep
         state: >-
           {{ (states('sensor.all_standby_power') | float(0)
-              + states('sensor.smart_modules_power') | float(0)) | round(2) }}
+              + states('sensor.smart_modules_power') | float(0)
+              + states('sensor.always_on_power') | float(0)) | round(2) }}
         availability: >-
-          {{ has_value('sensor.all_standby_power') or has_value('sensor.smart_modules_power') }}
+          {{ has_value('sensor.all_standby_power') or has_value('sensor.always_on_power') }}
+
+sensor:
+  - platform: integration
+    name: Background energy
+    unique_id: background_energy
+    source: sensor.background_power
+    unit_prefix: k
+    method: left
+    round: 3
