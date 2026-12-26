@@ -17,16 +17,12 @@ views:
       - type: entity
         entity: weather.forecast_home
     sections:
-      # Lighting: quick actions, then a tile for each room that is lit right
-      # now (sensor.<room>_lighting; tap for the Lights tab)
+      # Quick actions: whole-house lighting buttons and the Fun modes
       - type: grid
         cards:
           - type: heading
-            heading: Lighting
-            icon: mdi:lightbulb-group
-            tap_action:
-              action: navigate
-              navigation_path: /home-main/lights
+            heading: Quick actions
+            icon: mdi:gesture-tap-button
           - type: tile
             entity: script.lighting_downstairs_lamps
             name: Downstairs lamps
@@ -80,6 +76,16 @@ views:
               - condition: state
                 entity: sensor.lighting_mode
                 state_not: "off"
+      # Lights on: a tile for each room that is lit right now
+      # (sensor.<room>_lighting; tap for the Lights tab)
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights on
+            icon: mdi:lightbulb-group
+            tap_action:
+              action: navigate
+              navigation_path: /home-main/lights
           - type: markdown
             content: All lights are off.
             text_only: true
@@ -231,39 +237,35 @@ views:
             state_content: current_temperature
             grid_options:
               columns: 6
-      # Presence: people and the cats (cat flap), and recent motion
+      # Who's home: people as tiles; the cats (cat flap) as a compact row.
+      # Motion sensors are on the Motion tab.
       - type: grid
         cards:
           - type: heading
-            heading: Presence
-            icon: mdi:account-group
+            heading: Who's home
+            icon: mdi:home-account
           - type: tile
             entity: person.will
             name: Will
             grid_options:
-              columns: 4
-          - type: tile
-            entity: binary_sensor.rupert
-            name: Rupert
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: binary_sensor.pearl
-            name: Pearl
-            grid_options:
-              columns: 4
-          - type: tile
-            entity: binary_sensor.hallway_motion
-            name: Hallway motion
-            state_content: last_changed
-            grid_options:
               columns: 6
-          - type: tile
-            entity: binary_sensor.workshop_motion_occupancy
-            name: Workshop motion
-            state_content: last_changed
-            grid_options:
-              columns: 6
+          - type: heading
+            heading: Cats
+            heading_style: subtitle
+            icon: mdi:cat
+            badges:
+              - type: entity
+                entity: binary_sensor.rupert
+                name: Rupert
+                state_content:
+                  - name
+                  - state
+              - type: entity
+                entity: binary_sensor.pearl
+                name: Pearl
+                state_content:
+                  - name
+                  - state
   # Lights: every room's lights and its On / Bright / Cozy / Off buttons
   - title: Lights
     path: lights
@@ -1231,6 +1233,67 @@ views:
           - type: tile
             entity: sensor.front_garden_1_temperature
             name: Outside
+  # Motion: the motion sensors and when they last saw something.
+  # binary_sensor.hallway_motion is a group of the two Hue hallway sensors.
+  - title: Motion
+    path: motion
+    icon: mdi:motion-sensor
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hallway
+            icon: mdi:motion-sensor
+          - type: tile
+            entity: binary_sensor.hallway_motion
+            name: Hallway (either sensor)
+            state_content:
+              - state
+              - last_changed
+            grid_options:
+              columns: full
+          - type: tile
+            entity: binary_sensor.hallway_hue_motion_occupancy
+            name: Hue sensor 1
+            state_content: last_changed
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.hallway_hue_motion_2_occupancy
+            name: Hue sensor 2
+            state_content: last_changed
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Workshop
+            icon: mdi:hammer-wrench
+          # Turns the workshop lights on (packages/workshop.yaml)
+          - type: tile
+            entity: binary_sensor.workshop_motion_occupancy
+            name: Workshop
+            state_content:
+              - state
+              - last_changed
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Last 24 hours
+            icon: mdi:history
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: binary_sensor.hallway_motion
+                name: Hallway
+              - entity: binary_sensor.workshop_motion_occupancy
+                name: Workshop
+            grid_options:
+              columns: full
   # Media: TV, PS5 and the soundbar. The TV and soundbar each have two
   # entities: the device itself (webOS / LG soundbar: power, volume, input,
   # sound mode) and its Chromecast (what's casting to it).
