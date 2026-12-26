@@ -14,6 +14,20 @@ BACKUP_DIR ?= backups
 VENV_PATH ?= venv
 TOOLS_PATH ?= tools
 
+# Away from home: when HA_HOST can't be reached over SSH and HA_HOST_REMOTE is
+# set (e.g. a Tailscale name), use HA_HOST_REMOTE and HA_URL_REMOTE instead.
+# Only checked for targets that talk to Home Assistant.
+HA_REMOTE_TARGETS := pull push reload status check-env pull-storage test-ssh test-rsync
+ifneq ($(HA_HOST_REMOTE),)
+ifneq ($(filter $(HA_REMOTE_TARGETS),$(MAKECMDGOALS)),)
+ifneq ($(shell ssh -o ConnectTimeout=3 -o BatchMode=yes $(HA_HOST) true >/dev/null 2>&1 && echo ok),ok)
+$(info Home network not reachable: using $(HA_HOST_REMOTE))
+HA_HOST := $(HA_HOST_REMOTE)
+HA_URL := $(or $(HA_URL_REMOTE),$(HA_URL))
+endif
+endif
+endif
+
 # Colors for output
 GREEN = \033[0;32m
 YELLOW = \033[1;33m
