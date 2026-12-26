@@ -1552,44 +1552,49 @@ views:
           - type: heading
             heading: Wall modules
             heading_style: subtitle
+          - type: markdown
+            text_only: true
+            content: >-
+              The two relays are measured figures; the dual relays and dimmers
+              are estimates (packages/powercalc.yaml).
           - type: tile
             entity: sensor.workshop_relay_module_power
-            name: Workshop relay (measured)
+            name: Workshop relay
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.outside_back_lights_relay_module_power
-            name: Outside back lights relay (measured)
+            name: Outside relay
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.kitchen_relay_1_module_power
-            name: Kitchen relay 1 (estimate)
+            name: Kitchen relay 1
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.kitchen_relay_2_module_power
-            name: Kitchen relay 2 (estimate)
+            name: Kitchen relay 2
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.family_room_wall_switch_module_power
-            name: Family room wall switch (estimate)
+            name: Family room switch
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.dining_room_main_dimmer_module_power
-            name: Dining room main dimmer (estimate)
+            name: Dining main dimmer
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.dining_room_wall_dimmer_module_power
-            name: Dining room wall dimmer (estimate)
+            name: Dining wall dimmer
             grid_options:
               columns: 6
           - type: tile
             entity: sensor.front_room_dimmer_module_power
-            name: Front room dimmer (estimate)
+            name: Front room dimmer
             grid_options:
               columns: 6
       - type: grid

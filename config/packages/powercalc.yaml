@@ -88,12 +88,19 @@ powercalc:
           include:
             area: callie_s_room
 
-    # 4. Smart modules (constant, W). ZBMINIR2: measured idle draw from
-    # Powercalc's library (0.14 W; 0.53 W while the relay is on, which these
-    # rarely are). MINI-ZB2GS dual relays: ESTIMATE ~0.4 W each plus ~0.2 W
-    # for the channel each keeps on (Powercalc has no profile; the similar
-    # ZBMINI measures 0.33-0.49 W). Repenic RD-250ZG dimmers: ESTIMATE
-    # ~0.5 W each (their meters measure only the bulbs).
+    # 4. Smart modules (constant, W), checked 2026-12-26:
+    # - ZBMINIR2 (workshop, outside): MEASURED 0.14 W idle, 0.53 W relay on
+    #   (Powercalc library; discussion #3108, two hobbyist measurements);
+    #   these relays are rarely on, so the idle figure is used.
+    # - MINI-ZB2GS dual relays: ESTIMATE 0.35 W idle + ~0.3 W per relay held
+    #   on = 0.65 W, as each keeps one detached channel on to power smart
+    #   bulbs. No published measurement; one review says ~0.3 W standby, the
+    #   similar ZBMINI measures 0.33 W idle / +0.16 W on, the ZBMINIR2 +0.39 W.
+    # - Repenic RD-250ZG dimmers: ESTIMATE 0.5 W (range ~0.3-0.8 W). Repenic
+    #   publishes no figure; similar Zigbee dimmers are 0.45-0.78 W. Their
+    #   built-in meters read 0 W with the light off, so they almost certainly
+    #   don't include the dimmer's own draw.
+    # A plug-in power meter would settle the estimates.
     - create_group: Smart modules
       unique_id: powercalc_smart_modules
       entities:
@@ -111,17 +118,17 @@ powercalc:
           name: Kitchen relay 1 module
           unique_id: powercalc_module_kitchen_relay_1
           fixed:
-            power: 0.6
+            power: 0.65
         - entity_id: sensor.dummy
           name: Kitchen relay 2 module
           unique_id: powercalc_module_kitchen_relay_2
           fixed:
-            power: 0.6
+            power: 0.65
         - entity_id: sensor.dummy
           name: Family room wall switch module
           unique_id: powercalc_module_family_room_wall_switch
           fixed:
-            power: 0.6
+            power: 0.65
         - entity_id: sensor.dummy
           name: Dining room main dimmer module
           unique_id: powercalc_module_dining_room_main_dimmer
