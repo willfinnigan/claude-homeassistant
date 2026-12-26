@@ -7,7 +7,8 @@
 # toggle, the rest of the tile for the brightness/colour dialog).
 title: Home
 views:
-  - title: Home
+  # Overview: the glance and everyday quick actions; room detail is on Lights
+  - title: Overview
     path: home
     icon: mdi:home
     type: sections
@@ -56,6 +57,18 @@ views:
               - condition: state
                 entity: sensor.lighting_mode
                 state_not: "off"
+          # Opens the Fun subview (special lighting modes); shows the active mode
+          - type: tile
+            entity: sensor.lighting_mode
+            name: Fun modes
+            icon: mdi:party-popper
+            color: purple
+            tap_action: &open_fun
+              action: navigate
+              navigation_path: /home-main/fun
+            icon_tap_action: *open_fun
+            grid_options:
+              columns: full
           - type: tile
             entity: script.lighting_all_off
             name: All lights off
@@ -76,16 +89,13 @@ views:
               - type: target-temperature
             grid_options:
               columns: full
-          - type: tile
-            entity: vacuum.robovac
-            name: Upstairs vacuum
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: vacuum.robovac_2
-            name: Downstairs vacuum
-            grid_options:
-              columns: 6
+  # Lights: every room's lights and its On / Bright / Cozy / Off buttons
+  - title: Lights
+    path: lights
+    icon: mdi:lightbulb-group
+    type: sections
+    max_columns: 4
+    sections:
       - type: grid
         cards:
           - type: heading
@@ -768,26 +778,14 @@ views:
             name: Lights
             grid_options:
               columns: 6
-      - type: grid
-        cards:
-          - type: heading
-            heading: TV and music
-            icon: mdi:television
-          - type: tile
-            entity: media_player.lg_webos_tv_oled55c54la
-            name: TV
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: media_player.soundbar
-            name: Soundbar
-            grid_options:
-              columns: 6
   # Fun scenes: special lighting modes (packages/modes/<mode>.yaml), turned on
   # via script.lighting_mode, which saves the lights for "Back to normal".
+  # A subview (no tab), opened from the "Fun modes" tile on Overview.
   - title: Fun
     path: fun
     icon: mdi:party-popper
+    subview: true
+    back_path: /home-main/home
     type: sections
     max_columns: 4
     sections:
@@ -1135,3 +1133,159 @@ views:
           - type: tile
             entity: sensor.front_garden_1_temperature
             name: Outside
+  # Media: TV, PS5 and the soundbar. The TV and soundbar each have two
+  # entities: the device itself (webOS / LG soundbar: power, volume, input,
+  # sound mode) and its Chromecast (what's casting to it).
+  - title: Media
+    path: media
+    icon: mdi:television-play
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: TV
+            icon: mdi:television
+          - type: tile
+            entity: media_player.lg_webos_tv_oled55c54la_dekqljp
+            name: TV
+            features_position: bottom
+            features:
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: full
+          - type: tile
+            entity: media_player.lg_webos_tv_oled55c54la
+            name: Casting to TV
+            features_position: bottom
+            features:
+              - type: media-player-playback
+            grid_options:
+              columns: full
+          - type: tile
+            entity: media_player.playstation_5
+            name: PlayStation 5
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Soundbar
+            icon: mdi:soundbar
+          - type: tile
+            entity: media_player.192_168_1_190
+            name: Soundbar
+            features_position: bottom
+            features:
+              - type: media-player-volume-slider
+              - type: media-player-sound-mode
+              - type: media-player-source
+            grid_options:
+              columns: full
+          - type: tile
+            entity: media_player.soundbar
+            name: Music on the soundbar
+            features_position: bottom
+            features:
+              - type: media-player-playback
+            grid_options:
+              columns: full
+  # Appliances: the vacuums (eufy-clean). Upstairs = X8 (vacuum.robovac),
+  # downstairs = S1 (vacuum.robovac_2, with dock, room cleaning and map).
+  - title: Appliances
+    path: appliances
+    icon: mdi:robot-vacuum
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Upstairs vacuum
+            icon: mdi:robot-vacuum
+            badges:
+              - type: entity
+                entity: sensor.robovac_battery
+          - type: tile
+            entity: vacuum.robovac
+            name: Upstairs vacuum
+            features_position: bottom
+            features:
+              - type: vacuum-commands
+                commands:
+                  - start_pause
+                  - stop
+                  - return_home
+            grid_options:
+              columns: full
+          # Cleans, pauses on the way back for the dust tray to be emptied,
+          # then docks (scripts.yaml)
+          - type: tile
+            entity: script.robovac_clean_and_empty
+            name: Clean, then empty the tray
+            icon: mdi:delete-empty
+            hide_state: true
+            tap_action: &clean_and_empty
+              action: perform-action
+              perform_action: script.robovac_clean_and_empty
+              confirmation:
+                text: Start the upstairs vacuum?
+            icon_tap_action: *clean_and_empty
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Downstairs vacuum
+            icon: mdi:robot-vacuum
+            badges:
+              - type: entity
+                entity: sensor.robovac_2_battery
+          - type: tile
+            entity: vacuum.robovac_2
+            name: Downstairs vacuum
+            features_position: bottom
+            features:
+              - type: vacuum-commands
+                commands:
+                  - start_pause
+                  - stop
+                  - return_home
+            grid_options:
+              columns: full
+          - type: tile
+            entity: select.robovac_2_clean_room
+            name: Clean one room
+            features_position: bottom
+            features:
+              - type: select-options
+            grid_options:
+              columns: full
+          - type: tile
+            entity: button.robovac_2_empty_dust_bin
+            tap_action: &empty_bin
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.robovac_2_empty_dust_bin
+            icon_tap_action: *empty_bin
+            name: Empty dust bin
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: button.robovac_2_wash_mop
+            tap_action: &wash_mop
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.robovac_2_wash_mop
+            icon_tap_action: *wash_mop
+            name: Wash mop
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.robovac_2_map
+            name: Map
+            camera_view: auto
