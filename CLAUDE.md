@@ -50,7 +50,7 @@ This project uses **two separate exclude files** for different sync operations:
     buttons go on the Fun view of `dashboards/home.yaml`
   - `packages/heating.yaml` - `binary_sensor.heating_on`: on while either heating
     system calls for heat (Hive `climate.thermostat` = upstairs and the rest of
-    downstairs; NeoHub underfloor = Study, Front room, Utility room)
+    downstairs; NeoHub underfloor = Family room, Study, Utility room)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,

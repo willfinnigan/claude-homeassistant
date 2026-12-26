@@ -220,8 +220,8 @@ views:
             heading: Underfloor (NeoHub)
             heading_style: subtitle
           - type: tile
-            entity: climate.front_room_front_room
-            name: Front room
+            entity: climate.family_room_family_room
+            name: Family room
             state_content: current_temperature
             grid_options:
               columns: 6
@@ -1081,8 +1081,8 @@ views:
             features:
               - type: target-temperature
           - type: tile
-            entity: climate.front_room_front_room
-            name: Front room
+            entity: climate.family_room_family_room
+            name: Family room
             features:
               - type: target-temperature
           - type: tile
