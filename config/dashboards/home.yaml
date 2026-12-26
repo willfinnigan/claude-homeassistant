@@ -2015,8 +2015,6 @@ views:
             entities:
               - entity: sensor.always_on_power
                 name: Router, hubs and HA
-              - entity: sensor.heating_electrics_power
-                name: Heating
               - entity: sensor.all_standby_power
                 name: Off but plugged in
               - entity: sensor.smart_modules_power
@@ -2042,10 +2040,60 @@ views:
           - type: markdown
             text_only: true
             content: >-
-              "Off but plugged in" is bulbs that are off, the TV and soundbar on
-              standby, the PS5 in rest mode, the vacuum docks when idle and the
-              boiler, Hive receiver and underfloor wiring centre (their own tiles are on the Power tab). Mostly estimates:
-              see packages/powercalc.yaml for the sources.
+              "Off but plugged in" is everything with a power estimate that is
+              off or in standby right now: listed below. Mostly estimates: see
+              packages/powercalc.yaml for the sources.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Off but plugged in
+            icon: mdi:power-plug-outline
+          - type: markdown
+            # Live list: every Powercalc sensor whose device is in standby by
+            # Powercalc's own rule (source off/standby/unavailable, or its
+            # calculation_enabled_condition false). The vacuum conditions
+            # repeat those in packages/powercalc.yaml: keep them in step.
+            content: |-
+              {%- set cond = {
+                'vacuum.robovac_2': not is_state('sensor.robovac_2_dock_status', 'Idle')
+                    or (is_state('vacuum.robovac_2', 'docked')
+                        and states('sensor.robovac_2_battery') | int(100) < 100),
+                'vacuum.robovac': is_state('sensor.robovac_task_status', 'Charging'),
+              } %}
+              {%- set names = {
+                'binary_sensor.heating_on': 'Boiler and heating controls',
+                'media_player.lg_webos_tv_oled55c54la_dekqljp': 'TV',
+                'media_player.192_168_1_190': 'Soundbar',
+                'media_player.playstation_5': 'PS5',
+                'vacuum.robovac_2': 'eufy S1',
+                'vacuum.robovac': 'RoboVac',
+              } %}
+              {%- set ns = namespace(rows=[], total=0) %}
+              {%- for s in states.sensor
+                   | selectattr('attributes.integration', 'defined')
+                   | selectattr('attributes.integration', 'eq', 'powercalc')
+                   | selectattr('attributes.source_entity', 'defined')
+                   | rejectattr('attributes.source_entity', 'eq', 'sensor.dummy') %}
+                {%- set src = s.attributes.source_entity %}
+                {%- set st = states(src) %}
+                {%- if st in ['off', 'standby', 'unavailable'] or cond.get(src, true) == false %}
+                  {%- set w = s.state | float(0) %}
+                  {%- set ns.total = ns.total + w %}
+                  {%- set ns.rows = ns.rows + [{
+                        'name': names.get(src, state_attr(src, 'friendly_name') or s.name),
+                        'state': 'Standby' if src.startswith('media_player.') and st == 'unavailable'
+                                 else 'Not heating' if src == 'binary_sensor.heating_on'
+                                 else st | replace('_', ' ') | capitalize,
+                        'w': w}] %}
+                {%- endif %}
+              {%- endfor %}
+              {{ ns.rows | count }} devices right now, {{ '%.1f' | format(ns.total) }} W in all.
+
+              | Device | State | Watts |
+              |:--|:--|--:|
+              {%- for r in ns.rows | sort(attribute='name') | sort(attribute='w', reverse=true) %}
+              | {{ r.name }} | {{ r.state }} | {{ '%.2f' | format(r.w) }} |
+              {%- endfor %}
       - type: grid
         cards:
           - type: heading

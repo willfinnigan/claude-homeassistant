@@ -208,6 +208,9 @@ powercalc:
         # - ESTIMATES (eufy publishes none): emptying dust ~1000 W for 10-20 s
         #   (Roborock dock measured ~1200 W); washing and water ~40 W (Dreame
         #   measured 36.5 W); idle 3 W (eufy X10 station max 4 W)
+        # The calculation_enabled_conditions below are repeated in the
+        # "Off but plugged in" list on the Background power page
+        # (dashboards/home.yaml): change both together.
         - entity_id: vacuum.robovac_2
           name: eufy S1
           unique_id: powercalc_eufy_s1
