@@ -199,10 +199,15 @@ powercalc:
     - create_group: Vacuums
       unique_id: powercalc_vacuums
       entities:
-        # eufy S1 (T2071) and its All-in-One Station. ESTIMATES: station idle
-        # 3 W (eufy: 2-5 W docked); hot-air mop drying ~100 W (eufy: about
-        # 0.3 kWh per dry, 2-4 h); emptying dust ~600 W (seconds); washing and
-        # water ~30 W; robot charging ~35 W (docked below 100 %)
+        # eufy S1 (T2071) and its All-in-One Station:
+        # - mop drying (55 C hot air): 130 W average, from eufy's own figures
+        #   (Standard 0.585 kWh / ~4.5 h, Quick 0.39 kWh / ~3 h); the heater
+        #   probably cycles around that
+        # - charging the robot: 30 W (station output 25 V x 1.5 A, 99 Wh
+        #   battery, 3.6 h charge)
+        # - ESTIMATES (eufy publishes none): emptying dust ~1000 W for 10-20 s
+        #   (Roborock dock measured ~1200 W); washing and water ~40 W (Dreame
+        #   measured 36.5 W); idle 3 W (eufy X10 station max 4 W)
         - entity_id: vacuum.robovac_2
           name: eufy S1
           unique_id: powercalc_eufy_s1
@@ -213,10 +218,10 @@ powercalc:
           fixed:
             power: >-
               {% set dock = states('sensor.robovac_2_dock_status') %}
-              {% if dock == 'Drying' %}100
-              {% elif dock == 'Emptying dust' %}600
-              {% elif dock != 'Idle' %}30
-              {% else %}35{% endif %}
+              {% if dock == 'Drying' %}130
+              {% elif dock == 'Emptying dust' %}1000
+              {% elif dock != 'Idle' %}40
+              {% else %}30{% endif %}
           standby_power: 3
         # eufy RoboVac X8 (T2262), plain charging dock: 0.44 W idle (charger
         # efficiency test record); ESTIMATE ~25 W while charging
@@ -229,6 +234,25 @@ powercalc:
             power: 25
           standby_power: 0.5
 
+
+    # Heating electrics (gas boiler + wet underfloor), keyed on what calls
+    # for heat. ESTIMATES (boiler model unknown): boiler fan/pump/controls
+    # 90 W while firing (ErP 30-58 W, CT-clamp measurements 90-130 W);
+    # underfloor manifold pump 25 W (Grundfos UPM3 2-52 W) while any zone
+    # calls; actuators 2 W each (Heatmiser TA230). Off: boiler standby 4 W
+    # + Hive receiver 1 W + wiring centre 2 W, in All standby. Hot water
+    # isn't in HA, so the boiler firing for hot water isn't counted.
+    - entity_id: binary_sensor.heating_on
+      name: Heating electrics
+      unique_id: powercalc_heating_electrics
+      fixed:
+        power: >-
+          {% set ufh = expand('climate.family_room_family_room', 'climate.study_study',
+                              'climate.utility_room_utility_room')
+             | selectattr('attributes.hvac_action', 'defined')
+             | selectattr('attributes.hvac_action', 'eq', 'heating') | list | count %}
+          {{ 90 + (25 + 2 * ufh if ufh > 0 else 0) }}
+      standby_power: 7
     # 6. Always on (constant, W)
     - create_group: Always on
       unique_id: powercalc_always_on
@@ -277,7 +301,7 @@ powercalc:
 # sensors as members; its energy comes from the integration sensor below.
 template:
   - sensor:
-      # 8. Total: the six segments, which don't overlap (each device's standby
+      # 8. Total: the seven segments, which don't overlap (each device's standby
       # is in its own segment; Background cuts across them). Only what's
       # tracked here: not the fridge, oven, washing machine etc.
       - name: Total power
@@ -292,7 +316,8 @@ template:
               + states('sensor.vacuums_power') | float(0)
               + states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0)
               + states('sensor.smart_modules_power') | float(0)
-              + states('sensor.always_on_power') | float(0)) | round(1) }}
+              + states('sensor.always_on_power') | float(0)
+              + states('sensor.heating_electrics_power') | float(0)) | round(1) }}
         availability: "{{ has_value('sensor.all_lights_power') }}"
       - name: Total last 24 hours
         unique_id: total_energy_last_24_hours
@@ -305,7 +330,8 @@ template:
               + states('sensor.vacuums_last_24_hours') | float(0)
               + states('sensor.dehumidifier_last_24_hours') | float(0)
               + states('sensor.wall_modules_last_24_hours') | float(0)
-              + states('sensor.always_on_last_24_hours') | float(0)) | round(2) }}
+              + states('sensor.always_on_last_24_hours') | float(0)
+              + states('sensor.heating_last_24_hours') | float(0)) | round(2) }}
       - name: Background power
         unique_id: background_power
         device_class: power
@@ -381,6 +407,14 @@ sensor:
     name: Always on last 24 hours
     unique_id: always_on_energy_last_24_hours
     entity_id: sensor.always_on_energy
+    state_characteristic: change
+    max_age:
+      hours: 24
+    precision: 2
+  - platform: statistics
+    name: Heating last 24 hours
+    unique_id: heating_electrics_energy_last_24_hours
+    entity_id: sensor.heating_electrics_energy
     state_characteristic: change
     max_age:
       hours: 24

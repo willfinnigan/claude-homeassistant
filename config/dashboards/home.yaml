@@ -1531,6 +1531,8 @@ views:
                 name: Wall switches and modules
               - entity: sensor.always_on_power
                 name: Router, hubs and HA
+              - entity: sensor.heating_electrics_power
+                name: Heating
           - type: heading
             heading: Last 24 hours
             heading_style: subtitle
@@ -1548,6 +1550,8 @@ views:
                 name: Wall switches and modules
               - entity: sensor.always_on_last_24_hours
                 name: Router, hubs and HA
+              - entity: sensor.heating_last_24_hours
+                name: Heating
           - type: statistics-graph
             title: Last 24 hours by hour (kWh)
             chart_type: bar
@@ -1568,13 +1572,16 @@ views:
                 name: Wall switches and modules
               - entity: sensor.always_on_energy
                 name: Router, hubs and HA
+              - entity: sensor.heating_electrics_energy
+                name: Heating
             grid_options:
               columns: full
           - type: markdown
             text_only: true
             content: >-
               Only what Home Assistant tracks: not the fridge, cooker, washing
-              machine and so on. Mostly estimates (packages/powercalc.yaml).
+              machine and so on. Heating is the boiler and underfloor pump's
+              electricity (not the gas), and not when it heats hot water. Mostly estimates (packages/powercalc.yaml).
       - type: grid
         cards:
           - type: heading
@@ -1607,6 +1614,12 @@ views:
             entity: sensor.under_stairs_cupboard_dehumidifier_power
             name: Dehumidifier
             icon: mdi:air-humidifier
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.heating_electrics_power
+            name: Heating electrics
+            icon: mdi:radiator
             grid_options:
               columns: 6
           # What the house draws with nothing in use: everything off but
@@ -2002,6 +2015,8 @@ views:
             entities:
               - entity: sensor.always_on_power
                 name: Router, hubs and HA
+              - entity: sensor.heating_electrics_power
+                name: Heating
               - entity: sensor.all_standby_power
                 name: Off but plugged in
               - entity: sensor.smart_modules_power
@@ -2028,7 +2043,8 @@ views:
             text_only: true
             content: >-
               "Off but plugged in" is bulbs that are off, the TV and soundbar on
-              standby, the PS5 in rest mode and the vacuum docks when idle (their own tiles are on the Power tab). Mostly estimates:
+              standby, the PS5 in rest mode, the vacuum docks when idle and the
+              boiler, Hive receiver and underfloor wiring centre (their own tiles are on the Power tab). Mostly estimates:
               see packages/powercalc.yaml for the sources.
       - type: grid
         cards:
