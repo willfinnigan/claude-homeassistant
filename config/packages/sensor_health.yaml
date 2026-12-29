@@ -38,6 +38,7 @@ automation:
           - sensor.eucalyptus_2_battery
           - sensor.front_garden_1_battery
           - sensor.dining_room_switch_battery
+          - sensor.electricity_meter_battery
         to: unavailable
         for:
           minutes: 15
@@ -107,6 +108,7 @@ automation:
           - sensor.study_lamp_switch_battery
           - sensor.study_hallway_tap_dial_battery
           - sensor.home_callies_room_switch_battery
+          - sensor.electricity_meter_battery
         below: 20
     actions:
       - action: notify.mobile_app_iphone

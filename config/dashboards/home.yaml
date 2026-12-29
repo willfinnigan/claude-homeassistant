@@ -1490,10 +1490,11 @@ views:
     type: sections
     max_columns: 3
     sections:
-      # Estimates from Powercalc (packages/powercalc.yaml) unless a device
-      # measures itself (the dehumidifier's plug, the dimmers). The six
-      # segments don't overlap and add up to the total; Background (below)
-      # cuts across them.
+      # Whole house: measured at the meter (packages/electricity_meter.yaml).
+      # Segments: estimates from Powercalc (packages/powercalc.yaml) unless a
+      # device measures itself (the dehumidifier's plug, the dimmers). The seven
+      # segments don't overlap and add up to "Tracked"; "Everything else" is the
+      # meter minus that. Background (below) cuts across them.
       - type: grid
         column_span: 3
         cards:
@@ -1501,17 +1502,29 @@ views:
             heading: Overview
             icon: mdi:home-lightning-bolt
           - type: tile
-            entity: sensor.total_power
-            name: Total now
+            entity: sensor.electricity_meter_power
+            name: Whole house now
             icon: mdi:home-lightning-bolt
             color: amber
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.total_last_24_hours
+            entity: sensor.house_last_24_hours
             name: Last 24 hours
             icon: mdi:history
             color: amber
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.total_power
+            name: Tracked now
+            icon: mdi:chart-donut
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.untracked_power
+            name: Everything else now
+            icon: mdi:help-circle-outline
             grid_options:
               columns: 6
           - type: heading
@@ -1533,6 +1546,8 @@ views:
                 name: Router, hubs and HA
               - entity: sensor.heating_electrics_power
                 name: Heating
+              - entity: sensor.untracked_power
+                name: Everything else
           - type: heading
             heading: Last 24 hours
             heading_style: subtitle
@@ -1552,6 +1567,8 @@ views:
                 name: Router, hubs and HA
               - entity: sensor.heating_last_24_hours
                 name: Heating
+              - entity: sensor.untracked_last_24_hours
+                name: Everything else
           - type: statistics-graph
             title: Last 24 hours by hour (kWh)
             chart_type: bar
@@ -1579,9 +1596,12 @@ views:
           - type: markdown
             text_only: true
             content: >-
-              Only what Home Assistant tracks: not the fridge, cooker, washing
-              machine and so on. Heating is the boiler and underfloor pump's
-              electricity (not the gas), and not when it heats hot water. Mostly estimates (packages/powercalc.yaml).
+              Whole house is measured at the electricity meter. The segments
+              are mostly estimates (packages/powercalc.yaml); "Everything else"
+              is what they miss: the fridge, cooker, washing machine and so on.
+              Heating is the boiler and underfloor pump's electricity (not the
+              gas), and not when it heats hot water. The Energy panel has the
+              same split by day, week and month.
       - type: grid
         cards:
           - type: heading

@@ -438,6 +438,14 @@ class ReferenceValidator:
                                             name, str
                                         ) and self._is_valid_object_id(name):
                                             entities.add(f"{sensor_type}.{name}")
+                                # Other platforms (statistics, integration, ...)
+                                # take their entity_id from the name
+                                elif "platform" in item and item.get("name"):
+                                    object_id = self._slugify_object_id(
+                                        str(item["name"])
+                                    )
+                                    if object_id:
+                                        entities.add(f"{sensor_type}.{object_id}")
 
         except Exception:
             pass  # Ignore errors
