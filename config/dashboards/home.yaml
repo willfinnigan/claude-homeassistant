@@ -1492,7 +1492,7 @@ views:
     sections:
       # Whole house: measured at the meter (packages/electricity_meter.yaml).
       # Segments: estimates from Powercalc (packages/powercalc.yaml) unless a
-      # device measures itself (the dehumidifier's plug, the dimmers). The seven
+      # device measures itself (the dehumidifier's plug, the dimmers). The six
       # segments don't overlap and add up to "Tracked"; "Everything else" is the
       # meter minus that. Background (below) cuts across them.
       - type: grid
@@ -1536,8 +1536,6 @@ views:
                 name: Lights
               - entity: sensor.entertainment_power
                 name: TV and games
-              - entity: sensor.vacuums_power
-                name: Vacuums
               - entity: sensor.under_stairs_cupboard_dehumidifier_power
                 name: Dehumidifier
               - entity: sensor.smart_modules_power
@@ -1557,8 +1555,6 @@ views:
                 name: Lights
               - entity: sensor.tv_and_games_last_24_hours
                 name: TV and games
-              - entity: sensor.vacuums_last_24_hours
-                name: Vacuums
               - entity: sensor.dehumidifier_last_24_hours
                 name: Dehumidifier
               - entity: sensor.wall_modules_last_24_hours
@@ -1581,8 +1577,6 @@ views:
                 name: Lights
               - entity: sensor.entertainment_energy
                 name: TV and games
-              - entity: sensor.vacuums_energy
-                name: Vacuums
               - entity: sensor.under_stairs_cupboard_dehumidifier_energy
                 name: Dehumidifier
               - entity: sensor.smart_modules_energy
@@ -1625,12 +1619,6 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: sensor.vacuums_power
-            name: Vacuums
-            icon: mdi:robot-vacuum
-            grid_options:
-              columns: 6
-          - type: tile
             entity: sensor.under_stairs_cupboard_dehumidifier_power
             name: Dehumidifier
             icon: mdi:air-humidifier
@@ -1662,8 +1650,6 @@ views:
                 name: All lights
               - entity: sensor.entertainment_power
                 name: TV and games
-              - entity: sensor.vacuums_power
-                name: Vacuums
               - entity: sensor.under_stairs_cupboard_dehumidifier_power
                 name: Dehumidifier
               - entity: sensor.background_power
@@ -1693,26 +1679,11 @@ views:
             icon: mdi:sony-playstation
             grid_options:
               columns: 6
-          - type: heading
-            heading: Vacuums
-            heading_style: subtitle
-          - type: tile
-            entity: sensor.eufy_s1_power
-            name: eufy S1
-            icon: mdi:robot-vacuum
-            grid_options:
-              columns: 6
-          - type: tile
-            entity: sensor.robovac_power
-            name: RoboVac
-            icon: mdi:robot-vacuum
-            grid_options:
-              columns: 6
           - type: markdown
             text_only: true
             content: >-
               Estimated from what each device is doing (PS5: rest mode, menus or
-              playing; eufy S1: drying the mop, emptying, charging).
+              playing).
       - type: grid
         cards:
           - type: heading
@@ -1770,8 +1741,6 @@ views:
                 name: All lights
               - entity: sensor.entertainment_energy
                 name: TV and games
-              - entity: sensor.vacuums_energy
-                name: Vacuums
               - entity: sensor.background_energy
                 name: Background
               - entity: sensor.under_stairs_cupboard_dehumidifier_energy
@@ -2071,22 +2040,15 @@ views:
           - type: markdown
             # Live list: every Powercalc sensor whose device is in standby by
             # Powercalc's own rule (source off/standby/unavailable, or its
-            # calculation_enabled_condition false). The vacuum conditions
-            # repeat those in packages/powercalc.yaml: keep them in step.
+            # calculation_enabled_condition false; none has one at the
+            # moment: add it to cond if one does).
             content: |-
-              {%- set cond = {
-                'vacuum.robovac_2': not is_state('sensor.robovac_2_dock_status', 'Idle')
-                    or (is_state('vacuum.robovac_2', 'docked')
-                        and states('sensor.robovac_2_battery') | int(100) < 100),
-                'vacuum.robovac': is_state('sensor.robovac_task_status', 'Charging'),
-              } %}
+              {%- set cond = {} %}
               {%- set names = {
                 'binary_sensor.heating_on': 'Boiler and heating controls',
                 'media_player.lg_webos_tv_oled55c54la_dekqljp': 'TV',
                 'media_player.192_168_1_190': 'Soundbar',
                 'media_player.playstation_5': 'PS5',
-                'vacuum.robovac_2': 'eufy S1',
-                'vacuum.robovac': 'RoboVac',
               } %}
               {%- set ns = namespace(rows=[], total=0) %}
               {%- for s in states.sensor

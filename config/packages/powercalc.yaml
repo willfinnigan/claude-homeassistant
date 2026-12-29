@@ -22,11 +22,12 @@
 #    constant estimates on sensor.dummy (so they belong to no device or area
 #    and stay out of the room totals). Shown as "Wall switches and modules":
 #    the Sonoff relays and the Repenic dimmers.
-# 5. Entertainment (TV, soundbar, PS5) and vacuums, by state.
+# 5. Entertainment (TV, soundbar, PS5), by state. The vacuums aren't
+#    estimated (removed 2026-12-29): the meter counts them in "Everything else".
 # 6. Always on: router, HA host, hubs and thermostats, as constants.
 # 7. Background = Powercalc's sensor.all_standby_power (everything that's off
 #    but plugged in: bulbs, the TV and soundbar in standby, the PS5 in rest
-#    mode, idle vacuum docks) + smart modules + always on: what the house
+#    mode) + smart modules + always on: what the house
 #    draws with nothing in use. The figures for 4-6 come from research
 #    (2026-12-26); "ESTIMATE" marks ones nobody has measured.
 #
@@ -195,49 +196,6 @@ powercalc:
               playing: 200
           standby_power: 4.5
 
-    # Vacuums: idle = standby_power (counted in All standby).
-    - create_group: Vacuums
-      unique_id: powercalc_vacuums
-      entities:
-        # eufy S1 (T2071) and its All-in-One Station:
-        # - mop drying (55 C hot air): 130 W average, from eufy's own figures
-        #   (Standard 0.585 kWh / ~4.5 h, Quick 0.39 kWh / ~3 h); the heater
-        #   probably cycles around that
-        # - charging the robot: 30 W (station output 25 V x 1.5 A, 99 Wh
-        #   battery, 3.6 h charge)
-        # - ESTIMATES (eufy publishes none): emptying dust ~1000 W for 10-20 s
-        #   (Roborock dock measured ~1200 W); washing and water ~40 W (Dreame
-        #   measured 36.5 W); idle 3 W (eufy X10 station max 4 W)
-        # The calculation_enabled_conditions below are repeated in the
-        # "Off but plugged in" list on the Background power page
-        # (dashboards/home.yaml): change both together.
-        - entity_id: vacuum.robovac_2
-          name: eufy S1
-          unique_id: powercalc_eufy_s1
-          calculation_enabled_condition: >-
-            {{ not is_state('sensor.robovac_2_dock_status', 'Idle')
-               or (is_state('vacuum.robovac_2', 'docked')
-                   and states('sensor.robovac_2_battery') | int(100) < 100) }}
-          fixed:
-            power: >-
-              {% set dock = states('sensor.robovac_2_dock_status') %}
-              {% if dock == 'Drying' %}130
-              {% elif dock == 'Emptying dust' %}1000
-              {% elif dock != 'Idle' %}40
-              {% else %}30{% endif %}
-          standby_power: 3
-        # eufy RoboVac X8 (T2262), plain charging dock: 0.44 W idle (charger
-        # efficiency test record); ESTIMATE ~25 W while charging
-        - entity_id: vacuum.robovac
-          name: RoboVac
-          unique_id: powercalc_robovac
-          calculation_enabled_condition: >-
-            {{ is_state('sensor.robovac_task_status', 'Charging') }}
-          fixed:
-            power: 25
-          standby_power: 0.5
-
-
     # Heating electrics (gas boiler + wet underfloor), keyed on what calls
     # for heat. ESTIMATES (boiler model unknown): boiler fan/pump/controls
     # 90 W while firing (ErP 30-58 W, CT-clamp measurements 90-130 W);
@@ -304,7 +262,7 @@ powercalc:
 # sensors as members; its energy comes from the integration sensor below.
 template:
   - sensor:
-      # 8. Total: the seven segments, which don't overlap (each device's standby
+      # 8. Total: the six segments, which don't overlap (each device's standby
       # is in its own segment; Background cuts across them). Only what's
       # tracked here: not the fridge, oven, washing machine etc.
       - name: Total power
@@ -316,7 +274,6 @@ template:
         state: >-
           {{ (states('sensor.all_lights_power') | float(0)
               + states('sensor.entertainment_power') | float(0)
-              + states('sensor.vacuums_power') | float(0)
               + states('sensor.under_stairs_cupboard_dehumidifier_power') | float(0)
               + states('sensor.smart_modules_power') | float(0)
               + states('sensor.always_on_power') | float(0)
@@ -330,7 +287,6 @@ template:
         state: >-
           {{ (states('sensor.lights_last_24_hours') | float(0)
               + states('sensor.tv_and_games_last_24_hours') | float(0)
-              + states('sensor.vacuums_last_24_hours') | float(0)
               + states('sensor.dehumidifier_last_24_hours') | float(0)
               + states('sensor.wall_modules_last_24_hours') | float(0)
               + states('sensor.always_on_last_24_hours') | float(0)
@@ -378,14 +334,6 @@ sensor:
     name: TV and games last 24 hours
     unique_id: entertainment_energy_last_24_hours
     entity_id: sensor.entertainment_energy
-    state_characteristic: change
-    max_age:
-      hours: 24
-    precision: 2
-  - platform: statistics
-    name: Vacuums last 24 hours
-    unique_id: vacuums_energy_last_24_hours
-    entity_id: sensor.vacuums_energy
     state_characteristic: change
     max_age:
       hours: 24
