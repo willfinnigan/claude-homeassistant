@@ -64,6 +64,13 @@ This project uses **two separate exclude files** for different sync operations:
     `sensor.<segment>_last_24_hours` statistics sensors for the Overview.
     New YAML groups need a `unique_id` or the reference validator can't see them;
     reload with `powercalc.reload` (a brand-new `powercalc:` section needs a restart)
+  - `packages/electricity_meter.yaml` - whole house measured by the frient
+    EMIZB-141 on the meter LED (`sensor.electricity_meter_power/_energy`, 1000
+    imp/kWh; energy set to the meter reading via
+    `number.electricity_meter_current_summation` in Wh). `sensor.untracked_power`
+    / `_last_24_hours` = meter minus `sensor.total_power`. The Energy panel (grid =
+    the meter, devices = the seven Powercalc segments) is stored in HA, not here:
+    change it with websocket `energy/save_prefs`
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
