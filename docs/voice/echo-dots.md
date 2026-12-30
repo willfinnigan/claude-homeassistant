@@ -88,6 +88,14 @@ You don't need to reflash or reinstall. Use either:
   first. To train one, use [wakesmith](https://github.com/HuskerMinion/wakesmith)
   ([guide](https://github.com/HuskerMinion/techo5/blob/main/docs/training-wake-word.md)).
   It needs **Linux or WSL2**, about 16 GB of RAM and 50 GB of disk plus about 20 GB per
-  word, with a GPU optional. That rules out this Mac directly, so it needs a Linux box,
-  a VM or a rented cloud GPU. Record takes from everyone in the house, and set the
-  threshold from the setup page's wake word scores.
+  word, with a GPU optional. On this Mac, use
+  [microWakeWord-Trainer-AppleSilicon](https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon)
+  instead. Record takes from everyone in the house, and set the threshold from the setup
+  page's wake word scores.
+- **Casita** (the house in Encanto), added 30 Dec 2026. `casita` (collection V3) and
+  `hey_casita` (V1) from TaterTotterson are in `config/custom_wake_words/`, so HA offers
+  them to both Dots (HA reads the folder only on restart). Their own cutoffs differ a
+  lot (`casita` 0.38, `hey_casita` 0.97), so set each Dot's **Wake word threshold** from
+  the scores. A single word wakes by mistake more often, so try `hey_casita` if
+  `casita` does. If neither hears us well, train our own with the Mac trainer, using
+  recordings from the household.
