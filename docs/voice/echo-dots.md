@@ -138,3 +138,17 @@ Later, for more flexible replies, use LLMs:
 - **Open-ended chat:** `start_conversation` on a pipeline whose conversation agent is
   an LLM (an Anthropic/OpenAI/Ollama integration, or Hermes via Hermes Voice). The
   follow-up then goes to the LLM, which can act on the exposed entities.
+
+## Later ideas (not started)
+
+- **LLM agent through OpenRouter** (not Anthropic): HA has a built-in `open_router`
+  integration (conversation agent with Control Home Assistant, plus AI Task). The user
+  adds the key, then wire it to a pipeline (e.g. Casita → OpenRouter agent, Alexa →
+  basic). Pick a fast model that supports tool calling, and exclude providers that
+  train on data.
+- **Speaker recognition:** [VoicePrint](https://github.com/HuskerMinion/techo5-voiceprint)
+  (HA app) sits in front of a Wyoming speech-to-text server and writes
+  `input_text.voiceprint_last_speaker`. It can't use HA Cloud speech-to-text, so it
+  needs Whisper (on the Mac, only while it's awake; too slow on the ODROID-N2) or
+  Speech-to-Phrase. It logs commands and keeps voiceprints, so ask the household
+  before enrolling anyone.
