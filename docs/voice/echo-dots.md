@@ -1,0 +1,82 @@
+# Echo Dots as local voice satellites (TECHO5)
+
+Two Echo Dot 2nd gen (model RS03QR, codename `biscuit`), one black and one white,
+converted to [TECHO5](https://github.com/HuskerMinion/techo5-dot) so they work as
+Home Assistant Assist satellites over ESPHome. Read the live guide
+(`docs/install-biscuit.md` in that repo) before doing anything new. The project
+changes almost every day.
+
+## Status
+
+| Dot | Unlocked | Fire OS 6574 in both slots | TECHO5 installed | In HA |
+|---|---|---|---|---|
+| First | 30 Dec 2026 | 30 Dec 2026 | in progress | no |
+| Second | no | no | no | no |
+
+Convert the second one only after the first has been reliable for a few days.
+
+## Where things are (on the Mac, not in this repo)
+
+All of this is in `~/Downloads/echo-dot/`:
+
+- `amonet/`: the unlock kit, `amonet-biscuit-v2.0.1.zip` from the first post of the
+  [XDA thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-dot-2nd-gen-2016-biscuit.4761416/)
+  (you need to be signed in to download it). SHA-256 starts `ea9cada0`.
+- `update-kindle-biscuit_puffin-NS6574_user_7623_0013121734532.bin`: Fire OS
+  6.5.7.4. MD5 `f1678283cc18d681740410883eee3e2c`.
+- `techo5-dot/`: the installer (`tools/install-dot.py`) and its other tools.
+- `techo5-dot/backups/<serial>/`: **keep this private, and never commit it.** It holds
+  the HA encryption key (`home-assistant.key`), the serial and calibration data, and it
+  is the way back to TWRP. Copy it somewhere safe as well.
+
+## Changing Wi-Fi later
+
+Both 2.4 GHz and 5 GHz should work, because the Dot 2 has dual-band Wi-Fi. TECHO5's
+biscuit guide doesn't mention a band limit, and its guide for another device lists
+"2.4 GHz or 5 GHz with WPA2-PSK". Use WPA2, not WPA3 only. The network also has to be
+able to reach HA.
+
+You don't need to reflash or reinstall. Use either:
+
+- **From a phone, over Bluetooth:** hold the Dot's **mute** button for 5 seconds, then
+  send the new network with Improv. The HA companion app can do this.
+- **Over USB from the Mac:** this uses the Dot's USB console, which works without
+  any network. It asks for the password without showing it:
+
+  ```bash
+  cd ~/Downloads/echo-dot/techo5-dot && python3 tools/set-wifi.py --serial <serial> --ssid "NewNetwork"
+  ```
+
+  `--forget` goes back to the network Fire OS had saved. The serial is in the
+  installer's output and is the name of the folder under `backups/`.
+
+## Lessons from the first Dot
+
+- **Unlock:** in `amonet/amonet`, run `./fastbrick.sh` first. Then hold Action while
+  plugging the Dot into the Mac (not a wall adapter). You can let go once it is
+  detected. Type `YES` yourself, because the exploit's author asks that this is never
+  automated. It ended with "Exploit most likely successful!". The light flashed red for
+  a while, then went white once TWRP was up, and `adb devices` showed `recovery`.
+- **Fire OS slots: the guide's toggle command is wrong here.** `twrp install` already
+  sets the slot it wrote to as active. After the first install (slot a active → it
+  wrote B), `bcbtool get_active` already said `b`. Running the guide's toggle would
+  have set `a`, and the second install would have overwritten B again. What worked:
+  don't toggle, `adb reboot recovery` (it boots `_b`), then install again. It
+  reported "inactive slot: A". Check that line before you let it run.
+- The installer works straight from TWRP, so the guide's steps 3–5 (`boot-root.zip`,
+  pushing the adb key) are not needed.
+
+## Safety
+
+- After unlocking, never flash Fire OS 5 or an older amonet. It can hard-brick the Dot.
+- Never unplug while anything is being written.
+- Don't use `firebreak`, a different unlocker.
+- Keep a Dot off Wi-Fi until TECHO5 is on it.
+- Wyoming (port 10300) and ESPHome have no internet-facing auth. Don't expose them;
+  use Tailscale for remote access.
+
+## Still to do
+
+- Voice pipeline in HA: Whisper on the Mac (`wyoming-mlx-whisper`, port 10300) or
+  Speech-to-Phrase, plus Piper. See the handover plan.
+- Hermes Voice (HACS) as a second pipeline, once HA's side works.
