@@ -202,6 +202,13 @@ Later, for more flexible replies, use LLMs:
   to have turned the lamp on without calling the tool).
   Retest of Qwen4 35B-A3B with ten light commands: 7/10 (twice claimed it had done it,
   once returned stray JSON), so it isn't reliable enough for device control.
+- Broader test (30 Dec 2026, 13 requests with HA-style tools and a device list: on/off,
+  dimming, colour, a whole room, two actions at once, "it's a bit dark", thermostat,
+  state questions via GetLiveContext, an unexposed lock, a general question, "turn it
+  on"): **Qwen 3.8 27B 13/13** (0.4–1.0 s per call) and **GPT-5.6 Luna 13/13** (0.6–0.9 s).
+  Qwen's one slip was in wording: asked which room is warmest it first named the study,
+  then corrected itself in the same reply. Qwen 3.8 27B is the local model to try on the
+  64 GB M3 (about 16 GB at 4-bit; check how long it takes to read HA's prompt there).
 - Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
   time is it" were answered locally; "Peter, what is the temperature in the study?",
   "is it warmer in the study or the family room" and "why is the sky blue" went to the
