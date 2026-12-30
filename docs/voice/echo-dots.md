@@ -10,10 +10,22 @@ changes almost every day.
 
 | Dot | Unlocked | Fire OS 6574 in both slots | TECHO5 installed | In HA |
 |---|---|---|---|---|
-| First | 30 Dec 2026 | 30 Dec 2026 | in progress | no |
+| First (`Echo_1`) | 30 Dec 2026 | 30 Dec 2026 | v1.0.119, 30 Dec 2026 | yes |
 | Second | no | no | no | no |
 
 Convert the second one only after the first has been reliable for a few days.
+
+## In Home Assistant
+
+- `Echo_1`: ESPHome entry `01MB3DMGG8VN2D2YM6A9BFDEWM`, at 192.168.1.185 on `BRSK-736897`
+  (the 5 GHz/main network). "Allow the device to perform Home Assistant actions" is on.
+  Wake word `casita`. Assistant: the **Home Assistant Link** pipeline (HA Cloud speech
+  to text and text to speech, built-in agent).
+- **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
+  channel 1 and the router never answered, so it wasn't a wrong password. That points to
+  WPA3-only or the router blocking it. The main network worked first time.
+- Exposed to Assist (30 Dec 2026): the room-level lights and the four thermostats.
+  Nothing else (no locks, switches or media). Individual bulbs are left out on purpose.
 
 ## Where things are (on the Mac, not in this repo)
 
