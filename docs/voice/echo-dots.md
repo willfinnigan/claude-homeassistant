@@ -30,7 +30,7 @@ Convert the second one only after the first has been reliable for a few days.
   own → add the `.json` and `.tflite`. Turn the setup page off again afterwards.
 - Loudness (30 Dec 2026, it was too quiet at volume 30/30): **Louder speech** on
   (replies only), **Louder top volume** on (up to +8 dB above step 16), **Speaker gain**
-  +3 dB (out of 6). If music distorts at the top, lower speaker gain first.
+  0 dB. +3 dB distorted on this Dot, so leave it at 0.
 - The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
   speech, with the built-in agent.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
