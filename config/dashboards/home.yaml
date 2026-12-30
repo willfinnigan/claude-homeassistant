@@ -1492,7 +1492,7 @@ views:
     sections:
       # Whole house: measured at the meter (packages/electricity_meter.yaml).
       # Segments: estimates from Powercalc (packages/powercalc.yaml) unless a
-      # device measures itself (the dehumidifier's plug, the dimmers). The six
+      # device measures itself (the dehumidifier's plug, the dimmers). The seven
       # segments don't overlap and add up to "Tracked"; "Everything else" is the
       # meter minus that. Background (below) cuts across them.
       - type: grid
@@ -1544,6 +1544,8 @@ views:
                 name: Router, hubs and HA
               - entity: sensor.heating_electrics_power
                 name: Heating
+              - entity: sensor.drying_rack_power
+                name: Drying rack
               - entity: sensor.untracked_power
                 name: Everything else
           - type: heading
@@ -1563,6 +1565,8 @@ views:
                 name: Router, hubs and HA
               - entity: sensor.heating_last_24_hours
                 name: Heating
+              - entity: sensor.drying_rack_last_24_hours
+                name: Drying rack
               - entity: sensor.untracked_last_24_hours
                 name: Everything else
           - type: statistics-graph
@@ -1585,6 +1589,8 @@ views:
                 name: Router, hubs and HA
               - entity: sensor.heating_electrics_energy
                 name: Heating
+              - entity: sensor.drying_rack_energy
+                name: Drying rack
             grid_options:
               columns: full
           - type: markdown
@@ -1628,6 +1634,18 @@ views:
             entity: sensor.heating_electrics_power
             name: Heating electrics
             icon: mdi:radiator
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.drying_rack_power
+            name: Drying rack
+            icon: mdi:hanger
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.drying_rack
+            name: Drying rack switch
+            icon: mdi:hanger
             grid_options:
               columns: 6
           # What the house draws with nothing in use: everything off but

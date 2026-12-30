@@ -58,9 +58,10 @@ This project uses **two separate exclude files** for different sync operations:
     Always on groups; `sensor.background_power` = all standby + wall modules +
     always on (Power tab, Background power subview). Off/unavailable states
     count as standby; don't set `unavailable_power` (it bypasses that).
-    `sensor.total_power` = the six non-overlapping segments (lights, TV and
+    `sensor.total_power` = the seven non-overlapping segments (lights, TV and
     games, dehumidifier, wall switches and modules, always on,
-    heating electrics keyed on `binary_sensor.heating_on`), with rolling
+    heating electrics keyed on `binary_sensor.heating_on`, the drying rack's
+    plug in the Spare bedroom), with rolling
     `sensor.<segment>_last_24_hours` statistics sensors for the Overview.
     New YAML groups need a `unique_id` or the reference validator can't see them;
     reload with `powercalc.reload` (a brand-new `powercalc:` section needs a restart)
@@ -69,7 +70,7 @@ This project uses **two separate exclude files** for different sync operations:
     imp/kWh; energy set to the meter reading via
     `number.electricity_meter_current_summation` in Wh). `sensor.untracked_power`
     / `_last_24_hours` = meter minus `sensor.total_power`. The Energy panel (grid =
-    the meter, devices = the six Powercalc segments) is stored in HA, not here:
+    the meter, devices = the seven segments) is stored in HA, not here:
     change it with websocket `energy/save_prefs`
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
