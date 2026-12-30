@@ -195,6 +195,11 @@ Later, for more flexible replies, use LLMs:
   4 Hydrogen ($1.50/$7.50) 1.4–1.5 s with one 14 s outlier; 4 Neon ($3/$15) 2.7–5.3 s.
   All called the tool correctly, but none is fast enough to beat the small models for
   voice.
+- Qwen models that could run locally (same test through OpenRouter, reasoning off,
+  30 Dec 2026; cloud speed, not Mac speed): **Qwen 3.8 27B** called the tool 3/3, 0.4–0.6 s;
+  **Qwen4 35B-A3B** 2/3 (once said "✅ Done" without acting), 0.4–0.6 s; Qwen3 30B-A3B
+  Instruct 2507 3/3 but 0.9–1.4 s; **Qwen 3.6 35B-A3B 0/3 and Qwen 3.5 9B 0/3** (both claimed
+  to have turned the lamp on without calling the tool).
 - Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
   time is it" were answered locally; "Peter, what is the temperature in the study?",
   "is it warmer in the study or the family room" and "why is the sky blue" went to the
