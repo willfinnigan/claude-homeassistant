@@ -123,7 +123,8 @@ You don't need to reflash or reinstall. Use either:
   [microWakeWord-Trainer-AppleSilicon](https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon)
   instead. Record takes from everyone in the house, and set the threshold from the setup
   page's wake word scores.
-- **Better Casita** (planned): record takes on the Dot (setup page → Voice → Record
+- **Better Casita** (planned; 30 Dec 2026 test: Alexa on Amazon's engine heard from
+  across the room much better than casita, so the model is the weak part, not the mics): record takes on the Dot (setup page → Voice → Record
   takes of a word, with the switch on in HA; near, far and from each person, plus
   sound-alikes), train with the Apple Silicon trainer, then load it via the setup page.
 - **Casita** (the house in Encanto), added 30 Dec 2026. `casita` (collection V3) and
