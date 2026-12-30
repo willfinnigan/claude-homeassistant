@@ -38,7 +38,8 @@ Convert the second one only after the first has been reliable for a few days.
   sometimes transcribed as a word ("Peter, what is the temperature?"). So say the wake
   word, wait for the light, then the request. Turn it on again (it needs echo
   cancellation, which is on) for one-breath requests. Casita's wake tone (assistant 2) is
-  **None**, so there's no beep, only the light. Alexa keeps the default tone. Casita's
+  **None**, so there's no beep, only the light. Alexa's (assistant 1) is **None** too
+  (light: *Pulse*). Casita's
   listening light (wake word effect) is **Aurora**
   (green/teal). There's no colour setting, only preset effects.
 - **End of speech** is on the defaults (end-of-speech pause 0.6 s, finished speaking
