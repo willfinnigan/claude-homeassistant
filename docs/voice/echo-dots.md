@@ -31,6 +31,10 @@ Convert the second one only after the first has been reliable for a few days.
 - Loudness (30 Dec 2026, it was too quiet at volume 30/30): **Louder speech** on
   (replies only), **Louder top volume** on (up to +8 dB above step 16), **Speaker gain**
   0 dB. +3 dB distorted on this Dot, so leave it at 0.
+- One-breath requests ("Casita, what time is it"): **Microphone pre-roll with wake sound**
+  is on (it needs echo cancellation, which is on). Casita's wake tone (assistant 2) is
+  **None**, so there's no beep. The light ring still shows it's listening. Alexa keeps
+  the default tone.
 - The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
   speech, with the built-in agent.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
