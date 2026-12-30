@@ -19,7 +19,9 @@ Convert the second one only after the first has been reliable for a few days.
 
 - `Echo_1`: ESPHome entry `01MB3DMGG8VN2D2YM6A9BFDEWM`, at 192.168.1.185 on `BRSK-736897`
   (the 5 GHz/main network). "Allow the device to perform Home Assistant actions" is on.
-  Wake words: **Alexa** (assistant 1) and **casita** (assistant 2), both on the Home
+  Wake words: **Alexa (Amazon's engine)** (assistant 1; Amazon's own detector, copied
+  from the Dot's Fire OS slot) and **casita** (assistant 2, threshold 0.7, down from 0.85,
+  for far-field), both on the Home
   Assistant Link pipeline.
 - **Load custom wake words from the Dot's setup page, not through HA.** When HA gave
   the Dot `casita` from `config/custom_wake_words/`, the Dot reported "the .tflite is
@@ -121,6 +123,9 @@ You don't need to reflash or reinstall. Use either:
   [microWakeWord-Trainer-AppleSilicon](https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon)
   instead. Record takes from everyone in the house, and set the threshold from the setup
   page's wake word scores.
+- **Better Casita** (planned): record takes on the Dot (setup page → Voice → Record
+  takes of a word, with the switch on in HA; near, far and from each person, plus
+  sound-alikes), train with the Apple Silicon trainer, then load it via the setup page.
 - **Casita** (the house in Encanto), added 30 Dec 2026. `casita` (collection V3) and
   `hey_casita` (V1) from TaterTotterson are in `config/custom_wake_words/`, so HA offers
   them to both Dots (HA reads the folder only on restart). Their own cutoffs differ a
