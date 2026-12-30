@@ -209,6 +209,12 @@ Later, for more flexible replies, use LLMs:
   Qwen's one slip was in wording: asked which room is warmest it first named the study,
   then corrected itself in the same reply. Qwen 3.8 27B is the local model to try on the
   64 GB M3 (about 16 GB at 4-bit; check how long it takes to read HA's prompt there).
+- Bigger cloud models, same 13 requests (all 13/13; first-call time median, range;
+  price per million tokens in/out): Grok 4.3 0.8 s (0.6–1.3), $1.25/$2.50; GPT-5.6 Terra
+  0.9 s (0.7–1.8), $2/$12; Claude Sonnet 5.6 1.0 s (0.7–1.4, reasoning Minimal), $2/$10;
+  Gemini Helium 1.1 s (0.9–1.6), $1.50/$7.50; DeepSeek v4 Pro 1.3 s (0.6–1.9), $0.90/$1.80;
+  Qwen4 Max 1.5 s (1.1–2.0), $1.42/$4.27; Mistral Large 4 1.6 s (1.2–4.2), $0.70/$2.10.
+  None beat Luna (13/13, 0.7 s, $0.20/$1.20), so the agent stays on Luna.
 - Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
   time is it" were answered locally; "Peter, what is the temperature in the study?",
   "is it warmer in the study or the family room" and "why is the sky blue" went to the
