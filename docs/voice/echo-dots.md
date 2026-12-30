@@ -38,9 +38,10 @@ Convert the second one only after the first has been reliable for a few days.
   **None**, so there's no beep. The light ring still shows it's listening. Alexa keeps
   the default tone. Casita's listening light (wake word effect) is **Aurora**
   (green/teal). There's no colour setting, only preset effects.
-- **End-of-speech pause** is **1.0 s** (30 Dec 2026; it was 0.6 s, the minimum, and cut
-  people off mid-sentence). Next step if it still does: *Finished speaking detection* →
-  relaxed, or 1.2 s.
+- **End of speech** is on the defaults (end-of-speech pause 0.6 s, finished speaking
+  detection *default*, decided on the Dot). It sometimes cuts people off mid-sentence; 1.0 s
+  was tried and put back to keep the defaults. If it gets annoying: *Finished speaking
+  detection* → relaxed (the usual community advice), then a longer pause.
 - **Reply delivery** is **Streamed** for both assistants (30 Dec 2026), so replies start
   playing before the whole answer has been generated. If replies sound choppy over Wi-Fi,
   put it back to *Whole file*.
