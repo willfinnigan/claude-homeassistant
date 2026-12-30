@@ -191,6 +191,10 @@ Later, for more flexible replies, use LLMs:
   0.7 s / 0.8–0.9 s; Gemini 3.8 Flash (Minimal) 1.5–2.3 s / 1.6–1.7 s. **Gemini 3.1 Flash
   Lite said "I've turned on the study lamp" twice without calling the tool**, so it was
   dropped. All the others called the tool every time.
+- Bigger Geminis (same test, reasoning *Minimal*): Helium ($1.50/$7.50) 0.9–1.4 s;
+  4 Hydrogen ($1.50/$7.50) 1.4–1.5 s with one 14 s outlier; 4 Neon ($3/$15) 2.7–5.3 s.
+  All called the tool correctly, but none is fast enough to beat the small models for
+  voice.
 - Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
   time is it" were answered locally; "Peter, what is the temperature in the study?",
   "is it warmer in the study or the family room" and "why is the sky blue" went to the
