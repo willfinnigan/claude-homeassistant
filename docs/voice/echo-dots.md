@@ -123,3 +123,18 @@ You don't need to reflash or reinstall. Use either:
   the scores. A single word wakes by mistake more often, so try `hey_casita` if
   `casita` does. If neither hears us well, train our own with the Mac trainer, using
   recordings from the household.
+
+## HA asking questions through a Dot
+
+`assist_satellite.ask_question` works on Echo_1. It was tested on 30 Dec 2026: the Dot
+asked, listened, and returned `{"id": null, "sentence": "Both."}` when the reply matched
+none of the answers. `announce` and `start_conversation` are supported too
+(`supported_features: 3`).
+
+Later, for more flexible replies, use LLMs:
+- **Interpret free answers:** use `ask_question` with a wildcard answer (`"{reply}"`),
+  then pass `answer.sentence` to `ai_task.generate_data` with a structured output
+  (e.g. yes/no/later plus a number) and branch on that.
+- **Open-ended chat:** `start_conversation` on a pipeline whose conversation agent is
+  an LLM (an Anthropic/OpenAI/Ollama integration, or Hermes via Hermes Voice). The
+  follow-up then goes to the LLM, which can act on the exposed entities.
