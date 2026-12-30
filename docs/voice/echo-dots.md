@@ -53,7 +53,8 @@ Convert the second one only after the first has been reliable for a few days.
   measurements (`docs/microphones.md` in their repo) found steered beamforming gained
   nothing over averaging on the Dot's small array, and suppression hurt wake scores.
 - The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
-  speech, with the built-in agent.
+  speech. Its conversation agent is the OpenRouter LLM (see *LLM agent* below), with
+  **Prefer handling commands locally** on.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
   channel 1 and the router never answered, so it wasn't a wrong password. That points to
   WPA3-only or the router blocking it. The main network worked first time.
@@ -164,13 +165,33 @@ Later, for more flexible replies, use LLMs:
   an LLM (an Anthropic/OpenAI/Ollama integration, or Hermes via Hermes Voice). The
   follow-up then goes to the LLM, which can act on the exposed entities.
 
+## LLM agent (OpenRouter), set up 30 Dec 2026
+
+- HA's built-in **OpenRouter** integration (entry `01MB4CCTWMY6K43HCVDRXNRP8M`). The API
+  key is on the Mac in `~/.config/ha-secrets/openrouter.key` (private, not in the repo);
+  OpenRouter's limit on that key is $50.
+- Conversation agent `conversation.google_gemini_3_1_flash_lite`: model
+  `google/gemini-3.1-flash-lite`, AI tools **Device control** (`assist`, so it sees only
+  what's exposed to Assist), web search off, reasoning off. The instructions keep replies
+  to one or two spoken sentences in British English and tell it to ignore a stray word at
+  the start (the misheard wake word). Change the model or instructions under Settings →
+  Devices & services → OpenRouter → the agent → Reconfigure.
+- Both wake words use the **Home Assistant Link** pipeline, which has **Prefer handling
+  commands locally** on: commands HA's built-in agent understands stay local (instant,
+  free); everything else goes to the model.
+- Why this model: a quick test on 30 Dec 2026 (a light command and a short question,
+  reasoning off) took 0.7 s each on Gemini 3.1 Flash Lite ($0.25 in / $1.50 out per
+  million tokens), 0.5–0.6 s on DeepSeek v4.1 Flash, 1.1 s on Qwen 3.8 Flash and
+  0.8–1.6 s on GPT-5.6 Luna; all called the right tool. Mistral 5 Flash, Kimi K3.2 Flash
+  and GLM 5.3 Flash refused requests with reasoning off. DeepSeek v4.1 Flash is the
+  cheaper fallback.
+- Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
+  time is it" were answered locally; "Peter, what is the temperature in the study?",
+  "is it warmer in the study or the family room" and "why is the sky blue" went to the
+  model and took 0.9–1.8 s.
+
 ## Later ideas (not started)
 
-- **LLM agent through OpenRouter** (not Anthropic): HA has a built-in `open_router`
-  integration (conversation agent with Control Home Assistant, plus AI Task). The user
-  adds the key, then wire it to a pipeline (e.g. Casita → OpenRouter agent, Alexa →
-  basic). Pick a fast model that supports tool calling, and exclude providers that
-  train on data.
 - **Speaker recognition:** [VoicePrint](https://github.com/HuskerMinion/techo5-voiceprint)
   (HA app) sits in front of a Wyoming speech-to-text server and writes
   `input_text.voiceprint_last_speaker`. It can't use HA Cloud speech-to-text, so it
