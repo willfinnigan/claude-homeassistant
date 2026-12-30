@@ -19,8 +19,17 @@ Convert the second one only after the first has been reliable for a few days.
 
 - `Echo_1`: ESPHome entry `01MB3DMGG8VN2D2YM6A9BFDEWM`, at 192.168.1.185 on `BRSK-736897`
   (the 5 GHz/main network). "Allow the device to perform Home Assistant actions" is on.
-  Wake word `casita`. Assistant: the **Home Assistant Link** pipeline (HA Cloud speech
-  to text and text to speech, built-in agent).
+  Wake words: **Alexa** (assistant 1) and **casita** (assistant 2), both on the Home
+  Assistant Link pipeline.
+- **Load custom wake words from the Dot's setup page, not through HA.** When HA gave
+  the Dot `casita` from `config/custom_wake_words/`, the Dot reported "the .tflite is
+  not a TensorFlow Lite model" and dropped to no wake word, even though the file on HA
+  is a valid TFL3 file. The fix was: press **Purge cache** (clears the broken copy),
+  turn on the **Setup page** switch, open `http://<dot>:8181/setup`, choose **Ask to
+  be let in** and press **Let in from Home Assistant**, then Voice → Wake words of your
+  own → add the `.json` and `.tflite`. Turn the setup page off again afterwards.
+- The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
+  speech, with the built-in agent.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
   channel 1 and the router never answered, so it wasn't a wrong password. That points to
   WPA3-only or the router blocking it. The main network worked first time.
