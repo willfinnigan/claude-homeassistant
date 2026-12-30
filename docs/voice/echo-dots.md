@@ -80,3 +80,14 @@ You don't need to reflash or reinstall. Use either:
 - Voice pipeline in HA: Whisper on the Mac (`wyoming-mlx-whisper`, port 10300) or
   Speech-to-Phrase, plus Piper. See the handover plan.
 - Hermes Voice (HACS) as a second pipeline, once HA's side works.
+- **A wake word of our own** (e.g. "Hey Hermes"). TECHO5 runs microWakeWord models: a
+  `.json` (`"type": "micro"`) and a `.tflite` of 1 MB or less. Load it from the Dot's
+  setup page (Voice → Wake words of your own), or put it in HA's
+  `config/custom_wake_words/` and restart HA. Check
+  [TaterTotterson/microWakeWords](https://github.com/TaterTotterson/microWakeWords)
+  first. To train one, use [wakesmith](https://github.com/HuskerMinion/wakesmith)
+  ([guide](https://github.com/HuskerMinion/techo5/blob/main/docs/training-wake-word.md)).
+  It needs **Linux or WSL2**, about 16 GB of RAM and 50 GB of disk plus about 20 GB per
+  word, with a GPU optional. That rules out this Mac directly, so it needs a Linux box,
+  a VM or a rented cloud GPU. Record takes from everyone in the house, and set the
+  threshold from the setup page's wake word scores.
