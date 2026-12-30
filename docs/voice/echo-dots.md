@@ -38,6 +38,12 @@ Convert the second one only after the first has been reliable for a few days.
   **None**, so there's no beep. The light ring still shows it's listening. Alexa keeps
   the default tone. Casita's listening light (wake word effect) is **Aurora**
   (green/teal). There's no colour setting, only preset effects.
+- **Reply delivery** is **Streamed** for both assistants (30 Dec 2026), so replies start
+  playing before the whole answer has been generated. If replies sound choppy over Wi-Fi,
+  put it back to *Whole file*.
+- Microphone mixing stays **All microphones** and noise reduction stays off: TECHO5's
+  measurements (`docs/microphones.md` in their repo) found steered beamforming gained
+  nothing over averaging on the Dot's small array, and suppression hurt wake scores.
 - The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
   speech, with the built-in agent.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
