@@ -58,8 +58,19 @@ Convert the second one only after the first has been reliable for a few days.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
   channel 1 and the router never answered, so it wasn't a wrong password. That points to
   WPA3-only or the router blocking it. The main network worked first time.
-- Exposed to Assist (30 Dec 2026): the room-level lights and the four thermostats.
-  Nothing else (no locks, switches or media). Individual bulbs are left out on purpose.
+- Exposed to Assist (30 Dec 2026, 44 entities): the room-level lights, the four
+  thermostats, each room's Bright and Cozy scenes (bedroom, Callie's room, dining room,
+  family room, front room, study; the same `scene.turn_on` the switches' Up/Down use, so
+  Adaptive Lighting pauses the same way), the multi-sensor temperature and humidity in the
+  bedroom, family room, front room, kitchen, under-stairs cupboard and utility room,
+  `sensor.front_garden_1_temperature` (outside) and `weather.forecast_home`. Nothing else:
+  no locks, media players, vacuum, motion sensors or individual bulbs. New entities are
+  not exposed automatically. `light.kitchen_cabinet_strips` was put in the Kitchen area.
+- Known gaps: Echo_1 has no area yet (so "turn the lights off" without a room can't
+  work); Mia's room Iris has no area; the study hallway wall lights are in the Family
+  room area. The family room has two temperatures: its thermostat (underfloor, ~21 °C)
+  and the multi-sensor (~19 °C), and answers can use either. "Will it rain today" was
+  answered from the current condition only, not the forecast.
 
 ## Where things are (on the Mac, not in this repo)
 
