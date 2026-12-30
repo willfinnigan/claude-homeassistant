@@ -34,7 +34,8 @@ Convert the second one only after the first has been reliable for a few days.
 - One-breath requests ("Casita, what time is it"): **Microphone pre-roll with wake sound**
   is on (it needs echo cancellation, which is on). Casita's wake tone (assistant 2) is
   **None**, so there's no beep. The light ring still shows it's listening. Alexa keeps
-  the default tone.
+  the default tone. Casita's listening light (wake word effect) is **Aurora**
+  (green/teal). There's no colour setting, only preset effects.
 - The **Home Assistant Link** pipeline uses HA Cloud for speech to text and text to
   speech, with the built-in agent.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
