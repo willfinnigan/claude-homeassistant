@@ -170,8 +170,8 @@ Later, for more flexible replies, use LLMs:
 - HA's built-in **OpenRouter** integration (entry `01MB4CCTWMY6K43HCVDRXNRP8M`). The API
   key is on the Mac in `~/.config/ha-secrets/openrouter.key` (private, not in the repo);
   OpenRouter's limit on that key is $50.
-- Conversation agent `conversation.google_gemini_3_1_flash_lite`: model
-  `google/gemini-3.1-flash-lite`, AI tools **Device control** (`assist`, so it sees only
+- Conversation agent `conversation.google_gemini_3_1_flash_lite` (the entity id and title
+  kept the first model's name): model `openai/gpt-5.6-luna` since 30 Dec 2026, AI tools **Device control** (`assist`, so it sees only
   what's exposed to Assist), web search off, reasoning off. The instructions keep replies
   to one or two spoken sentences in British English and tell it to ignore a stray word at
   the start (the misheard wake word). Change the model or instructions under Settings →
@@ -185,6 +185,12 @@ Later, for more flexible replies, use LLMs:
   0.8–1.6 s on GPT-5.6 Luna; all called the right tool. Mistral 5 Flash, Kimi K3.2 Flash
   and GLM 5.3 Flash refused requests with reasoning off. DeepSeek v4.1 Flash is the
   cheaper fallback.
+- Second test, 30 Dec 2026, three runs each (light command / short question): DeepSeek
+  v4.1 Flash 0.5–0.8 s / 0.4–0.6 s; Gemini 3.5 Flash Lite (reasoning *Minimal*, it
+  rejects Off) 0.4–0.7 s / 0.5–0.8 s; GPT-5.6 Luna 0.7–0.9 s / 0.8 s; Claude Haiku 5.5
+  0.7 s / 0.8–0.9 s; Gemini 3.8 Flash (Minimal) 1.5–2.3 s / 1.6–1.7 s. **Gemini 3.1 Flash
+  Lite said "I've turned on the study lamp" twice without calling the tool**, so it was
+  dropped. All the others called the tool every time.
 - Pipeline test (text, 30 Dec 2026): "what is the temperature in the study" and "what
   time is it" were answered locally; "Peter, what is the temperature in the study?",
   "is it warmer in the study or the family room" and "why is the sky blue" went to the
