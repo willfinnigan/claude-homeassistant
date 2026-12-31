@@ -189,7 +189,9 @@ Later, for more flexible replies, use LLMs:
   Devices & services → OpenRouter → the agent → Reconfigure.
 - **Web search** is on in *tool* mode (31 Dec 2026): Luna searches only when a question
   needs current facts (opening hours, news, results). Those replies take ~3 s. The
-  instructions also say we live in the UK and to use search for current facts.
+  instructions also say we live in Cheadle Hulme (between Manchester and Stockport) and
+  to assume local places are nearby. "Is Stockroom open today?" then answered with the
+  Stockport shop's hours in 3.3 s.
 - **Follow-up questions:** when a reply ends in a question, HA keeps the conversation
   open and the Dot listens again (seen in the pipeline debug log). Wake tones are off, so
   the **follow-up tone is Chirp** on both assistants: a chirp means "answer now". The
