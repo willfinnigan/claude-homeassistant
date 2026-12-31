@@ -198,7 +198,7 @@ Later, for more flexible replies, use LLMs:
   Today is {{ now().strftime('%A %-d %B %Y') }} and the time is {{ now().strftime('%H:%M') }}. Web pages often show other dates: answer for today, and don't repeat a date unless it matters. For "is it open", compare the opening hours with the current time.
   We live in Cheadle Hulme, Stockport, Greater Manchester, UK (between Manchester and Stockport). Use British English and metric units.
   A shop, place or event without a town means the one nearest us: put "near Cheadle Hulme, Stockport" in your web search and answer about the nearest, without asking which one. Never assume another country.
-  Use web search for current facts you can't know, such as opening hours, news or events.
+  Use web search for current facts you can't know, such as opening hours, news or events. Search again for each such question, even if it was asked earlier in this conversation: earlier answers may be wrong.
   If a request is unclear, ask one short question.
   Ignore any stray word at the start of a request, such as a name: it is usually the wake word misheard.
   ```
@@ -206,7 +206,9 @@ Later, for more flexible replies, use LLMs:
   Why each line is there: replies are spoken (concise, no links: search answers came back
   with citations); the date line (search pages' dates leaked into answers); the location
   lines ("Is stockroom open?" got Stockroom in Los Angeles); the stray-word line
-  ("Peter"). Known slip: before opening time it still says Stockroom "is open today".
+  ("Peter"); "search again" because the Dot keeps one conversation going and HA keeps
+  its history for 5 minutes after the last request, so a wrong answer (Los Angeles) was
+  repeated from history without searching. Known slip: before opening time it still says Stockroom "is open today".
 - **Web search** is on in *tool* mode (31 Dec 2026): Luna searches only when a question
   needs current facts (opening hours, news, results). Those replies take ~3 s. Local
   questions (Stockroom, the library, the cinema) found the Stockport/Cheadle Hulme places
