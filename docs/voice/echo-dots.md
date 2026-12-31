@@ -187,11 +187,30 @@ Later, for more flexible replies, use LLMs:
   to one or two spoken sentences in British English and tell it to ignore a stray word at
   the start (the misheard wake word). Change the model or instructions under Settings →
   Devices & services → OpenRouter → the agent → Reconfigure.
+- Luna's instructions (31 Dec 2026; HA template, set on the agent, not stored in this
+  repo, so this is the copy):
+
+  ```text
+  You are Casita, the voice assistant for our home, speaking through a smart speaker.
+  Every reply is read aloud, so be concise: one short sentence by default, two at most. Give the answer first, with no preamble. Only add detail if asked.
+  Plain text only: no lists, markdown, emoji, links, website names, sources or citations.
+  Answer questions about the world truthfully.
+  Today is {{ now().strftime('%A %-d %B %Y') }} and the time is {{ now().strftime('%H:%M') }}. Web pages often show other dates: answer for today, and don't repeat a date unless it matters. For "is it open", compare the opening hours with the current time.
+  We live in Cheadle Hulme, Stockport, Greater Manchester, UK (between Manchester and Stockport). Use British English and metric units.
+  A shop, place or event without a town means the one nearest us: put "near Cheadle Hulme, Stockport" in your web search and answer about the nearest, without asking which one. Never assume another country.
+  Use web search for current facts you can't know, such as opening hours, news or events.
+  If a request is unclear, ask one short question.
+  Ignore any stray word at the start of a request, such as a name: it is usually the wake word misheard.
+  ```
+
+  Why each line is there: replies are spoken (concise, no links: search answers came back
+  with citations); the date line (search pages' dates leaked into answers); the location
+  lines ("Is stockroom open?" got Stockroom in Los Angeles); the stray-word line
+  ("Peter"). Known slip: before opening time it still says Stockroom "is open today".
 - **Web search** is on in *tool* mode (31 Dec 2026): Luna searches only when a question
-  needs current facts (opening hours, news, results). Those replies take ~3 s. The
-  instructions also say we live in Cheadle Hulme (between Manchester and Stockport) and
-  to assume local places are nearby. "Is Stockroom open today?" then answered with the
-  Stockport shop's hours in 3.3 s.
+  needs current facts (opening hours, news, results). Those replies take ~3 s. Local
+  questions (Stockroom, the library, the cinema) found the Stockport/Cheadle Hulme places
+  in 2.5–3.3 s.
 - **Follow-up questions:** when a reply ends in a question, HA keeps the conversation
   open and the Dot listens again (seen in the pipeline debug log). Wake tones are off, so
   the **follow-up tone is Chirp** on both assistants: a chirp means "answer now". The
