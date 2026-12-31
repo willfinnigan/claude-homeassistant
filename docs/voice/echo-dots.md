@@ -183,10 +183,18 @@ Later, for more flexible replies, use LLMs:
   OpenRouter's limit on that key is $50.
 - Conversation agent `conversation.google_gemini_3_1_flash_lite` (the entity id and title
   kept the first model's name): model `openai/gpt-5.6-luna` since 30 Dec 2026, AI tools **Device control** (`assist`, so it sees only
-  what's exposed to Assist), web search off, reasoning off. The instructions keep replies
+  what's exposed to Assist), reasoning off. The instructions keep replies
   to one or two spoken sentences in British English and tell it to ignore a stray word at
   the start (the misheard wake word). Change the model or instructions under Settings →
   Devices & services → OpenRouter → the agent → Reconfigure.
+- **Web search** is on in *tool* mode (31 Dec 2026): Luna searches only when a question
+  needs current facts (opening hours, news, results). Those replies take ~3 s. The
+  instructions also say we live in the UK and to use search for current facts.
+- **Follow-up questions:** when a reply ends in a question, HA keeps the conversation
+  open and the Dot listens again (seen in the pipeline debug log). Wake tones are off, so
+  the **follow-up tone is Chirp** on both assistants: a chirp means "answer now". The
+  first try (31 Dec, "Is Stockroom open today?") listened for 2.4 s, heard ~1 s of
+  sound and got no text, so start answering straight after the chirp.
 - Both wake words use the **Home Assistant Link** pipeline, which has **Prefer handling
   commands locally** on: commands HA's built-in agent understands stay local (instant,
   free); everything else goes to the model.
