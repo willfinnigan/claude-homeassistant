@@ -72,6 +72,13 @@ This project uses **two separate exclude files** for different sync operations:
     / `_last_24_hours` = meter minus `sensor.total_power`. The Energy panel (grid =
     the meter, devices = the seven segments) is stored in HA, not here:
     change it with websocket `energy/save_prefs`
+  - `packages/tv.yaml` - the Family room LG webOS TV: `automation.tv_turn_on`
+    answers the `webostv.turn_on` trigger with Wake-on-LAN, then presses Home
+    (it otherwise wakes on the soundbar's HDMI); `script.tv_open_app` (spoken
+    app names → `source_list`, turns the TV on first); `sensor.tv_app` (app or
+    "Home screen"/"Off"). webOS can't report what's playing inside apps (LG
+    confirmed; only Cast shows titles). TV, script and sensor are exposed to
+    Assist. The Media view's remote is the Universal Remote Card (Marketplace)
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,

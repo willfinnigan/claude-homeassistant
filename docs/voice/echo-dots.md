@@ -66,6 +66,12 @@ Convert the second one only after the first has been reliable for a few days.
   `sensor.front_garden_1_temperature` (outside) and `weather.forecast_home`. Nothing else:
   no locks, media players, vacuum, motion sensors or individual bulbs. New entities are
   not exposed automatically. `light.kitchen_cabinet_strips` was put in the Kitchen area.
+- TV (1 Jan 2027): also exposed: `media_player.lg_webos_tv_oled55c54la_dekqljp` (aliases
+  TV, telly, television), `script.tv_open_app` and `sensor.tv_app` (see
+  `config/packages/tv.yaml`). Tested by text: "open BBC iPlayer on the telly", "turn
+  off/on the TV" (on = Wake-on-LAN, lands on the home screen), "set the TV volume to 10
+  percent" and "what is on the TV?" all work. "Up/down a bit" moves only one step out of
+  100 (the TV's own volume button; it also drives the soundbar over ARC), so say a level.
 - Known gaps: Echo_1 has no area yet (so "turn the lights off" without a room can't
   work); Mia's room Iris has no area; the study hallway wall lights are in the Family
   room area. The family room has two temperatures: its thermostat (underfloor, ~21 °C)

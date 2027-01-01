@@ -1325,9 +1325,13 @@ views:
                 name: Workshop
             grid_options:
               columns: full
-  # Media: TV, PS5 and the soundbar. The TV and soundbar each have two
-  # entities: the device itself (webOS / LG soundbar: power, volume, input,
-  # sound mode) and its Chromecast (what's casting to it).
+  # Media: the Family room TV and soundbar; the PS5 is in the Study.
+  # The TV and soundbar each have two entities: the device itself (webOS / LG
+  # soundbar: power, volume, input, sound mode) and its Chromecast (what's
+  # casting to it). webOS only reports the app, not what's playing in it;
+  # titles and artwork show only when something is cast. Power on uses
+  # Wake-on-LAN and app buttons use script.tv_open_app (packages/tv.yaml).
+  # The remote is the Universal Remote Card (Marketplace).
   - title: Media
     path: media
     icon: mdi:television-play
@@ -1345,20 +1349,183 @@ views:
             features_position: bottom
             features:
               - type: media-player-volume-slider
-              - type: media-player-source
             grid_options:
               columns: full
-          - type: tile
+          # Title and artwork, only while something is cast to the TV
+          - type: media-control
             entity: media_player.lg_webos_tv_oled55c54la
             name: Casting to TV
-            features_position: bottom
-            features:
-              - type: media-player-playback
+            visibility:
+              - condition: state
+                entity: media_player.lg_webos_tv_oled55c54la
+                state_not: "off"
+              - condition: state
+                entity: media_player.lg_webos_tv_oled55c54la
+                state_not: unavailable
             grid_options:
               columns: full
+          - type: custom:universal-remote-card
+            platform: LG webOS
+            media_player_id: media_player.lg_webos_tv_oled55c54la_dekqljp
+            rows:
+              - - power
+                - back
+                - home
+                - menu
+              - - circlepad
+              - - volume_buttons
+              - - play
+                - pause
+                - keyboard
+                - info
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Apps
+            icon: mdi:apps
+          # Each turns the TV on first if needed
+          - type: button
+            name: iPlayer
+            icon: mdi:television-classic
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "BBC iPlayer"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: ITVX
+            icon: mdi:television-play
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "ITVX"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Channel 4
+            icon: mdi:numeric-4-box
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "Channel 4"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: 5
+            icon: mdi:numeric-5-box
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "5"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Netflix
+            icon: mdi:netflix
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "Netflix"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: YouTube
+            icon: mdi:youtube
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "YouTube"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Disney+
+            icon: mdi:castle
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "Disney+"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Prime Video
+            icon: mdi:play-box-outline
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "Prime Video"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: NOW
+            icon: mdi:movie-open-play
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "NOW"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: U
+            icon: mdi:alpha-u-box
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "U"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: BBC Sounds
+            icon: mdi:radio
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "BBC Sounds"
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            name: Home screen
+            icon: mdi:home
+            tap_action:
+              action: perform-action
+              perform_action: script.tv_open_app
+              data:
+                app: "Home"
+            grid_options:
+              columns: 3
+              rows: 2
           - type: tile
-            entity: media_player.playstation_5
-            name: PlayStation 5
+            entity: media_player.lg_webos_tv_oled55c54la_dekqljp
+            name: All apps and inputs
+            icon: mdi:format-list-bulleted
+            hide_state: true
+            features_position: bottom
+            features:
+              - type: media-player-source
             grid_options:
               columns: full
       - type: grid
@@ -1382,6 +1549,16 @@ views:
             features_position: bottom
             features:
               - type: media-player-playback
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Study
+            icon: mdi:sony-playstation
+          - type: tile
+            entity: media_player.playstation_5
+            name: PlayStation 5
             grid_options:
               columns: full
   # Appliances: the vacuums (eufy-clean). Upstairs = X8 (vacuum.robovac),

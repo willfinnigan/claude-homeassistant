@@ -1,0 +1,157 @@
+# LG webOS TV (Family room), media_player.lg_webos_tv_oled55c54la_dekqljp.
+#
+# The webOS integration can turn the TV off but not on: once off, the TV
+# stops listening on the network. Turning it on (tile, remote card power
+# button, voice) fires the webostv.turn_on trigger; this automation answers
+# with a Wake-on-LAN packet. Needs the TV's "Turn on via Wi-Fi" setting, which
+# is on (settings/getSystemSettings network wolwowlOnOff = true). The MAC is
+# the TV's active interface (20:37:f0:28:7b:ae, at 192.168.1.171); the device
+# registry also lists a second one, 58:96:0a:3e:f8:3b.
+#
+# The local `make validate` HA check logs "Integration 'webostv' does not
+# provide trigger support" for this automation (the offline check can't load
+# the integration); the suite still passes and the live check_config is valid.
+#
+# Voice: the TV and script.tv_open_app are exposed to Assist, so the Echo's
+# assistant can turn the TV on/off, change volume, pause and open apps.
+
+# What the TV is showing, in words: the app or input, "Home screen" or "Off".
+# webOS can't say what's playing inside an app. Exposed to Assist so "what's
+# on the TV?" gets an answer.
+template:
+  - sensor:
+      - name: TV app
+        unique_id: tv_app
+        icon: mdi:television-play
+        state: >-
+          {% set tv = 'media_player.lg_webos_tv_oled55c54la_dekqljp' %}
+          {% set src = state_attr(tv, 'source') %}
+          {% if is_state(tv, ['off', 'unavailable']) %}Off
+          {% elif src %}{{ src }}
+          {% else %}Home screen
+          {% endif %}
+        attributes:
+          play_state: "{{ states('media_player.lg_webos_tv_oled55c54la_dekqljp') }}"
+
+script:
+  tv_open_app:
+    alias: TV - open app
+    icon: mdi:television-play
+    description: >-
+      Opens an app on the Family room TV (LG), turning the TV on first if
+      needed. Apps: BBC iPlayer, ITVX, Channel 4, 5 (My5), STV Player, U
+      (UKTV), Netflix, YouTube, Disney+, Prime Video, NOW, Apple TV, Plex, BBC
+      Sounds, Tubi, Rakuten TV. Use "Home" for the TV's home screen.
+    mode: single
+    fields:
+      app:
+        name: App
+        description: The app to open, e.g. "BBC iPlayer", "Netflix" or "Home".
+        required: true
+        example: BBC iPlayer
+        selector:
+          text:
+    sequence:
+      - variables:
+          tv: media_player.lg_webos_tv_oled55c54la_dekqljp
+          wanted: "{{ app | lower | replace('+', ' plus') | trim }}"
+      - if:
+          - condition: template
+            value_template: "{{ is_state(tv, ['off', 'unavailable']) }}"
+        then:
+          - action: media_player.turn_on
+            target:
+              entity_id: "{{ tv }}"
+          - wait_template: "{{ not is_state(tv, ['off', 'unavailable']) }}"
+            timeout: "00:00:45"
+            continue_on_timeout: false
+          # After the turn-on automation's Home press (3 s after waking)
+          - delay: "00:00:08"
+      # The TV only lists its apps once it's on
+      - variables:
+          # Spoken names → the TV's source names (source_list)
+          aliases:
+            iplayer: BBC iPlayer
+            bbc iplayer: BBC iPlayer
+            bbc: BBC iPlayer
+            itv: ITVX - fresh, free streaming
+            itvx: ITVX - fresh, free streaming
+            channel 4: Channel 4
+            channel four: Channel 4
+            "4": Channel 4
+            my5: "5"
+            my 5: "5"
+            channel 5: "5"
+            channel five: "5"
+            five: "5"
+            "5": "5"
+            stv: STV Player
+            uktv: U
+            u: U
+            prime: Prime Video
+            amazon: Prime Video
+            amazon prime: Prime Video
+            disney: Disney+
+            disney plus: Disney+
+            now tv: NOW
+            sky: NOW
+            apple tv plus: Apple TV
+            sounds: BBC Sounds
+            tubi: "Tubi: Free Movies & TV"
+          sources: "{{ state_attr(tv, 'source_list') or [] }}"
+          source: >-
+            {% set lowered = sources | map('lower') | list %}
+            {% set partial = sources | select('search', wanted, ignorecase=True) | list %}
+            {% if aliases.get(wanted) %}{{ aliases.get(wanted) }}
+            {% elif wanted in lowered %}{{ sources[lowered.index(wanted)] }}
+            {% elif partial %}{{ partial | first }}
+            {% endif %}
+      - if:
+          - condition: template
+            value_template: "{{ wanted not in ['home', 'home screen'] and source | trim == '' }}"
+        then:
+          - stop: "The TV has no app called {{ app }}."
+            error: true
+      - if:
+          - condition: template
+            value_template: "{{ wanted in ['home', 'home screen'] }}"
+        then:
+          - action: webostv.button
+            target:
+              entity_id: "{{ tv }}"
+            data:
+              button: HOME
+        else:
+          - action: media_player.select_source
+            target:
+              entity_id: "{{ tv }}"
+            data:
+              source: "{{ source | trim }}"
+
+automation:
+  - id: tv_turn_on
+    alias: TV - turn on (Wake-on-LAN)
+    description: Wakes the LG TV when something asks HA to turn it on.
+    mode: single
+    triggers:
+      - trigger: webostv.turn_on
+        entity_id: media_player.lg_webos_tv_oled55c54la_dekqljp
+    actions:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: "20:37:f0:28:7b:ae"
+          broadcast_address: 192.168.1.255
+      # Woken this way the TV starts on the soundbar's HDMI input ("LG
+      # USC9S"); go to the home screen instead. Only for HA-initiated turn-ons,
+      # so the remote's Netflix button etc. still go straight to the app.
+      - wait_template: >-
+          {{ not is_state('media_player.lg_webos_tv_oled55c54la_dekqljp',
+                          ['off', 'unavailable']) }}
+        timeout: "00:00:45"
+        continue_on_timeout: false
+      - delay: "00:00:03"
+      - action: webostv.button
+        target:
+          entity_id: media_player.lg_webos_tv_oled55c54la_dekqljp
+        data:
+          button: HOME
