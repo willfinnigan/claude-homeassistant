@@ -1,0 +1,28 @@
+# Music: Spotify through Music Assistant (the official app, set up 2027-01-01).
+# The Soundbar (LG SC9S, AirPlay) is Music Assistant's only enabled player:
+# media_player.soundbar_music, exposed to Assist with aliases soundbar,
+# speaker, music, so "play Rumours on the soundbar" works by voice (HA's
+# search-and-play intent). The TV, Echo_1 and MacBooks are disabled in
+# Music Assistant's player settings.
+#
+# sensor.music_playing puts the current song in words, because the assistant
+# otherwise answers "what song is this?" from the TV. Exposed to Assist.
+template:
+  - sensor:
+      - name: Music playing
+        unique_id: music_playing
+        icon: mdi:music
+        state: >-
+          {% set p = 'media_player.soundbar_music' %}
+          {% set title = state_attr(p, 'media_title') %}
+          {% set artist = state_attr(p, 'media_artist') %}
+          {% if is_state(p, 'playing') and title %}
+            {{ title }}{{ ' by ' ~ artist if artist else '' }}
+          {% elif is_state(p, 'paused') and title %}
+            Paused: {{ title }}{{ ' by ' ~ artist if artist else '' }}
+          {% else %}
+            Nothing
+          {% endif %}
+        attributes:
+          album: "{{ state_attr('media_player.soundbar_music', 'media_album_name') }}"
+          player: Soundbar

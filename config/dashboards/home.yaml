@@ -1546,9 +1546,23 @@ views:
               - type: media-player-source
             grid_options:
               columns: full
+          # Spotify via Music Assistant (packages/music.yaml)
+          - type: media-control
+            entity: media_player.soundbar_music
+            name: Music
+            grid_options:
+              columns: full
+          # The soundbar's Chromecast, only while something is cast to it
           - type: tile
             entity: media_player.soundbar
-            name: Music on the soundbar
+            name: Casting to the soundbar
+            visibility:
+              - condition: state
+                entity: media_player.soundbar
+                state_not: "off"
+              - condition: state
+                entity: media_player.soundbar
+                state_not: unavailable
             features_position: bottom
             features:
               - type: media-player-playback

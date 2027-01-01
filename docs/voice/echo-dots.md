@@ -72,6 +72,13 @@ Convert the second one only after the first has been reliable for a few days.
   off/on the TV" (on = Wake-on-LAN, lands on the home screen), "set the TV volume to 10
   percent" and "what is on the TV?" all work. "Up/down a bit" moves only one step out of
   100 (the TV's own volume button; it also drives the soundbar over ARC), so say a level.
+- Music (1 Jan 2027): `media_player.soundbar_music` (Music Assistant, aliases soundbar,
+  speaker, music) and `sensor.music_playing` are exposed. Through the Home Assistant
+  Link pipeline: "play Go Your Own Way by Fleetwood Mac on the soundbar", "play Rumours
+  by Fleetwood Mac", "pause/resume the music" (handled locally), "next song", "stop the
+  music" (the LLM calls HassTurnOff, hence Music Assistant's fake power control) and
+  "what song is this?" all work. Commands sent within ~3 s of the previous one can fail
+  while HA catches up with the player's state.
 - Known gaps: Echo_1 has no area yet (so "turn the lights off" without a room can't
   work); Mia's room Iris has no area; the study hallway wall lights are in the Family
   room area. The family room has two temperatures: its thermostat (underfloor, ~21 °C)

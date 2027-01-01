@@ -79,6 +79,14 @@ This project uses **two separate exclude files** for different sync operations:
     "Home screen"/"Off"). webOS can't report what's playing inside apps (LG
     confirmed; only Cast shows titles). TV, script and sensor are exposed to
     Assist. The Media view's remote is the Universal Remote Card (Marketplace)
+  - `packages/music.yaml` - Spotify via Music Assistant (official app
+    `d5369777_music_assistant`, UI at `/app/d5369777_music_assistant`; its
+    settings live in the app, not here). The Soundbar is its only enabled
+    player: `media_player.soundbar_music` (AirPlay; "Fake power control" so
+    turn_off = stop, which the assistant uses for "stop the music"). Exposed to
+    Assist with `sensor.music_playing` ("<title> by <artist>"/"Nothing").
+    Play from HA with `music_assistant.play_media` (`media_id` "Artist - Title"
+    or a Spotify URI). A paused player drops to idle after ~30 s
   - `packages/rooms/<room>.yaml` - each room's Bright and Cozy scenes, named
     "<Room> <scene>" so entity_ids are `scene.<room>_<scene>`
 - `adaptive_lighting.yaml` - Adaptive Lighting (HACS) settings: defaults,
