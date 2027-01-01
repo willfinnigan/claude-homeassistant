@@ -1346,6 +1346,9 @@ views:
           - type: tile
             entity: media_player.lg_webos_tv_oled55c54la_dekqljp
             name: TV
+            state_content:
+              - source
+              - state
             features_position: bottom
             features:
               - type: media-player-volume-slider
