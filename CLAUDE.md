@@ -132,7 +132,7 @@ Useful non-UI routes:
 - Backups: websocket `backup/config/{info,update}`, action `backup.create_automatic`
 - Add-on options: `POST http://supervisor/addons/<slug>/options` from the SSH add-on
   (resend the full options object)
-- HACS: websocket `hacs/repository/{info,download,remove}`
+- Marketplace (built-in HACS): websocket `marketplace/repository/info` (`repository_id`) and `marketplace/repository/install` (`repository`); repo ids are in `.storage/marketplace.repositories`
 - The venv's aiohttp uses aiodns, which cannot resolve `.local` names; pass
   `aiohttp.TCPConnector(resolver=aiohttp.ThreadedResolver())`
 
