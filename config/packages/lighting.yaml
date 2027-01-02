@@ -423,8 +423,8 @@ script:
     alias: Lighting - all off
     description: >-
       Presses Off in every room whose lights are on, then turns off any other
-      light still on (one outside these rooms or with no area). The Sonoff
-      light relays are lights (switch_as_x), so that sweep covers them.
+      light still on (one outside these rooms or with no area) and the room
+      lights listed in also_off.
     icon: mdi:lightbulb-group-off
     mode: single
     variables:
@@ -435,15 +435,15 @@ script:
         - study
         - dining_room
         - front_room
-      # Switches that light something and aren't shown as lights. Empty since
-      # 2 Jan 2027: the five Sonoff light relays became lights (switch_as_x:
-      # light.kitchen_pendant_lights, light.kitchen_top_strip,
-      # light.family_room_cabinet_lights, light.workshop_main_lights,
-      # light.outside_back_lights). Never add or convert
-      # switch.study_hallway_lights_power, switch.kitchen_cabinet_strips_power
-      # or switch.family_room_main_lights_power: they power smart bulbs and
+      # Lights in a room's area but in none of its scenes, so the room's Off
+      # press leaves them on and the sweep below skips them (it skips room
+      # areas). The Sonoff light relays are lights since 2 Jan 2027
+      # (switch_as_x). Never add or convert switch.study_hallway_lights_power,
+      # switch.kitchen_cabinet_strips_power or
+      # switch.family_room_main_lights_power: they power smart bulbs and
       # strips and must stay on.
-      other_switches: []
+      also_off:
+        - light.family_room_cabinet_lights
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
@@ -466,7 +466,7 @@ script:
                | map(attribute='entity_id')
                | reject('in', room_ids | map('area_entities') | sum(start=[]))
                | list
-               + other_switches | select('is_state', 'on') | list }}
+               + also_off | select('is_state', 'on') | list }}
       - if: "{{ leftover | count > 0 }}"
         then:
           - action: homeassistant.turn_off
