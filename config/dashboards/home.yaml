@@ -108,6 +108,21 @@ views:
               - condition: state
                 entity: sensor.callie_s_room_lighting
                 state: "Off"
+              - condition: state
+                entity: light.kitchen_cabinet_strips
+                state_not: "on"
+              - condition: state
+                entity: light.kitchen_top_strip
+                state_not: "on"
+              - condition: state
+                entity: light.kitchen_pendant_lights
+                state_not: "on"
+              - condition: state
+                entity: light.workshop_main_lights
+                state_not: "on"
+              - condition: state
+                entity: light.outside_back_lights
+                state_not: "on"
           - type: tile
             entity: sensor.family_room_lighting
             name: Family room
@@ -188,6 +203,73 @@ views:
               - condition: state
                 entity: sensor.callie_s_room_lighting
                 state_not: "Off"
+          # Lights outside the six rooms (no lighting sensor): the light itself,
+          # shown while on; tapping the tile toggles it
+          - type: tile
+            entity: light.kitchen_cabinet_strips
+            name: Kitchen cabinets
+            icon: mdi:led-strip-variant
+            color: amber
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: light.kitchen_cabinet_strips
+                state: "on"
+          - type: tile
+            entity: light.kitchen_top_strip
+            name: Kitchen top strip
+            icon: mdi:led-strip-variant
+            color: amber
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: light.kitchen_top_strip
+                state: "on"
+          - type: tile
+            entity: light.kitchen_pendant_lights
+            name: Kitchen pendants
+            icon: mdi:ceiling-light-multiple
+            color: amber
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: light.kitchen_pendant_lights
+                state: "on"
+          - type: tile
+            entity: light.workshop_main_lights
+            name: Workshop
+            icon: mdi:hammer-wrench
+            color: amber
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: light.workshop_main_lights
+                state: "on"
+          - type: tile
+            entity: light.outside_back_lights
+            name: Outside back
+            icon: mdi:outdoor-lamp
+            color: amber
+            icon_tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: light.outside_back_lights
+                state: "on"
       # Heating: the Hive thermostat and the Heatmiser rooms
       - type: grid
         cards:
@@ -876,6 +958,18 @@ views:
           - type: tile
             entity: light.workshop_main_lights
             name: Lights
+            grid_options:
+              columns: 6
+      - type: grid
+        cards:
+          - type: heading
+            heading: Outside
+            icon: mdi:outdoor-lamp
+          # Back lights on a Sonoff ZBMINIR2 relay (shown as a light)
+          - type: tile
+            entity: light.outside_back_lights
+            name: Back lights
+            icon: mdi:outdoor-lamp
             grid_options:
               columns: 6
   # Fun scenes: special lighting modes (packages/modes/<mode>.yaml), turned on

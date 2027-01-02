@@ -32,7 +32,7 @@
 #    (2026-12-26); "ESTIMATE" marks ones nobody has measured.
 #
 # The Power tab of the Home dashboard shows these. Not estimated yet (wattage
-# unknown): kitchen pendants and top strip, workshop, outside back lights,
+# unknown): kitchen top strip, workshop, outside back lights,
 # family room cabinet LEDs. The dehumidifier's plug measures its own power
 # and is in Under the stairs, which has no group.
 powercalc:
@@ -59,6 +59,12 @@ powercalc:
     - entity_id: light.home_study_bloom_lamp
     - entity_id: light.bedroom_lamp
     - entity_id: light.home_callies_room_lamp
+    # Kitchen pendants: three 4.5 W bulbs on one relay (the user, 2 Jan 2027).
+    # Nothing draws when off: the relay's own draw is in 4 (Kitchen relay 2)
+    - entity_id: light.kitchen_pendant_lights
+      fixed:
+        power: 13.5
+      standby_power: 0
     # Hue Iris: not in any room at the moment, so in no total yet
     - entity_id: light.home_mias_room_iris
 
