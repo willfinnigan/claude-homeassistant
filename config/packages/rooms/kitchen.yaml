@@ -10,9 +10,11 @@
 # Their power comes through Kitchen relay 1 L2 (Sonoff MINI-ZB2GS,
 # switch.kitchen_cabinet_strips_power): detached from its wall switch, power-on
 # "on", and never to be turned off (not in script.lighting_all_off). L1 is
-# switch.kitchen_top_strip, a plain strip along the top of the kitchen.
+# light.kitchen_top_strip (switch_as_x over switch.kitchen_top_strip), a plain
+# strip along the top of the kitchen.
 #
-# Kitchen relay 2 (Sonoff MINI-ZB2GS): L2 is switch.kitchen_pendant_lights, the
+# Kitchen relay 2 (Sonoff MINI-ZB2GS): L2 is light.kitchen_pendant_lights (switch_as_x
+# over switch.kitchen_pendant_lights), the
 # pendants over the island (a normal relay, so the S2 rocker switches them).
 # L1 is switch.family_room_main_lights_power (area Family room): detached,
 # power-on "on", powers the family room Hue spots and must stay on; its S1

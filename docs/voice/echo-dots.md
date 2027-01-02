@@ -59,9 +59,13 @@ Convert the second one only after the first has been reliable for a few days.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
   channel 1 and the router never answered, so it wasn't a wrong password. That points to
   WPA3-only or the router blocking it. The main network worked first time.
-- Kitchen pendants (2 Jan 2027): `switch.kitchen_pendant_lights` is exposed too (area
-  Kitchen from its device). It's a switch, so Assist reaches it by name ("turn off the
-  kitchen pendant lights"), but "all lights" / "the kitchen lights" only cover lights.
+- Sonoff light relays (2 Jan 2027): shown as lights (switch_as_x) and exposed:
+  `light.kitchen_pendant_lights`, `light.kitchen_top_strip`,
+  `light.family_room_cabinet_lights`, `light.workshop_main_lights`,
+  `light.outside_back_lights`, so "all lights" and "the kitchen lights" include them.
+  Their original switches are hidden and not exposed. The detached power feeds
+  (`switch.kitchen_cabinet_strips_power`, `switch.family_room_main_lights_power`,
+  `switch.study_hallway_lights_power`) stay switches and unexposed.
 - Exposed to Assist (30 Dec 2026, 44 entities): the room-level lights, the four
   thermostats, each room's Bright and Cozy scenes (bedroom, Callie's room, dining room,
   family room, front room, study; the same `scene.turn_on` the switches' Up/Down use, so

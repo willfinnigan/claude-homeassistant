@@ -364,7 +364,7 @@ views:
             grid_options:
               columns: 6
           - type: tile
-            entity: switch.family_room_cabinet_lights
+            entity: light.family_room_cabinet_lights
             name: Cabinet lights
             icon: mdi:wall-sconce-flat
             grid_options:
@@ -415,7 +415,7 @@ views:
           # Plain (non-Hue) strip along the top of the kitchen, on a Sonoff
           # MINI-ZB2GS relay (Kitchen relay 1, L1): on/off only
           - type: tile
-            entity: switch.kitchen_top_strip
+            entity: light.kitchen_top_strip
             name: Top strip
             icon: mdi:led-strip-variant
             grid_options:
@@ -423,7 +423,7 @@ views:
           # Pendants over the island, on Kitchen relay 2 L2 (Sonoff
           # MINI-ZB2GS, not detached, so the S2 rocker switches them too)
           - type: tile
-            entity: switch.kitchen_pendant_lights
+            entity: light.kitchen_pendant_lights
             name: Pendants
             icon: mdi:ceiling-light-multiple
             grid_options:
@@ -874,7 +874,7 @@ views:
           # Lights turn on with motion and off after the delay without it
           # (packages/workshop.yaml; the delay and pause are on the Admin dashboard)
           - type: tile
-            entity: switch.workshop_main_lights
+            entity: light.workshop_main_lights
             name: Lights
             grid_options:
               columns: 6

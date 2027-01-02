@@ -42,7 +42,7 @@ automation:
         id: no_motion
       # Turned on by hand with nobody seen (e.g. the switch from the door)
       - trigger: state
-        entity_id: switch.workshop_main_lights
+        entity_id: light.workshop_main_lights
         to: "on"
         for:
           minutes: "{{ states('input_number.workshop_lights_off_delay') | int(5) }}"
@@ -54,12 +54,12 @@ automation:
           minutes: 1
         id: motion_stopped
       - trigger: state
-        entity_id: switch.workshop_main_lights
+        entity_id: light.workshop_main_lights
         from: "on"
         to: "off"
         id: turned_off
       - trigger: state
-        entity_id: switch.workshop_main_lights
+        entity_id: light.workshop_main_lights
         from: "off"
         to: "on"
         id: turned_on
@@ -72,17 +72,17 @@ automation:
                 entity_id: input_boolean.workshop_lights_motion_paused
                 state: "off"
               - condition: state
-                entity_id: switch.workshop_main_lights
+                entity_id: light.workshop_main_lights
                 state: "off"
             sequence:
-              - action: switch.turn_on
+              - action: light.turn_on
                 target:
-                  entity_id: switch.workshop_main_lights
+                  entity_id: light.workshop_main_lights
           - conditions:
               - condition: trigger
                 id: no_motion
               - condition: state
-                entity_id: switch.workshop_main_lights
+                entity_id: light.workshop_main_lights
                 state: "on"
               - condition: template
                 value_template: >-
@@ -90,9 +90,9 @@ automation:
                      and now() - states.binary_sensor.workshop_motion_occupancy.last_changed
                          >= timedelta(minutes=states('input_number.workshop_lights_off_delay') | int(5)) }}
             sequence:
-              - action: switch.turn_off
+              - action: light.turn_off
                 target:
-                  entity_id: switch.workshop_main_lights
+                  entity_id: light.workshop_main_lights
           - conditions:
               - condition: trigger
                 id: motion_stopped

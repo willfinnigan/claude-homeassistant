@@ -423,8 +423,8 @@ script:
     alias: Lighting - all off
     description: >-
       Presses Off in every room whose lights are on, then turns off any other
-      light still on (one outside these rooms or with no area) and the light
-      switches listed in other_switches.
+      light still on (one outside these rooms or with no area). The Sonoff
+      light relays are lights (switch_as_x), so that sweep covers them.
     icon: mdi:lightbulb-group-off
     mode: single
     variables:
@@ -435,16 +435,15 @@ script:
         - study
         - dining_room
         - front_room
-      # Relays that switch lights. Never add switch.study_hallway_lights_power,
-      # switch.kitchen_cabinet_strips_power or
-      # switch.family_room_main_lights_power: they power smart bulbs and
+      # Switches that light something and aren't shown as lights. Empty since
+      # 2 Jan 2027: the five Sonoff light relays became lights (switch_as_x:
+      # light.kitchen_pendant_lights, light.kitchen_top_strip,
+      # light.family_room_cabinet_lights, light.workshop_main_lights,
+      # light.outside_back_lights). Never add or convert
+      # switch.study_hallway_lights_power, switch.kitchen_cabinet_strips_power
+      # or switch.family_room_main_lights_power: they power smart bulbs and
       # strips and must stay on.
-      other_switches:
-        - switch.family_room_cabinet_lights
-        - switch.kitchen_top_strip
-        - switch.kitchen_pendant_lights
-        - switch.workshop_main_lights
-        - switch.outside_back_lights
+      other_switches: []
     sequence:
       - repeat:
           for_each: "{{ room_ids }}"
