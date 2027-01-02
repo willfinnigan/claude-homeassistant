@@ -20,9 +20,10 @@ Convert the second one only after the first has been reliable for a few days.
 - `Echo_1`: ESPHome entry `01MB3DMGG8VN2D2YM6A9BFDEWM`, at 192.168.1.185 on `BRSK-736897`
   (the 5 GHz/main network). "Allow the device to perform Home Assistant actions" is on.
   Wake words: **Alexa (Amazon's engine)** (assistant 1; Amazon's own detector, copied
-  from the Dot's Fire OS slot) and **casita** (assistant 2, threshold 0.7, down from 0.85,
-  for far-field), both on the Home
-  Assistant Link pipeline.
+  from the Dot's Fire OS slot), on the Home Assistant Link pipeline. **Casita is off**
+  since 2 Jan 2027 (wake word 2 = no wake word): it woke when nobody had said it. Its
+  settings are kept (assistant 2, threshold 0.7, Aurora light), so to bring it back set
+  wake word 2 to `casita` again, ideally after the Better Casita training below.
 - **Load custom wake words from the Dot's setup page, not through HA.** When HA gave
   the Dot `casita` from `config/custom_wake_words/`, the Dot reported "the .tflite is
   not a TensorFlow Lite model" and dropped to no wake word, even though the file on HA
@@ -42,10 +43,10 @@ Convert the second one only after the first has been reliable for a few days.
   (light: *Pulse*). Casita's
   listening light (wake word effect) is **Aurora**
   (green/teal). There's no colour setting, only preset effects.
-- **End of speech** is on the defaults (end-of-speech pause 0.6 s, finished speaking
-  detection *default*, decided on the Dot). It sometimes cuts people off mid-sentence; 1.0 s
-  was tried and put back to keep the defaults. If it gets annoying: *Finished speaking
-  detection* → relaxed (the usual community advice), then a longer pause.
+- **End of speech**: end-of-speech pause **1.1 s** (2 Jan 2027; the default 0.6 s acted
+  before the user had finished speaking), finished speaking detection still *default*.
+  If it still cuts in: *Finished speaking detection* → relaxed (the usual community
+  advice). If replies start feeling slow, step the pause back down.
 - **Reply delivery** is **Streamed** for both assistants (30 Dec 2026), so replies start
   playing before the whole answer has been generated. If replies sound choppy over Wi-Fi,
   put it back to *Whole file*.
@@ -58,6 +59,9 @@ Convert the second one only after the first has been reliable for a few days.
 - **It would not join `BRSK-736897-2.4Ghz`.** The driver started authentication on
   channel 1 and the router never answered, so it wasn't a wrong password. That points to
   WPA3-only or the router blocking it. The main network worked first time.
+- Kitchen pendants (2 Jan 2027): `switch.kitchen_pendant_lights` is exposed too (area
+  Kitchen from its device). It's a switch, so Assist reaches it by name ("turn off the
+  kitchen pendant lights"), but "all lights" / "the kitchen lights" only cover lights.
 - Exposed to Assist (30 Dec 2026, 44 entities): the room-level lights, the four
   thermostats, each room's Bright and Cozy scenes (bedroom, Callie's room, dining room,
   family room, front room, study; the same `scene.turn_on` the switches' Up/Down use, so
